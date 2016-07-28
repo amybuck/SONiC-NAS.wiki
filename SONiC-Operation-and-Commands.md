@@ -82,4 +82,4 @@ Use the `service _servicename_ status` command to check the status of the servic
     $ sonic-config-switch
 
 ##Networking Features
-Now that you've configured the Management interface and logged into the switch, see [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network_Configuration) to configure your network.
+Now that you've configured the Management interface and logged into the switch, see [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration) to configure your network.
