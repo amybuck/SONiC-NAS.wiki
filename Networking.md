@@ -13,7 +13,7 @@ The Network Adaptation Service (NAS) handles networking functionality. The NAS d
 * **Layer 3 Routing** — ECMP, IPv4, IPv6, Unicast
 
 Features not available with Linux commands or Linux native APIs:
-* Fanout interface
+* Fanout for interface
 * MAC address table for Layer 2 bridging
-* QoS and ACL security
+* QoS and ACL for security
 * Port monitoring, sFlow, port and VLAN statistics for monitoring
