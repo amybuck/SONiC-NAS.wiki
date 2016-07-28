@@ -26,3 +26,6 @@ The illustration shows how ports are mapped from the NPU (physical ports) to Lin
 The e101-031-0 interface refers to physical port 31 without a fanout, e101-005-4 identifies fanout port 4 on physical port 5, and e101-001-2 identifies fanout port 2 on physical port 1.
 
 Linux interfaces are created during bootup and represent the physical ports on the NPU in a one-to-one mapping. The internal Linux interfaces allow applications to configure physical port parameters including MTU, port state, and link state. Linux interfaces also provide packet I/O functionality and support applications in control plane transmission (sending and receiving).
+
+##Map CPU Port to Linux Interface
+The SONiC NAS Host-Adapter software creates a dedicated Linux interface (`npu0`) that maps to the CPU port. Configure control-plane policy (CoPP) queue rates by specifying `npu0` as the port in the QoS SONiC Object Library API.
