@@ -61,6 +61,17 @@ You can add a port to multiple VLAN domains. To add the same port to a second VL
 
 
 ***
-**Note**: All the interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID.
-
+**Note**: All the interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID. You cannot configure e101-001-0.100 and e101-002-0.200 in the same Linux bridge instance.
 ***
+
+    $ brctl show
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf49d3c       no              e101-001-0.100
+                                                            e101-002-0
+    br200           8000.90b11cf49d3c       no              e101-001-0.200
+
+####Add Linux Bond Interface
+You can add a Linux bond interface to a VLAN domain. In the following command, bond1 is a Linux interface that maps to a LAG port in the NPU. Use the ip link add link command to add the LAG port to the VLAN associated with the bridge instance in the NPU.
+    
+    $ ip link add link bond1 name bond1.200 type vlan id 200
+    $ brctl addif br200 bond1.200
