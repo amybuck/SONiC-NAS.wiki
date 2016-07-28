@@ -54,7 +54,7 @@ The status of a physical port is administratively down by default. Each interfac
 See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) to learn how to program physical port configuration using the SONiC Object Library API.
 
 ##Fanout (4x10G) Interfaces
-Using a breakout cable, you can split a 40GbE physical port into four (quad) 10GbE SFP+ ports — only if supported by the NPU. Each 4x10G port is represented by a Linux interface with a fan-out field in the interface name that identifies the 4x10G port.
+Using a breakout cable, you can split a 40GbE physical port into four (quad) 10GbE SFP+ ports — only if supported by the NPU. Each 4x10G port is represented by a Linux interface with a fanout field in the interface name that identifies the 4x10G port.
 
 Use the `sonic-config-fanout` command to fanout a 40GbE port (true), or disable the port configuration (false), and return the physical port to 40G operation. 
 
