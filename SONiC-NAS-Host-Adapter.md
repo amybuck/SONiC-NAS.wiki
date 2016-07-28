@@ -4,7 +4,7 @@ This information describes how to obtain the source code, build, install and use
 * Uses standard open source software including an ONIE installer, and an unmodified Linux kernel based on Debian Jessie distribution.
 * Provides a robust and flexible programmatic API - SONiC Object Library
 * Accesses SONiC's networking features using either the Linux standard API or the SONiC Object Library
-* Provides a rich set of networking features including full access to the NPU ACL and QoS functionality using the SONiC Object Library.
+* Provides a rich set of [networking](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration) features including full access to the NPU ACL and QoS functionality using the SONiC Object Library.
 
 ##Application Programming
 The SONiC NAS provides an object-centric API for application development. This API allows you to implement your own applications using a well-defined object model and set of programmatic APIs. The object model is defined using the YANG modeling language, or you can use other modeling languages. The APIs support C/C++ and Python programming languages. See [Application Programming for SONiC](https://github.com/amybuck/SONiC-NAS/wiki/Application-Programming-for-SONiC) for more information.
