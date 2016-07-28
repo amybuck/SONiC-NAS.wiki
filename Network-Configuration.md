@@ -3,7 +3,7 @@ The Network Adaptation Service (NAS) handles the networking functionality. The N
 You have two available methods for network configuration — using the SONiC Object Library APIs or Linux commands (Linux native APIs).
 
 ##Using SONiC Object Library APIs
-* **Interfaces** — Physical, link aggregation, VLAN, Fanout (4x10G) using scripts
+* **Interfaces** — Physical, link aggregation, VLAN, fanout (4x10G) using scripts
 * **Layer 2 Bridging** — LLDP, MAC address table, STP, VLAN
 * **Layer 3 Routing** — ECMP, IPv4, IPv6, Unicast
 * **Security** — QoS, ACL
