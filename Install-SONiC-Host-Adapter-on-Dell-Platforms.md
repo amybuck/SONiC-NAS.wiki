@@ -20,8 +20,8 @@ When you power up the Dell switch, the boot menu displays with the ONIE software
 
 Select an option:
 
-* Install OS — Installs a SONiC image using automatic discovery of DHCP server.
-* Rescue — Installs a SONiC image manually if DHCP server not found in automatic discovery.
+* Install OS — Installs a SONiC image using automatic discovery of the network DHCP server.
+* Rescue — Installs a SONiC image manually if the network DHCP server is not found using automatic discovery.
 * Uninstall OS — Deletes the contents of all disk partitions except ONIE.
 * Update ONIE — Installs a new ONIE image.
 * Embed ONIE — Formats an empty disk and installs ONIE.
