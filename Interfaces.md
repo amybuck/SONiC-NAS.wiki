@@ -51,3 +51,4 @@ The status of a physical port is administratively down by default. Each interfac
         inet6 2000::1/64 scope global tentative
             valid_lft forever preferred_lft forever
 
+See SONiC Object Library Application Examples to learn how to program physical port configuration using the SONiC Object Library API.
