@@ -80,4 +80,5 @@ Configure set and get values for different switching entities:
 
     $ sonic-config-switch
 
-Now that you've configured the Management interface and logged into the switch, see Networking to configure features.
+##Networking Features
+Now that you've configured the Management interface and logged into the switch, see [Networking](https://github.com/amybuck/SONiC-NAS/wiki/Networking) to configure features.
