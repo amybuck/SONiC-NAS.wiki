@@ -20,7 +20,7 @@ You have two available methods for network configuration — using the SONiC Obj
 * QoS and ACL configuration
 * Port monitoring, sFlow configuration, and port and VLAN statistics
 
-##Where to Start
+#Where to Start
 Depending on your network needs, select a feature to configure.
 * [Interfaces](https://github.com/amybuck/SONiC-NAS/wiki/Interfaces)
 * [Layer 2](https://github.com/amybuck/SONiC-NAS/wiki/Layer-2)
