@@ -37,7 +37,7 @@ If you cannot use automatic-discovery (DHCP server not available), you must manu
 
 1. Store the SONiC image on an HTTP/TFTP/FTP server.
 1. Power up the switch and boot ONIE.
-1. Select ONIE: Install for automatic-discovery or ONIE: Rescue for manual installation.
+1. Select `ONIE: Install` for automatic-discovery or `ONIE: Rescue` for manual installation.
 1. (Optional) Stop the ONIE discovery process if using manual installation.  
 `$ onie-discovery-stop`
 1. Configure the Management port IP address.  
