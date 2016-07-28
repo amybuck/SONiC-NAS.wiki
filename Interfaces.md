@@ -11,6 +11,7 @@ e — Specifies an Ethernet port
 
 _N_ — Specifies the node ID (always set to 1)
 
+![map ports](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/map_ports.png)
 
 _SS_ — Specifies the slot number (always set to 1)
 
