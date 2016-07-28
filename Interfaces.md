@@ -41,4 +41,13 @@ The status of a physical port is administratively down by default. Each interfac
         link/ether 90:b1:1c:f4:ab:f2 brd ff:ff:ff:ff:ff:ff
         alias NAS## 0 29
 
+####Show Interface Parameters
+    $ ip addr show e101-001-0
+    16: e101-001-0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default 
+    qlen 500
+        link/ether 90:b1:1c:f4:ab:ee brd ff:ff:ff:ff:ff:ff
+        inet 10.1.1.1/24 scope global e101-001-0
+            valid_lft forever preferred_lft forever
+        inet6 2000::1/64 scope global tentative
+            valid_lft forever preferred_lft forever
 
