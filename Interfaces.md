@@ -139,4 +139,4 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
     $ ip link delete bond1
     $ ip link show | grep bond1
 
-See [https://www.kernel.org/doc/Documentation/networking/bonding.txt](Bonding on kernel.org) for more information about how to use Linux bond interfaces, and see [https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples](SONiC Object Library Application Examples) to learn how to program a bond interface using the SONiC Object Library API.
+See [Bonding on kernel.org](https://www.kernel.org/doc/Documentation/networking/bonding.txt) for more information about how to use Linux bond interfaces, and see [SONiC Object Library Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) to learn how to program a bond interface using the SONiC Object Library API.
