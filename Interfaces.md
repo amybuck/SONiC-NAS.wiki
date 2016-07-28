@@ -84,4 +84,5 @@ Use the `sonic-config-fanout` command to fan-out a 40GbE port (true), or disable
 
     Successfully created interfaces...
 
-
+##Port Channel (LAG) Bond Interfaces
+A port channel also known as a link aggregation group (LAG) corresponds to a Linux bond interface, which aggregates multiple physical interfaces into one virtual interface for load-balancing and link failovers. A LAG and a bond interface both refer to a link aggregation group. The term _LAG_ refers to an NPU configuration, while the term _bond interface_ refers to a Linux configuration.
