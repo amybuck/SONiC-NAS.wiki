@@ -21,3 +21,7 @@ Use the `service _servicename_ status` command to check the status of the servic
 
     $ service snmpd status
       snmpd.service - LSB: SNMP agents
+      Loaded: loaded (/etc/init.d/snmpd)
+      Active: active (running) since Wed 2016-02-17 02:16:06 UTC; 2h 39min ago
+      CGroup: /system.slice/snmpd.service
+              └─930 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux ...  
