@@ -69,4 +69,4 @@ Configure `/etc/apt/source.list` to point to the external SONiC Host-Adapter pac
 Install the SONiC NAS Host-Adapter packages:
 
     $ sudo apt-get update
-    $ sudo apt-get install sonic*
+    $ sudo apt-get install sonic-dell-s6000
