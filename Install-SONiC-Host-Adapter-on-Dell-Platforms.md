@@ -33,7 +33,7 @@ You can automatically (zero-touch) install a SONiC image using the ONIE discover
 
 ## Manual Installation
 
-If you cannot use automatic-discovery (DHCP server not available), you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
+If the DHCP server not available, you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
 1. Store the SONiC image on an HTTP/TFTP/FTP server.
 1. Power up the switch and boot ONIE.
@@ -47,5 +47,5 @@ If you cannot use automatic-discovery (DHCP server not available), you must manu
 
 The ONIE software automatically reboots the switch. You are now ready to install the SONiC NAS Host-Adapter.
 
-# Install SONiC NAS Host-Adapter Package
-If you have not configured the IP address for the Management port, use the `$ ifconfig eth0 <ipaddress> netmask <mask>` command to do so. SONiC NAS Host-Adapter packages are available as standard Debian packages.
+# Install SONiC NAS Host-Adapter Packages
+If you have not configured the IP address for the Management port, use the `$ ifconfig eth0 <ipaddress> netmask <mask>` command. You are now ready to login and configure the network Management interface (see SONiC Operations and Commands).
