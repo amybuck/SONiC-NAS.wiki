@@ -70,3 +70,5 @@ Update and install the package.
 
     $ sudo apt-get update
     $ sudo apt-get install sonic-dell-s6000
+
+##Where to Go Next
