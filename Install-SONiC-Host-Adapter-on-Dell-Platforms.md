@@ -14,7 +14,7 @@ Verify you have connected the ONIE-enabled device (S6000) before starting softwa
 
 See your _Dell Getting Started Guide_ shipped with your switch to locate the Console and Management ports.
 
-##Install Generic SONiC Image
+#Install Generic SONiC Image
 
 When you power up the Dell switch, the boot menu displays with the ONIE software pre-loaded on your system.
 
@@ -46,3 +46,6 @@ If you cannot use automatic-discovery (DHCP server not available), you must manu
 `$ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64`
 
 The ONIE software automatically reboots the switch. You are now ready to install the SONiC NAS Host-Adapter.
+
+# Install SONiC NAS Host-Adapter Package
+If you have not configured the IP address for the Management port, use the `$ ifconfig eth0 <ipaddress> netmask <mask>` command to do so. SONiC NAS Host-Adapter packages are available as standard Debian packages.
