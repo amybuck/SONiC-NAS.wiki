@@ -9,7 +9,7 @@ You have two available methods for configuration — SONiC Object Library APIs o
 * **Security** — QoS, ACL
 * **Monitoring** — Port monitoring, sFlow, port and VLAN statistics
 
-##Configure with Linux Commands or Linux Native APIs
+##Configure with Linux Commands (Linux Native APIs)
 * **Interfaces** — Physical, link aggregation (bond), VLAN
 * **Layer 2 Bridging** — LLDP, STP, VLAN
 * **Layer 3 Routing** — ECMP, IPv4, IPv6, Unicast
