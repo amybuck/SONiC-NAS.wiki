@@ -44,3 +44,5 @@ If you cannot use automatic-discovery (DHCP server not available), you must manu
 `$ ifconfig eth0 <ipaddress> netmask <mask>`
 1. Install the SONiC image on the switch.  
 `$ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64`
+
+The ONIE software automatically reboots the switch. You are now ready to install the SONiC NAS Host-Adapter.
