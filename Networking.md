@@ -1,1 +1,1 @@
-blah
+The Network Adaptation Service (NAS) handles networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU.
