@@ -79,3 +79,5 @@ Run NPU diagnostic commands for Broadcom NPU platforms (using the Broadcom shell
 Configure set and get values for different switching entities:
 
     $ sonic-config-switch
+
+Now that you've configured the Management interface and logged into the switch, see Networking to configure features.
