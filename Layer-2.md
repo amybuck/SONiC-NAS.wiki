@@ -11,7 +11,7 @@ Create a bridge instance for the VLAN using the brctl addbr command. br100 is th
 
     $ brctl addbr br100
 
-Add a tagged port to the VLAN using the ifconfig command. Ensure that the Linux interface mapped to the port being added to the VLAN does not have an IP address.
+Add a tagged port to the VLAN using the `ifconfig` command. Ensure that the Linux interface mapped to the port being added to the VLAN does not have an IP address.
 
     $ ifconfig e101-001-0
     e101-001-0 Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:3c
@@ -22,15 +22,15 @@ Add a tagged port to the VLAN using the ifconfig command. Ensure that the Linux 
     collisions:0 txqueuelen:500
     RX bytes:0 (0.0 B)  TX bytes:523446 (511.1 KiB)
 
-If the interface already has an IP address, remove the IP address using the ip addr flush dev command before continuing to the next step.
+If the interface already has an IP address, remove the IP address using the `ip addr flush dev` command before continuing to the next step.
 
     $ ip addr flush dev e101-001-0
 
-Create a tagged virtual link. A Linux interface can only belong to a single bridge instance. To add the same interface to multiple VLAN domains, create a separate Linux virtual link for each VLAN in which the port is a member. Enter the ip link add command to create a virtual tagged link for the e101-001-0 Linux interface in VLAN 100. The .100 suffix in the Linux interface name indicates that the interface is VLAN tagged.
+Create a tagged virtual link. A Linux interface can only belong to a single bridge instance. To add the same interface to multiple VLAN domains, create a separate Linux virtual link for each VLAN in which the port is a member. Use the `ip link add` command to create a virtual tagged link for the e101-001-0 Linux interface in VLAN 100. The .100 suffix in the Linux interface name indicates that the interface is VLAN tagged.
 
     $ ip link add link e101-001-0 name e101-001-0.100 type vlan id 100
 
-Add the tagged virtual link to the VLAN. Enter the brctl addif command to add the newly created virtual link to the Linux bridge instance created in Step 1. The software creates the VLAN and adds the physical port mapped to the e101-001-0 Linux interface as a tagged member of the VLAN.
+Add the tagged virtual link to the VLAN. Use the `brctl addif` command to add the newly created virtual link to the Linux bridge instance. The software creates the VLAN and adds the physical port mapped to the e101-001-0 Linux interface as a tagged member of the VLAN.
 
     $ brctl addif br100 e101-001-0.100
 
