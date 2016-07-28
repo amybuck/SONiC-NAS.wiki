@@ -13,6 +13,7 @@ The Management port name is **eth0**, and the Management interface is configured
     gateway 10.11.133.254
 
 After modifying the interfaces file, restart the networking services:
+
     $ service networking restart
 
 ##Manage System Services
