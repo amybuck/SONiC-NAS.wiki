@@ -26,5 +26,41 @@ If the interface already has an IP address, remove the IP address using the ip a
 
     $ ip addr flush dev e101-001-0
 
+Create a tagged virtual link. A Linux interface can only belong to a single bridge instance. To add the same interface to multiple VLAN domains, create a separate Linux virtual link for each VLAN in which the port is a member. Enter the ip link add command to create a virtual tagged link for the e101-001-0 Linux interface in VLAN 100. The .100 suffix in the Linux interface name indicates that the interface is VLAN tagged.
+
+    $ ip link add link e101-001-0 name e101-001-0.100 type vlan id 100
+
+Add the tagged virtual link to the VLAN. Enter the brctl addif command to add the newly created virtual link to the Linux bridge instance created in Step 1. The software creates the VLAN and adds the physical port mapped to the e101-001-0 Linux interface as a tagged member of the VLAN.
+
+    $ brctl addif br100 e101-001-0.100
+
+Verify the VLAN configuration using the brctl show command.
+
+    $ brctl show
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf49d3c       no              e101-001-0.100
+
+####Add Linux Interface
+You can add a Linux interface directly to a Linux bridge as an untagged member without creating a separate VLAN-specific virtual link. The interface does not have the .100 suffix, which means the interface is an untagged VLAN member.
+
+    $ brctl addif br100 e101-002-0
+
+A physical port can be an untagged member of only a single VLAN, and you can add a physical port as a tagged member of multiple VLANs.
+
+    $ brctl show
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf49d3c       no              e101-001-0.100
+                                                            e101-002-0    
+
+####Add Port to Multiple VLAN Domains
+You can add a port to multiple VLAN domains. To add the same port to a second VLAN, create another VLAN tagged virtual link on the e101-001-0 interface and add the new virtual link to the Linux bridge instance.
+
+    $ brctl addbr br200
+    $ ip link add link e101-001-0 name e101-001-0.200 type vlan id 200
+    $ brctl addif br200 e101-001-0.200
 
 
+***
+**Note**: All the interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID.
+
+***
