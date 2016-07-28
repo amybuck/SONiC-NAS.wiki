@@ -13,3 +13,8 @@ See [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-n
 * [Install SONiC Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
 * [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
+
+##Architecture
+
+##Run-Time
+See [SONiC NAS Run-Time](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Run-Time) for system startup and processes.
