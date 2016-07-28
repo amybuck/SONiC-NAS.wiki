@@ -34,3 +34,12 @@ You can automatically (zero-touch) install a SONiC image using the ONIE discover
 ## Manual Installation
 
 If you cannot use automatic-discovery (DHCP server not available), you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
+
+1. Store the SONiC image on an HTTP/TFTP/FTP server.
+1. Power up the switch and boot ONIE.
+1. Select ONIE: Install for automatic-discovery or ONIE: Rescue for manual installation.
+1. (Optional) Stop the ONIE discovery process if using manual installation.  
+`$ onie-discovery-stop`
+1. Configure the Management port IP address.  
+`$ ifconfig eth0 _ipaddress_ netmask _mask_`
+1. Install the SONiC image on the switch.
