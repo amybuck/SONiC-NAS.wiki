@@ -21,7 +21,7 @@ The repository structure is organized around the main architecture components:
 * Infrastructure
 
 ##Application Programming
-The SONiC NAS provides an object-centric API for application development. This API allows you to implement your own applications using a well-defined object model and set of programmatic APIs. The object model is defined using the YANG modeling language, or you can use other modeling languages. The APIs support C/C++ and Python programming languages. See Application Programming for SONiC for more information.
+The SONiC NAS provides an object-centric API for application development. This API allows you to implement your own applications using a well-defined object model and set of programmatic APIs. The object model is defined using the YANG modeling language, or you can use other modeling languages. The APIs support C/C++ and Python programming languages. See [Application Programming for SONiC](https://github.com/amybuck/SONiC-NAS/wiki/Application-Programming-for-SONiC) for more information.
 
 ##Hardware Virtualization
 The SONiC NAS Host-Adapter software supports hardware virtualization (or simulation). Software simulation of basic hardware functionality is provided ("white board"), and the higher layer software functionality can be developed and tested on generic PC/server hardware. See SONiC Hardware Virtualization for more information.
