@@ -19,7 +19,7 @@ _F_ — Specifies the number of 4x10G fanout ports (0 to 9)
 
 _vvv_ — Specifies the VLAN ID number (0 to 4095)
 
-The illustration shows how ports are mapped from the NPU (physical ports) to Linux interfaces.
+**Port Mapping from the NPU to Linux Interfaces**
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/map_ports.png)
 
