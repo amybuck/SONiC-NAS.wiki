@@ -25,3 +25,31 @@ Use the `service _servicename_ status` command to check the status of the servic
       Active: active (running) since Wed 2016-02-17 02:16:06 UTC; 2h 39min ago
       CGroup: /system.slice/snmpd.service
               └─930 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux ...  
+
+###Start, Stop or Restart Service
+
+    $ service snmpd stop
+    $ service snmpd status
+      snmpd.service - LSB: SNMP agents
+      Loaded: loaded (/etc/init.d/snmpd)
+      Active: inactive (dead) since Wed 2016-02-17 05:00:27 UTC; 3s ago
+      Process: 3370 ExecStop=/etc/init.d/snmpd stop (code=exited, status=0/SUCCESS)
+    $ service snmpd start
+    $ service snmpd status
+      snmpd.service - LSB: SNMP agents
+      Loaded: loaded (/etc/init.d/snmpd)
+      Active: active (running) since Wed 2016-02-17 05:00:39 UTC; 1s ago
+      Process: 3370 ExecStop=/etc/init.d/snmpd stop (code=exited, status=0/SUCCESS)
+      Process: 3395 ExecStart=/etc/init.d/snmpd start (code=exited, status=0/SUCCESS)
+      CGroup: /system.slice/snmpd.service
+              └─3399 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux...
+    $ service snmpd restart
+    $ service snmpd status
+      snmpd.service - LSB: SNMP agents
+      Loaded: loaded (/etc/init.d/snmpd)
+      Active: active (running) since Wed 2016-02-17 05:00:46 UTC; 1s ago
+      Process: 3407 ExecStop=/etc/init.d/snmpd stop (code=exited, status=0/SUCCESS)
+      Process: 3412 ExecStart=/etc/init.d/snmpd start (code=exited, status=0/SUCCESS)
+      CGroup: /system.slice/snmpd.service
+              └─3416 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux..
+
