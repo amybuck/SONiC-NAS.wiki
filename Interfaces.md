@@ -11,6 +11,7 @@ e — Specifies an Ethernet port
 
 _N_ — Specifies the node ID (always set to 1)
 
+
 _SS_ — Specifies the slot number (always set to 1)
 
 _PPP_ — Specifies the port number (1 to 999)
