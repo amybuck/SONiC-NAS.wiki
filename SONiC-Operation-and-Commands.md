@@ -5,15 +5,18 @@ The default _admin_ username is part of the Linux `sudo` group for executing pri
 
 ##Mangement Interface
 The Management port name is **eth0**, and the Management interface is configured to automatically obtain its IP address using DHCP by default. You can change the behavior by modify the `/etc/network/interfaces` file with the following parameters:
-> auto eth0
 
-> iface eth0
-
-> inet static address 10.11.133.40
-
-> netmask 255.255.0.0
-
-> gateway 10.11.133.254
+    auto eth0
+    iface eth0
+    inet static address 10.11.133.40
+    netmask 255.255.0.0
+    gateway 10.11.133.254
 
 After modifying the interfaces file, restart the networking services:
-> $ service networking restart
+    $ service networking restart
+
+##Manage System Services
+Use the `service _servicename_ status` command to check the status of the service. The command output indicates if the service is up and running or inactive. You can also use the `systemctl` command to check the service status.
+
+    $ service snmpd status
+      snmpd.service - LSB: SNMP agents
