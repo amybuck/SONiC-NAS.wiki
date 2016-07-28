@@ -39,8 +39,9 @@ If the DHCP server not available, you must manually install the SONiC image over
 1. Power up the switch and boot ONIE.
 1. Select `ONIE: Install` for automatic-discovery or `ONIE: Rescue` for manual installation.
 1. (Optional) Stop the ONIE discovery process if using manual installation.  
-    > $ onie-discovery-stop
 
+    > $ onie-discovery-stop
+          
 1. (Optional) Configure the Management port IP address.  
 
     > $ ifconfig eth0 <ipaddress> netmask <mask>
@@ -48,6 +49,7 @@ If the DHCP server not available, you must manually install the SONiC image over
 1. Install the SONiC image on the switch.  
 
     > $ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64
+
 
 The ONIE software automatically reboots the switch. You are now ready to install the SONiC NAS Host-Adapter.
 
@@ -60,10 +62,11 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 1. Install from an external/remote SONiC NAS Host-Adapter package repository.
 
 ### SONiC NAS Host-Adapter Repository
-Configure /etc/apt/source.list to point to the external SONiC Host-Adapter package repository:
-> deb http://artifactory.force10networks.com/sonic official release
+Configure `/etc/apt/source.list` to point to the external SONiC Host-Adapter package repository:
 
-Use `apt-get` to install the SONiC NAS Host-Adapter packages:
-> $ sudo apt-get update
+    deb http://artifactory.force10networks.com/sonic official release
 
-> $ sudo apt-get install sonic*
+Install the SONiC NAS Host-Adapter packages:
+
+    $ sudo apt-get update
+    $ sudo apt-get install sonic*
