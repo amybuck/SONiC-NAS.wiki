@@ -1,6 +1,6 @@
-The Network Adaptation Service (NAS) handles networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. 
+The Network Adaptation Service (NAS) handles the networking functionality. The NAS daemon listens to netlink events for Layer 2 and Layer 3 configurations, and programs the NPU. 
 
-You have two available methods for configuration — SONiC Object Library APIs or Linux commands (Linux native APIs).
+You have two available methods for network configuration — using the SONiC Object Library APIs or Linux commands (Linux native APIs).
 
 ##Using SONiC Object Library APIs
 * **Interfaces** — Physical, link aggregation, VLAN, Fanout (4x10G) using scripts
