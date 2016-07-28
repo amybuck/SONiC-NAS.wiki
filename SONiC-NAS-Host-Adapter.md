@@ -6,18 +6,31 @@ This information describes how to obtain the source code, build, install and use
 * Accesses SONiC's networking features using either the Linux standard API or the SONiC Object Library
 * Provides a rich set of networking features including full access to the NPU ACL and QoS functionality using the SONiC Object Library.
 
-##Build SONiC for Dell Platforms
-See [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-nas-manifest/browse) for complete information on generating a SONiC image and packages.
-
 ##SONiC NAS Host-Adapter
 * [Install SONiC Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
 * [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
 
-##Architecture
-See [SONiC NAS Host-Adapter Architecture](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Host-Adapter-Architecture) for software platform architecture information that uses the SONiC NAS Host-Adapter.
-
-##Run-Time
-See [SONiC NAS Run-Time](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Run-Time) for system startup and processes.
-
 ##Repository
+The repository structure is organized around the main architecture components:
+
+* NAS
+* SAI
+* PAS
+* SDI
+* Infrastructure
+
+##Application Programming
+The SONiC NAS provides an object-centric API for application development. This API allows you to implement your own applications using a well-defined object model and set of programmatic APIs. The object model is defined using the YANG modeling language, or you can use other modeling languages. The APIs support C/C++ and Python programming languages. See Application Programming for SONiC for more information.
+
+##Hardware Virtualization
+The SONiC NAS Host-Adapter software supports hardware virtualization (or simulation). Software simulation of basic hardware functionality is provided ("white board"), and the higher layer software functionality can be developed and tested on generic PC/server hardware. See SONiC Hardware Virtualization for more information.
+
+##Limitations
+Only the Dell S6000-ON series is currently supported in this release. Other platforms may be supported in the future. Dell SONiC software uses on an earlier version of the SAI specification. The SONiC NAS host-adaptor implementation will be compliant to the future SAI API v1.0 when it becomes available.
+
+##Additional Links
+* [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-nas-manifest/browse) for complete information on generating a SONiC image and packages.
+* [SONiC NAS Run-Time](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Run-Time) for system startup and processes.
+* [SONiC NAS Host-Adapter Architecture](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Host-Adapter-Architecture) for software platform architecture information that uses the SONiC NAS Host-Adapter.
+* [SONiC NAS Host-Adapter Repository](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Host-Adapter-Repository) for complete details on all repositories.
