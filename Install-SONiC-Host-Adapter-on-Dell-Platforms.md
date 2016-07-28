@@ -72,4 +72,5 @@ Update and install the package.
     $ sudo apt-get install sonic-dell-s6000
 
 ##Where to Go Next
+* [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
 * [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
