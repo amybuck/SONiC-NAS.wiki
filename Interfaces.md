@@ -5,7 +5,7 @@ To manage interfaces, applications access physical and virtual ports using the L
 ##Map Physical Ports to Linux Interfaces
 Each physical port is mapped to an internal Linux interface as follows:
 
-> **eNSS-PPP-F.vvv**
+> eNSS-PPP-F.vvv
 
 e — Specifies an Ethernet port
 
