@@ -26,3 +26,7 @@ Select an option:
 * **Update ONIE** — Installs a new ONIE image.
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
+
+## Automatic Installation
+
+You can automatically (zero-touch) install an image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start an automatic installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
