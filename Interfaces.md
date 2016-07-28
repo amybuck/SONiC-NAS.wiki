@@ -126,3 +126,17 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
              TX packets:77 errors:0 dropped:0 overruns:0 carrier:0
              collisions:0 txqueuelen:0
              RX bytes:4224 (4.1 KiB)  TX bytes:15648 (15.2 KiB)
+
+####Delete Port from Bond Interface
+
+    $ ip link set e101-010-0 nomaster
+    $ ip link show | grep bond1
+    49: bond1: <NO-CARRIER,BROADCAST,MULTICAST,MASTER,UP> mtu 1500 qdisc noqueue state 
+    DOWN mode DEFAULT group default
+
+####Delete Bond Interface
+
+    $ ip link delete bond1
+    $ ip link show | grep bond1
+
+See [https://www.kernel.org/doc/Documentation/networking/bonding.txt](Bonding on kernel.org) for more information about how to use Linux bond interfaces, and see SONiC Object Library Application Examples to learn how to program a bond interface using the SONiC Object Library API.
