@@ -19,3 +19,7 @@ You have two available methods for configuration — SONiC Object Library APIs o
 * Layer 2 MAC address table configuration
 * QoS and ACL configuration
 * Port monitoring, sFlow configuration, and port and VLAN statistics
+
+##Where to Start?
+Depending on your network needs, select a feature to configure.
+* [Interfaces](https://github.com/amybuck/SONiC-NAS/wiki/Interfaces)
