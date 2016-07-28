@@ -27,4 +27,4 @@ Depending on your network needs, select a feature to configure.
 * [Layer 3](https://github.com/amybuck/SONiC-NAS/wiki/Layer-3)
 * [Monitoring](https://github.com/amybuck/SONiC-NAS/wiki/Monitoring)
 * [Access Control Lists (ACLs)](https://github.com/amybuck/SONiC-NAS/wiki/Access-Control-Lists-(ACLs))
-* [Quality of Service (QoS)][https://github.com/amybuck/SONiC-NAS/wiki/Quality-of-Service-(QoS)
+* [Quality of Service (QoS)][https://github.com/amybuck/SONiC-NAS/wiki/Quality-of-Service-(QoS))
