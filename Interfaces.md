@@ -153,12 +153,12 @@ The bridge interface is operationally up when at least one of its member interfa
 
     $ ip addr add 100.1.1.1 dev br100
     $ ifconfig br100
-    br100     Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:3c
-              inet addr:100.1.1.1  Bcast:0.0.0.0  Mask:255.255.255.255
-              inet6 addr: fe80::92b1:1cff:fef4:9d3c/64 Scope:Link
-              UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-              RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-              TX packets:7 errors:0 dropped:0 overruns:0 carrier:0
-              collisions:0 txqueuelen:0
-              RX bytes:0 (0.0 B)  TX bytes:738 (738.0 B)
+    br100    Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:3c
+             inet addr:100.1.1.1  Bcast:0.0.0.0  Mask:255.255.255.255
+             inet6 addr: fe80::92b1:1cff:fef4:9d3c/64 Scope:Link
+             UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+             RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+             TX packets:7 errors:0 dropped:0 overruns:0 carrier:0
+             collisions:0 txqueuelen:0
+             RX bytes:0 (0.0 B)  TX bytes:738 (738.0 B)
 
