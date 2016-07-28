@@ -14,8 +14,8 @@ You have two available methods for configuration — SONiC Object Library APIs o
 * **Layer 2 Bridging** — LLDP, STP, VLAN
 * **Layer 3 Routing** — ECMP, IPv4, IPv6, Unicast
 
-Features not available with Linux commands or Linux native APIs:
-* Fanout for interface
-* MAC address table for Layer 2 bridging
-* QoS and ACL for security
-* Port monitoring, sFlow, port and VLAN statistics for monitoring
+###Unavailable Features with Linux Commands
+* Fanout interface configuration
+* Layer 2 MAC address table configuration
+* QoS and ACL configuration
+* Port monitoring, sFlow configuration, and port and VLAN statistics
