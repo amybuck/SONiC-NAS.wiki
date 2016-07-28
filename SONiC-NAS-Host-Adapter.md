@@ -9,5 +9,7 @@ This information describes how to obtain the source code, build, install and use
 ##Build SONiC for Dell Platforms
 See [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-nas-manifest/browse) for complete information on generating a SONiC image and packages.
 
-##Where to Start
+##SONiC NAS Host-Adapter
 * [Install SONiC Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
+* [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
+* Network Configuration
