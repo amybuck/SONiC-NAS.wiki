@@ -20,8 +20,8 @@ When you power up the Dell switch, the boot menu displays with the ONIE software
 
 Select an option:
 
-* **Install OS** — Installs a SONiC image using automatic discovery of the network DHCP server.
-* **Rescue** — Installs a SONiC image manually if the network DHCP server is not found using automatic discovery.
+* **Install OS** — Installs a SONiC image using automatic-discovery of the network DHCP server.
+* **Rescue** — Installs a SONiC image manually if the network DHCP server is not found using automatic-discovery.
 * **Uninstall OS** — Deletes the contents of all disk partitions except ONIE.
 * **Update ONIE** — Installs a new ONIE image.
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
@@ -29,4 +29,8 @@ Select an option:
 
 ## Automatic Installation
 
-You can automatically (zero-touch) install an image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start an automatic installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
+You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
+
+## Manual Installation
+
+If you cannot use automatic-discovery (DHCP server not available), you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
