@@ -26,7 +26,7 @@ Use the `service _servicename_ status` command to check the status of the servic
       CGroup: /system.slice/snmpd.service
               └─930 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux ...  
 
-###Stop Service
+####Stop Service
 
     $ service snmpd stop
     $ service snmpd status
@@ -35,7 +35,7 @@ Use the `service _servicename_ status` command to check the status of the servic
       Active: inactive (dead) since Wed 2016-02-17 05:00:27 UTC; 3s ago
       Process: 3370 ExecStop=/etc/init.d/snmpd stop (code=exited, status=0/SUCCESS)
 
-###Start Service
+####Start Service
 
     $ service snmpd start
     $ service snmpd status
@@ -47,7 +47,7 @@ Use the `service _servicename_ status` command to check the status of the servic
       CGroup: /system.slice/snmpd.service
               └─3399 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux...
 
-###Restart Service
+####Restart Service
 
     $ service snmpd restart
     $ service snmpd status
@@ -60,23 +60,24 @@ Use the `service _servicename_ status` command to check the status of the servic
               └─3416 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux..
 
 ##SONiC Utility Commands
-View interface statistics and transceiver information:
+
+####View interface statistics and transceiver information
 
     $ sonic-ethtool
 
-View detailed statistics of a physical port:
+####View detailed statistics of a physical port
 
     $ sonic-show stats
 
-Fan out native 40G ports to 4x10G interfaces:
+####Fan-out native 40G ports to 4x10G interfaces
 
     $ sonic-config-fanout
 
-Run NPU diagnostic commands for Broadcom NPU platforms (using the Broadcom shell):
+####Run NPU diagnostic commands for Broadcom NPU platforms (using the Broadcom shell)
 
     $ sonic-switch-shell
 
-Configure set and get values for different switching entities:
+####Configure set and get values for different switching entities
 
     $ sonic-config-switch
 
