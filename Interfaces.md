@@ -56,7 +56,7 @@ See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC
 ##Fan-out (4x10G) Interfaces
 Using a breakout cable, you can split a 40GbE physical port into four (quad) 10GbE SFP+ ports — only if supported by the NPU. Each 4x10G port is represented by a Linux interface with a fan-out field in the interface name that identifies the 4x10G port.
 
-Use the `sonic-config-fanout` script to fan out a 40GbE port, or disable the port configuration, and return the physical port to 40G operation. Use the `true` optiom to enable 4x101G fan-out on a 40GbE port or use `false` to disable fan-out on the port.
+Use the `sonic-config-fanout` command to fan-out a 40GbE port, or disable the port configuration, and return the physical port to 40G operation. Use the `true` optiom to enable 4x101G fan-out on a 40GbE port or use `false` to disable fan-out on the port.
 
 > sonic-config-fanout [_linux-interface_] [true | false]
 
