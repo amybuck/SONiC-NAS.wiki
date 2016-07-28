@@ -6,5 +6,8 @@ This information describes how to obtain the source code, build, install and use
 * Accesses SONiC's networking features using either the Linux standard API or the SONiC Object Library
 * Provides a rich set of networking features including full access to the NPU ACL and QoS functionality using the SONiC Object Library.
 
+##Build SONiC for Dell Platforms
+See [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-nas-manifest/browse) for complete information on generating a SONiC image and packages.
+
 ##Where to Start
 * [Install SONiC Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
