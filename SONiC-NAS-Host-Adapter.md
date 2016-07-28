@@ -1,0 +1,8 @@
+# SONiC NAS Host-Adapter
+This information describes how to obtain the source code, build, install and use the SONiC NAS Host-Adapter software for Dell Platforms (supports S6000 only for SONiC R1.0). Also provided are brief descriptions of the architecture, run-time environment, and code structure of the SONiC NAS project.
+## SONiC NAS Host-Adapter Features
+* Provides an abstraction of hardware devices of network switching platforms in an Linux OS environment.
+* Uses standard open source software including an ONIE installer, and an unmodified Linux kernel based on Debian Jessie distribution.
+* Provides a robust and flexible programmatic API - SONiC Object Library
+* Provides a rich set of networking features including full access to the NPU ACL and QoS functionality using the SONiC Object Library.
+* Accesses SONiC's networking features using either the Linux standard API or the SONiC Object Library
