@@ -29,3 +29,16 @@ Linux interfaces are created during bootup and represent the physical ports on t
 
 ##Map CPU Port to Linux Interface
 The SONiC NAS Host-Adapter software creates a dedicated Linux interface that maps to the CPU port. Configure control-plane policy (CoPP) queue rates by specifying `npu0` as the port in the QoS SONiC Object Library API.
+
+##Physical Ports
+The status of a physical port is administratively down by default. Each interface has its own MAC address that is reserved and derived from the system MAC address. Use standard Linux commands (such as `ip route`) to configure physical interface parameters. 
+
+####Set MTU
+    $ ip link set dev e101-002-0 mtu 1400
+    $ ip link show e101-002-0
+    17: e101-002-0: <BROADCAST,MULTICAST> mtu 1400 qdisc noop state DOWN mode DEFAULT 
+    group default qlen 500
+        link/ether 90:b1:1c:f4:ab:f2 brd ff:ff:ff:ff:ff:ff
+        alias NAS## 0 29
+
+
