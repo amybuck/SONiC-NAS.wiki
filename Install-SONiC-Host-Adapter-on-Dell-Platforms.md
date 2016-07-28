@@ -13,3 +13,16 @@ Verify you have connected the ONIE-enabled device (S6000) before starting softwa
 1. Connect the Management port to the network to install and/or download a SONiC image.
 
 See your _Dell Getting Started Guide_ shipped with your switch to locate the Console and Management ports.
+
+##Install Generic SONiC Image
+
+When you power up the Dell switch, the boot menu displays with the ONIE software pre-loaded on your system.
+
+Select an option:
+
+* Install OS — Installs a SONiC image using automatic discovery of DHCP server.
+* Rescue — Installs a SONiC image manually if DHCP server not found in automatic discovery.
+* Uninstall OS — Deletes the contents of all disk partitions except ONIE.
+* Update ONIE — Installs a new ONIE image.
+* Embed ONIE — Formats an empty disk and installs ONIE.
+* Diag ONIE - Runs system diagnostics.
