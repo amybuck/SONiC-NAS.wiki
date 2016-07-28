@@ -1,3 +1,7 @@
+This information describes the support for configuring Layer 2 using Linux commands, including VLAN bridging, Spanning Tree, and LLDP. You can also write applications that access the SONiC Object Library API to configure Layer 2.
+
+##VLAN Bridging
+
 The SONiC NAS Host-Adapter software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance.
 
 This information includes how to configure Layer 2 bridging using Linux bridging commands. See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for examples of how to create a VLAN and assign members using the SONiC Object Library API.
