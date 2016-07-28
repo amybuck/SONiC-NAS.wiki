@@ -25,4 +25,4 @@ Select an option:
 * Uninstall OS — Deletes the contents of all disk partitions except ONIE.
 * Update ONIE — Installs a new ONIE image.
 * Embed ONIE — Formats an empty disk and installs ONIE.
-* Diag ONIE - Runs system diagnostics.
+* Diag ONIE — Runs system diagnostics.
