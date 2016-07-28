@@ -52,3 +52,40 @@ The status of a physical port is administratively down by default. Each interfac
             valid_lft forever preferred_lft forever
 
 See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) to learn how to program physical port configuration using the SONiC Object Library API.
+
+##Fan-out (4x10G) Interfaces
+Using a breakout cable, you can split a 40GbE physical port into four (quad) 10GbE SFP+ ports — only if supported by the NPU. Each 4x10G port is represented by a Linux interface with a fan-out field in the interface name that identifies the 4x10G port.
+
+Use the `sonic-config-fanout` script to fan out a 40GbE port, or disable the port configuration, and return the physical port to 40G operation.
+
+    sonic-config-fanout [linux-interface] [true | false]
+
+true — Enables 4x10G fan-out on a 40GbE port
+
+false — Disables 4x10G fan-out on a 40GbE port.
+
+    $ sonic-config-fanout e101-005-0 true
+    Key: 1.20.1310766.1310754.1310755.1310756.1310757.
+    base-port/physical/unit-id = 0
+    base-port/physical/phy-media = 1
+    base-port/physical/front-panel-number = 0
+    base-port/physical/loopback = 0
+    base-port/physical/hardware-port-id = 45
+    base-port/physical/npu-id = 0
+    base-port/physical/fanout-mode = 4
+    base-port/physical/breakout-capabilities  =  4,2
+    base-port/physical/port-id = 45
+    base-port/physical/slot-id = 0
+
+    Deleting.. e101-005-0
+    Completed...
+
+    Creating interface e101-005-1
+
+    Creating interface e101-005-2
+    Creating interface e101-005-3
+    Creating interface e101-005-4
+
+    Successfully created interfaces...
+
+
