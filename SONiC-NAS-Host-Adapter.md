@@ -15,8 +15,7 @@ The SONiC NAS Host-Adapter software supports hardware virtualization (or simulat
 ##Repository
 The repository structure is organized around the main architecture components:
 
-* NAS
-* SAI
+* NAS and SAI
 * PAS
 * SDI
 * Infrastructure
