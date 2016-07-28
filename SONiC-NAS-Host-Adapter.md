@@ -15,6 +15,9 @@ See [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-n
 * [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
 
 ##Architecture
+See [SONiC NAS Host-Adapter Architecture](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Host-Adapter-Architecture) for software platform architecture information that uses the SONiC NAS Host-Adapter.
 
 ##Run-Time
 See [SONiC NAS Run-Time](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Run-Time) for system startup and processes.
+
+##Repository
