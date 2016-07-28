@@ -14,7 +14,7 @@ Verify you have connected the ONIE-enabled device (S6000) before starting softwa
 
 See your _Dell Getting Started Guide_ shipped with your switch to locate the Console and Management ports.
 
-#Install Generic SONiC Image
+##Install Generic SONiC Image
 
 When you power up the Dell switch, the boot menu displays with the ONIE software pre-loaded on your system.
 
@@ -27,11 +27,11 @@ Select an option:
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
 
-## Automatic Installation
+### Automatic Installation
 
 You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
 
-## Manual Installation
+### Manual Installation
 
 If the DHCP server not available, you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
@@ -47,7 +47,7 @@ If the DHCP server not available, you must manually install the SONiC image over
 
 The ONIE software automatically reboots the switch. You are now ready to install the SONiC NAS Host-Adapter.
 
-# Install SONiC NAS Host-Adapter Packages
+## Install SONiC NAS Host-Adapter Packages
 If you have not configured the IP address for the Management port, use the `$ ifconfig eth0 <ipaddress> netmask <mask>` command. You are now ready to login and configure the network Management interface (see [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)).
 
 You can use two methods to install SONiC NAS Host-Adapter packages:
