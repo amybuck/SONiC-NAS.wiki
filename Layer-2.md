@@ -61,7 +61,7 @@ You can add a port to multiple VLAN domains. To add the same port to a second VL
 
 
 ***
-**Note**: All the interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID. You cannot configure e101-001-0.100 and e101-002-0.200 in the same Linux bridge instance.
+**Note**: All interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID. You cannot configure e101-001-0.100 and e101-002-0.200 in the same Linux bridge instance.
 ***
 
     $ brctl show
