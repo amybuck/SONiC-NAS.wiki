@@ -23,7 +23,7 @@ The repository structure is organized around the main architecture components:
 ##Limitations
 Only the Dell S6000-ON series is currently supported in this release. Other platforms may be supported in the future. Dell SONiC software uses on an earlier version of the SAI specification. The SONiC NAS host-adaptor implementation will be compliant to the future SAI API v1.0 when it becomes available.
 
-##Where to Start
+#Where to Start
 * [Install SONiC Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
 * [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
