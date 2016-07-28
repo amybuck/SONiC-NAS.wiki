@@ -6,3 +6,25 @@ Creating a VLAN using the Linux bridge command is a two-step process: create the
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/vlan_bridging.png)
 
+##Create Linux Bridge Instance and Add Tagged Member
+Create a bridge instance for the VLAN using the brctl addbr command. br100 is the name of the bridge instance used to model a VLAN. The software does not derive the VLAN ID from the name.
+
+    $ brctl addbr br100
+
+Add a tagged port to the VLAN using the ifconfig command. Ensure that the Linux interface mapped to the port being added to the VLAN does not have an IP address.
+
+    $ ifconfig e101-001-0
+    e101-001-0 Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:3c
+    inet addr:1.1.1.1  Bcast:1.1.1.255  Mask:255.255.255.0
+    BROADCAST MULTICAST  MTU:1500  Metric:1
+    RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+    TX packets:2221 errors:0 dropped:0 overruns:0 carrier:0
+    collisions:0 txqueuelen:500
+    RX bytes:0 (0.0 B)  TX bytes:523446 (511.1 KiB)
+
+If the interface already has an IP address, remove the IP address using the ip addr flush dev command before continuing to the next step.
+
+    $ ip addr flush dev e101-001-0
+
+
+
