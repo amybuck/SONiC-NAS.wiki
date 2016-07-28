@@ -12,4 +12,4 @@ See [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-n
 ##SONiC NAS Host-Adapter
 * [Install SONiC Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
-* Network Configuration
+* [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
