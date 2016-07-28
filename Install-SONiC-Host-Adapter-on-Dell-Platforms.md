@@ -41,5 +41,6 @@ If you cannot use automatic-discovery (DHCP server not available), you must manu
 1. (Optional) Stop the ONIE discovery process if using manual installation.  
 `$ onie-discovery-stop`
 1. Configure the Management port IP address.  
-`$ ifconfig eth0 _ipaddress_ netmask _mask_`
-1. Install the SONiC image on the switch.
+`$ ifconfig eth0 <ipaddress> netmask <mask>`
+1. Install the SONiC image on the switch.  
+`$ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64`
