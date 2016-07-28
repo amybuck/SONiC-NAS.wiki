@@ -30,3 +30,5 @@ Depending on your network needs, select a feature to configure.
 * [Quality of Service (QoS)](https://github.com/amybuck/SONiC-NAS/wiki/Quality-of-Service-(QoS))
 
 ##Additional Links
+* SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples)
+* SONiC Object Library Application Templates
