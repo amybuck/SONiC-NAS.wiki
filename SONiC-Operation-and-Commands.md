@@ -12,7 +12,7 @@ The Management port name is **eth0**, and the Management interface is configured
     netmask 255.255.0.0
     gateway 10.11.133.254
 
-After modifying the interfaces file, restart the networking services:
+After modifying the interfaces file, restart the networking service:
 
     $ service networking restart
 
@@ -59,3 +59,23 @@ Use the `service _servicename_ status` command to check the status of the servic
       CGroup: /system.slice/snmpd.service
               └─3416 /usr/sbin/snmpd -Lsd -Lf /dev/null -u snmp -g snmp -I -smux..
 
+##SONiC Utility Commands
+View interface statistics and transceiver information:
+
+    $ sonic-ethtool
+
+View detailed statistics of a physical port:
+
+    $ sonic-show stats
+
+Fan out native 40G ports to 4x10G interfaces:
+
+    $ sonic-config-fanout
+
+Run NPU diagnostic commands for Broadcom NPU platforms (using the Broadcom shell):
+
+    $ sonic-switch-shell
+
+Configure set and get values for different switching entities:
+
+    $ sonic-config-switch
