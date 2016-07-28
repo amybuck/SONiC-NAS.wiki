@@ -58,3 +58,7 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 ### SONiC NAS Host-Adapter Repository
 Configure /etc/apt/source.list to point to the external SONiC Host-Adapter package repository:
 > deb http://artifactory.force10networks.com/sonic official release
+
+Use `apt-get` to install the SONiC NAS Host-Adapter packages:
+> $ sudo apt-get update
+> $ sudo apt-get install sonic*
