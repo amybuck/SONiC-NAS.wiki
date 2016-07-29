@@ -1,4 +1,4 @@
-The information includes an example which shows the C header file generated from the [sFlow YANG model] by the SONiC Object Library YANG parser.
+The information includes an example which shows the C header file generated from the [sFlow YANG model](https://github.com/amybuck/SONiC-NAS/wiki/sFlow-using-YANG-and-Python) by the SONiC Object Library YANG parser.
 
 The YANG model has two top-level containers:
 * YANG list named entry
