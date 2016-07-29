@@ -1,1 +1,1 @@
-blah
+The Python example shows how to use a YANG model to configure a new sFlow entry. See [SONiC Object Library Application Templates] for information on how to write an application to configure SONiC NAS Host-Adapter. The example uses the SONiC Object Library Python utility cps_utils to create objects and transactions.
