@@ -1,4 +1,4 @@
-This information provides information on the SONiC run-time NAS processes and components.
+This information describes the SONiC NAS run-time processes and components.
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/run_time.png)
 
