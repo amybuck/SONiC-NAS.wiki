@@ -1,7 +1,7 @@
 ##Requirements
 * Dell ONIE-enabled hardware device with ONIE pre-installed (release 1.0 only supports the S6000-ON series)
 * SONiC ONIE installer binary
-* SONiC NAS Host-Adapter package
+* SONiC NAS Host-Adapter packages
 
 ##Prerequisites
 
@@ -57,10 +57,10 @@ If the DHCP server not available, you must manually install the SONiC image over
     `$ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64`
 
 
-The ONIE software automatically reboots the switch. You are now ready to install the SONiC NAS Host-Adapter.
+The ONIE software automatically reboots the switch. You are now ready to install SONiC NAS Host-Adapter packages.
 
 ## Install SONiC NAS Host-Adapter Packages
-Before installing the SONiC Host-Adapter package, configure the IP address for the Management port (if not previously configured).
+Before installing SONiC Host-Adapter packages, configure the IP address for the Management port (if not previously configured).
 
     $ ifconfig eth0 <ipaddress> netmask <mask>
 
