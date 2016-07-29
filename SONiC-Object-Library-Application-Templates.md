@@ -9,27 +9,27 @@ This information includes templates for developing applications in C/C++ and Pyt
 ##C Template — Server Application
 Templates for the structure of a CPS server (object owner) implemented in C, including read and write functions for:
 
-* `get` operations (read function, `xyz_read`)
-* `set`, `create`, `delete`, `action` operations (`xyz_write`)
+* get operations (read function, `xyz_read`)
+* set, create, delete, action operations (`xyz_write`)
 * Rollback of failed transactions (`xyz_rollback`)
 
 See [c-template-server-application.c] to download template.
 
 ##Python Template — Server Application
-Template for the structure of a server (object owner) implemented in Python, including the transaction callback handler for `set`, `create`, `delete`, `action` operations, and a separate handler for `get` operations. 
+Template for the structure of a server (object owner) implemented in Python, including the transaction callback handler for set, create, delete, action operations, and a separate handler for get operations. 
 
 See [python-server-template.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/python-server-template.py) to download template.
 
 ##C Template — Client Application
 Templates for the structure of a client application implemented in C, including read and write functions for:
 
-* `get` requests, including building keys and object lists
-* `set` requests, using a transaction
+* get requests, including building keys and object lists
+* set requests, using a transaction
 
 See [c-client-template.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/c-client-template.c) to download template.
 
 ##Python Template — Client Application
-Template for the structure of a client application implemented in Python, including the execution of a `get` request. 
+Template for the structure of a client application implemented in Python, including the execution of a get request. 
 
 See [python-client-application-template.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/python-client-application-template.py) to download template.
 
