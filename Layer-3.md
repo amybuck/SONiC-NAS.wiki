@@ -163,7 +163,7 @@ When you configure an IP address, use any Linux utility command such as ip addr 
 ####Enable Interfaces on R1 and R2
     $ ip link set dev e101-007-0 up  
 
-    $ip link set dev e101-001-0 up
+    $ ip link set dev e101-001-0 up
 
 ####Configure Static Route to Server on R1
     $ ip route add 12.1.1.0/24 via 10.1.1.2
