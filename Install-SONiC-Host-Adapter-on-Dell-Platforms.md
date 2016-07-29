@@ -60,7 +60,9 @@ If the DHCP server not available, you must manually install the SONiC image over
 The ONIE software automatically reboots the switch. You are now ready to install the SONiC NAS Host-Adapter.
 
 ## Install SONiC NAS Host-Adapter Packages
-If you have not configured the IP address for the Management port, use the `$ ifconfig eth0 <ipaddress> netmask <mask>` command. You are now ready to login and configure the network Management interface (see [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)).
+Configure the Management port IP address if the port is not configured.
+
+    $ ifconfig eth0 <ipaddress> netmask <mask>`
 
 You can use two methods to install SONiC NAS Host-Adapter packages:
 
