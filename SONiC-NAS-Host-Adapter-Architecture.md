@@ -25,10 +25,7 @@ The SONiC Object Library framework supports a publisher/subscriber model. Server
 ###Network Adaptation Service (NAS)
 The NAS manages the high-level network processor (NPU) abstraction and adaptation. The NAS abstracts and aggregates the core functionality required for networking access at Layer 1 (physical layer), Layer 2 (VLAN, link aggregation), Layer 3 (routing), ACL, QoS, and network monitoring. 
 
-The NAS enables adaptation of the low-level switch abstraction provided by the Switch Abstraction Interface (SAI) for:
-
-* Standard Linux networking APIs and interfaces
-* SONiC-specific Object Library API functionality
+The NAS enables adaptation of the low-level switch abstraction provided by the Switch Abstraction Interface (SAI) for standard Linux networking APIs and interfaces, and SONiC-specific Object Library API functionality. 
 
 The NAS is also responsible for providing packet I/O services, using the Linux kernel IP stack.
 
@@ -46,3 +43,11 @@ The PAS Object API allows user applications to:
 * Read power levels reported by PSUs
 * Get system inventory and EEPROM information
 * Set transceiver module state (Tx laser on/off) and get module information
+
+The PAS detects:
+
+* Common field replaceable units (FRUs), such as PSUs and fans, and insertion and removal events
+* Over-temperature events for pre-defined temperature thresholds
+* Transceiver insertion on physical ports
+
+
