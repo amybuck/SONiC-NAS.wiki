@@ -4,5 +4,13 @@ This information includes templates for developing applications in C/C++ and Pyt
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/client_server_interaction.png)
 
 ####Example Interactions between Publisher and Subscriber Applications
-![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/publisher_subscriber_interaction.png)
+![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/publisher_subscriber_interactions.png)
 
+##C Template: Server Application
+Templates for the structure of a CPS server (object owner) implemented in C, including read and write functions for:
+
+* `get` operations (read function, `xyz_read`)
+* `set`, `create`, `delete`, `action` operations (`xyz_write`)
+* Rollback of failed transactions (`xyz_rollback`)
+
+See [c-template-server-application.c](http://confluence.force10networks.com/download/attachments/46104747/c-template-server-application.c?version=1&modificationDate=1466477312000&api=v2) for more information.
