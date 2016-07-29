@@ -27,10 +27,10 @@ SONiC Object Library concepts:
 
 * Entities handled by the SONiC Object Library infrastructure are called objects — the temperature sensor and the fan are both modeled as objects.
 * Objects have attributes such as temperature value (for the sensor object) and fan speed (for the fan object).
-* Applications can publish events - when and how events are generated is controlled by the application implementation. An application can publish an event when the value of an attribute changes or when the value of an attribute crosses a threshold.
+* Applications can publish events — when and how events are generated is controlled by the application implementation. An application can publish an event when the value of an attribute changes or when the value of an attribute crosses a threshold.
 * Applications can subscribe to (listen for) events.
 * Applications can request operations to be performed on objects — a set operation. A service, which registers for the ownership of the specific object category, performs the operation.
-* The SONiC Object Library API provides database-like semantics. Services that implement operations (object owners) do not necessarily persistently store attribute values.
+* The SONiC Object Library API provides database-like semantics — services that implement operations (object owners) do not necessarily persistently store attribute values.
 
 The PAS registers for ownership of both the temperature sensor and fan object types. The PAS application periodically reads the value of a temperature sensor. When the temperature is greater than a pre-defined threshold, the PAS creates an over-temperature event.
 
