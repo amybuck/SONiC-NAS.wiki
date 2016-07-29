@@ -11,7 +11,7 @@ Features include:
 * Introspection
 
 ***
-**Note**: The SONiC NAS Host-Adapter code and examples use the term control plane service (CPS) instead of SONiC Object Library, and the two terms are equivalent.
+**Note**: The SONiC NAS Host-Adapter code and examples use control plane service (CPS) instead of SONiC Object Library — the two terms are equivalent.
 ***
 
 ##Client and Server Applications
