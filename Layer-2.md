@@ -82,4 +82,12 @@ You can add a Linux bond interface to a VLAN domain. In the following command, b
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/add_linux_bond_interface.png)
 
-###Remove Port Member from VLAN
+###Remove Port Member from VLAN — Remove Member from Bridge Instance
+
+    $ brctl delif br200 e101-001-0.100
+
+###Delete VLAN — Delete Bridge Instance
+
+    $ brctl delbr br200
+
+##Spanning Tree
