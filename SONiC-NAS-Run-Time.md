@@ -30,8 +30,8 @@ The NAS daemon registers with the object library as a server application to prov
 ##File System Organization
 The SONiC NAS host-adapter uses a standard Linux ext4 file system. The Linux packages required for SONiC software are installed on the file system as per standard Linux package locations.
 
-* `/usr/bin/` — Contains binaries, libraries, and YANG models.
-* `/etc/sonic/` — Contains platform description files and default configuration files.
+* `/usr/bin/` — Contains binaries, libraries, and YANG models
+* `/etc/sonic/` — Contains platform description files and default configuration files
 
 The platform files contain hardware module descriptions that apply to the current platform — the number of physical ports, fans, and power supplies. The default configuration files contain initialization information applicable to the current platform, such as the initial SAI configuration and system ACL rules applied at initialization.
 
