@@ -44,7 +44,7 @@ Verify the VLAN configuration using the brctl show command.
     bridge name     bridge id               STP enabled     interfaces
     br100           8000.90b11cf49d3c       no              e101-001-0.100
 
-####Add Linux Interface
+###Add Linux Interface
 You can add a Linux interface directly to a Linux bridge as an untagged member without creating a separate VLAN-specific virtual link. The interface does not have the .100 suffix, which means the interface is an untagged VLAN member.
 
     $ brctl addif br100 e101-002-0
@@ -56,7 +56,7 @@ A physical port can be an untagged member of only a single VLAN, and you can add
     br100           8000.90b11cf49d3c       no              e101-001-0.100
                                                             e101-002-0    
 
-####Add Port to Multiple VLAN Domains
+###Add Port to Multiple VLAN Domains
 You can add a port to multiple VLAN domains. To add the same port to a second VLAN, create another VLAN tagged virtual link on the e101-001-0 interface and add the new virtual link to the Linux bridge instance.
 
     $ brctl addbr br200
@@ -74,7 +74,7 @@ You can add a port to multiple VLAN domains. To add the same port to a second VL
                                                             e101-002-0
     br200           8000.90b11cf49d3c       no              e101-001-0.200
 
-####Add Linux Bond Interface
+###Add Linux Bond Interface
 You can add a Linux bond interface to a VLAN domain. In the following command, bond1 is a Linux interface that maps to a LAG port in the NPU. Use the ip link add link command to add the LAG port to the VLAN associated with the bridge instance in the NPU.
     
     $ ip link add link bond1 name bond1.200 type vlan id 200
