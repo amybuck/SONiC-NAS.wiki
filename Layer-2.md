@@ -169,9 +169,6 @@ SONiC NAS Host-Adaptor supports the Linux link layer discovery protocol (LLDP) d
     -------------------------------------------------------------------------------
 
 ##MAC Address Forwarding Database
-The SONiC NAS Host-Adaptor provides a SONiC Object Library API/data model for configuring and managing the MAC forwarding database using the SONiC Object Library API. See SONiC Object Library Application Examples for an example of how to access and configure the MAC address forwarding database (FDB).
+The SONiC NAS Host-Adaptor provides a SONiC Object Library API/data model for configuring and managing the MAC forwarding database using the SONiC Object Library API. See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for an example of how to access and configure the MAC address forwarding database (FDB).
 
 The SONiC NAS Host-Adaptor implementation does not support Linux commands to configure the MAC Address FDB.
-
-
-
