@@ -2,4 +2,4 @@
 
 ## SONiC NAS Software Processes
 
-* sonic_object_service - Runs the CPS broker which mediates all CPS operations and events.
+* `sonic_object_service` - Runs the CPS broker which mediates all CPS operations and events.
