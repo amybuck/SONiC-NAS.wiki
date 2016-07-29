@@ -8,6 +8,7 @@ Each physical port is mapped to an internal Linux interface as follows:
 > eNSS-PPP-F.vvv
 
 e — Specifies an Ethernet port
+
 _N_ — Specifies the node ID (always set to 1)
 
 _SS_ — Specifies the slot number (always set to 1)
