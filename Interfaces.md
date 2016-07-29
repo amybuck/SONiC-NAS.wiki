@@ -35,6 +35,7 @@ The status of a physical port is administratively down by default. Each interfac
 
 ####Set MTU
     $ ip link set dev e101-002-0 mtu 1400
+
     $ ip link show e101-002-0
     17: e101-002-0: <BROADCAST,MULTICAST> mtu 1400 qdisc noop state DOWN mode DEFAULT 
     group default qlen 500
@@ -98,6 +99,7 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
 ####Bring Up Bond Interface
 
     $ ip link set dev bond1 up
+
     $ ip link show|grep bond1 
     50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state 
     UNKNOWN mode DEFAULT group default
@@ -117,6 +119,7 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
 ####Configure IP Address on Bond Interface
 
     $ ip addr add 20.1.1.1/24 dev bond1
+
     $ ifconfig bond1
     bond1    Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:60
              inet addr:20.1.1.1  Bcast:0.0.0.0  Mask:255.255.255.0
@@ -130,6 +133,7 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
 ####Delete Port from Bond Interface
 
     $ ip link set e101-010-0 nomaster
+
     $ ip link show | grep bond1
     49: bond1: <NO-CARRIER,BROADCAST,MULTICAST,MASTER,UP> mtu 1500 qdisc noqueue state 
     DOWN mode DEFAULT group default
@@ -137,6 +141,7 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
 ####Delete Bond Interface
 
     $ ip link delete bond1
+
     $ ip link show | grep bond1
 
 See [Bonding on kernel.org](https://www.kernel.org/doc/Documentation/networking/bonding.txt) for more information about how to use Linux bond interfaces, and see [SONiC Object Library Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) to learn how to program a bond interface using the SONiC Object Library API.
@@ -152,6 +157,7 @@ The bridge interface is operationally up when at least one of its member interfa
     br100           8000.90b11cf49d3c       no              e101-001-0.100
 
     $ ip addr add 100.1.1.1 dev br100
+
     $ ifconfig br100
     br100    Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:3c
              inet addr:100.1.1.1  Bcast:0.0.0.0  Mask:255.255.255.255
@@ -161,4 +167,3 @@ The bridge interface is operationally up when at least one of its member interfa
              TX packets:7 errors:0 dropped:0 overruns:0 carrier:0
              collisions:0 txqueuelen:0
              RX bytes:0 (0.0 B)  TX bytes:738 (738.0 B)
-
