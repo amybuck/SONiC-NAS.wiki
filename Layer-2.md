@@ -101,6 +101,48 @@ SONiC NAS Host Adapter supports Spanning Tree provisioning using the SONiC Objec
 
 You can run Spanning Tree protocols, such as STP, RSTP, PVST, and MSTP.
 
-See the `dell-base-stp.yang` model for the supported STP parameters. See [Application Programming for SONiC] for information about how to configure the system using YANG models and the SONiC Object Library API.
+See the `dell-base-stp.yang` model for the supported STP parameters. See [Application Programming for SONiC](https://github.com/amybuck/SONiC-NAS/wiki/Application-Programming-for-SONiC) for information about how to configure the system using YANG models and the SONiC Object Library API.
 
 Linux STP does not support Spanning Tree groups. You can enable Spanning Tree independently in each bridge instance using Linux. The software treats STP enabled in a bridge instance as a separate Spanning Tree group for each VLAN. If a Linux bridge contains only untagged ports, the software does not support the Spanning Tree protocol on the bridge.
+
+###Enable Spanning Tree Protocol in Linux Bridge
+Create a VLAN in the Linux bridge (see [VLAN Bridging](##VLAN Bridging), and then enable STP on the bridge.
+
+    $ brctl stp br100 on
+    $ brctl show br100
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf4a918       yes             e101-001-0.100
+
+    $ brctl showstp br100
+    br100
+    bridge id              8000.90b11cf4a918
+    designated root        8000.90b11cf4a918
+    root port                 0                    path cost                  0
+    max age                  20.00                 bridge max age            20.00
+    hello time                2.00                 bridge hello time          2.00
+    forward delay            15.00                 bridge forward delay      15.00
+    ageing time             300.00
+    hello timer               0.00                 tcn timer                  0.00
+    topology change timer     0.00                 gc timer                   0.00
+    flags
+    e101-001-0.100 (1)
+    port id                8001                    state                  disabled
+    designated root        8000.90b11cf4a918       path cost                100
+    designated bridge      8000.90b11cf4a918       message age timer          0.00
+    designated port        8001                    forward delay timer        0.00
+    designated cost           0                    hold timer                 0.00
+    flags
+
+###Disable STP in Linux Bridge
+
+    $ brctl stp br100 off
+    $ brctl show br100  
+    bridge name     bridge id               STP enabled     interfaces
+    br100           8000.90b11cf4a918       no              e101-001-0.100
+
+When you enable STP in a Linux bridge which has tagged VLAN interfaces, the system creates a new Spanning Tree group and associates the VLAN ID of the bridge with the newly created Spanning Tree group. When you delete a bridge from the Linux kernel, the corresponding Spanning Tree group is deleted.
+
+
+***
+**Note**: The SONiC NAS Host-Adapter does not support RSTP, MSTP, and RPVST in a Linux bridge due to a Linux kernel limitation. STP is not supported on a bridge which has multiple member interfaces with different VLAN IDs.
+***
