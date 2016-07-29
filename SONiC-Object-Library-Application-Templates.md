@@ -18,7 +18,7 @@ See [c-template-server-application.c] to download template.
 ##Python Template — Server Application
 Template for the structure of a server (object owner) implemented in Python, including the transaction callback handler for `set`, `create`, `delete`, `action` operations, and a separate handler for `get` operations. 
 
-See [python-server-template.py] to download template.
+See [python-server-template.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/python-server-template.py) to download template.
 
 ##C Template — Client Application
 Templates for the structure of a client application implemented in C, including read and write functions for:
