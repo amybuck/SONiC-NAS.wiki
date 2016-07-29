@@ -60,7 +60,9 @@ A physical port can be an untagged member of only a single VLAN, and you can add
 You can add a port to multiple VLAN domains. To add the same port to a second VLAN, create another VLAN tagged virtual link on the e101-001-0 interface and add the new virtual link to the Linux bridge instance.
 
     $ brctl addbr br200
+
     $ ip link add link e101-001-0 name e101-001-0.200 type vlan id 200
+
     $ brctl addif br200 e101-001-0.200
 
 
@@ -78,6 +80,7 @@ You can add a port to multiple VLAN domains. To add the same port to a second VL
 You can add a Linux bond interface to a VLAN domain. In the following command, bond1 is a Linux interface that maps to a LAG port in the NPU. Use the ip link add link command to add the LAG port to the VLAN associated with the bridge instance in the NPU.
     
     $ ip link add link bond1 name bond1.200 type vlan id 200
+
     $ brctl addif br200 bond1.200
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/add_linux_bond_interface.png)
@@ -109,6 +112,7 @@ Linux STP does not support Spanning Tree groups. You can enable Spanning Tree in
 Create a VLAN in the Linux bridge (see [VLAN Bridging](##VLAN Bridging), and then enable STP on the bridge.
 
     $ brctl stp br100 on
+
     $ brctl show br100
     bridge name     bridge id               STP enabled     interfaces
     br100           8000.90b11cf4a918       yes             e101-001-0.100
@@ -136,6 +140,7 @@ Create a VLAN in the Linux bridge (see [VLAN Bridging](##VLAN Bridging), and the
 ###Disable STP in Linux Bridge
 
     $ brctl stp br100 off
+
     $ brctl show br100  
     bridge name     bridge id               STP enabled     interfaces
     br100           8000.90b11cf4a918       no              e101-001-0.100
