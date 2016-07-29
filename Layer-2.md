@@ -91,3 +91,16 @@ You can add a Linux bond interface to a VLAN domain. In the following command, b
     $ brctl delbr br200
 
 ##Spanning Tree
+SONiC NAS Host Adapter supports Spanning Tree provisioning using the SONiC Object Library API, including:
+
+* Create a new Spanning Tree group
+* Add VLANs to a Spanning Tree group
+* Remove VLANs from a Spanning Tree group
+* Change the STP state of ports mapped to a Spanning Tree group
+* Delete a Spanning Tree group
+
+You can run Spanning Tree protocols, such as STP, RSTP, PVST, and MSTP.
+
+See the `dell-base-stp.yang` model for the supported STP parameters. See [Application Programming for SONiC] for information about how to configure the system using YANG models and the SONiC Object Library API.
+
+Linux STP does not support Spanning Tree groups. You can enable Spanning Tree independently in each bridge instance using Linux. The software treats STP enabled in a bridge instance as a separate Spanning Tree group for each VLAN. If a Linux bridge contains only untagged ports, the software does not support the Spanning Tree protocol on the bridge.
