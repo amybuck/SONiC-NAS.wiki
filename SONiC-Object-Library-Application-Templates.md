@@ -13,9 +13,42 @@ Templates for the structure of a CPS server (object owner) implemented in C, inc
 * `set`, `create`, `delete`, `action` operations (`xyz_write`)
 * Rollback of failed transactions (`xyz_rollback`)
 
-See [c-template-server-application.c](http://confluence.force10networks.com/download/attachments/46104747/c-template-server-application.c?version=1&modificationDate=1466477312000&api=v2) for more information.
+See [c-template-server-application.c] to download template.
 
 ##Python Template — Server Application
-Template for the structure of a server (object owner) implemented in Python, including the transaction callback handler for `set`, `create`, `delete`, `action` operations, and a separate handler for `get` operations.
+Template for the structure of a server (object owner) implemented in Python, including the transaction callback handler for `set`, `create`, `delete`, `action` operations, and a separate handler for `get` operations. 
 
-See [python-server-template.py](http://confluence.force10networks.com/download/attachments/46104747/python-server-template.py?version=1&modificationDate=1466733482000&api=v2) for more information.
+See [python-server-template.py] to download template.
+
+##C Template — Client Application
+Templates for the structure of a client application implemented in C, including read and write functions for:
+
+* `get` requests, including building keys and object lists
+* `set` requests, using a transaction
+
+See [c-client-template.c] to download template.
+
+##Python Template — Client Application
+Template for the structure of a client application implemented in Python, including the execution of a `get` request. 
+
+See [python-client-application-template.py] to download template.
+
+##C Template — Event Publisher Application
+Template for the structure of a CPS event publisher implemented in C, including the initialization of the event service, connection to the SONiC Object Library service, and the event publish operation. You must de-allocate (delete) the object after it is published.
+
+See [c-template-event-publisher-application.c] to download template.
+
+##Python Template — Event Publisher Application
+Template for the structure of an event publisher is implemented in Python.
+
+See [python-event-publisher-application.py] to download template.
+
+##C Template — Event Subscriber Application
+Template for the structure of an event subscriber implemented in C. It includes the initialization of the event service and event processing thread, registration of the event handler function and event processing callback. The key list specified in the registration is used to determine the events delivered to the application (list contains a single element).
+
+See [c-template-event-subscriber-application.c] to download template.
+
+##Python Template — Event Subscriber Application
+Template for the structure of an event subscriber implemented in Python. The application registers for events, and then waits for events in a loop. 
+
+See [python-event-subscriber-application.py] to download template.
