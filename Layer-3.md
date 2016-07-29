@@ -186,6 +186,7 @@ When you configure an IP address, use any Linux utility command such as ip addr 
     10.1.1.1     ether   74:e6:e2:f6:af:87   C               e101-007-0
     12.1.1.2     ether   00:00:00:1d:9a:be   C               e101-001-0
 
-See [SONiC Object Library Application Examples] for information about how to program routes using the SONiC Object Library API.
+See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for information about how to program routes using the SONiC Object Library API.
 
 ##Dynamic Routing
+To enable dynamic routing, configure BGP and OSPF using open-source routing stacks, such as Quagga, Bird, and other third-party applications.
