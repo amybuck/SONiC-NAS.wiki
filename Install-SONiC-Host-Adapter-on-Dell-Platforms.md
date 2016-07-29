@@ -38,7 +38,7 @@ You can automatically (zero-touch) install a SONiC image using the ONIE discover
 If the DHCP server not available, you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
 1. Store the SONiC image on an HTTP/TFTP/FTP server.
-1. (Optional) Install Python if not already installed.
+1. (Optional) Install Python (if not previously installed).
 
     `$ sudo apt-get install python`
 
