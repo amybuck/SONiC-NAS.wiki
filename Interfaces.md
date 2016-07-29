@@ -2,12 +2,6 @@ This information describes how to create and manage physical and virtual interfa
 
 To manage interfaces, applications access physical and virtual ports using the Linux interfaces to which they are mapped. SONiC NAS Host-Adapter allocates an `ifindex` for each Linux interface. The `ifindex` value is used in SONiC Object Library APIs to refer to a Linux interface.
 
-* [Map CPU Port to Linux Interface](##Map CPU Port to Linux Interface)
-* [Physical Ports](##Physical Ports)
-* [Fanout Interfaces](##Fanout Interfaces)
-* [Port Channel (LAG) Bond Interfaces](##Port Channel (LAG) Bond Interfaces)
-* [VLAN Bridge Interface](##VLAN Bridge Interface)
-
 ##Map Physical Ports to Linux Interfaces
 Each physical port is mapped to an internal Linux interface as follows:
 
