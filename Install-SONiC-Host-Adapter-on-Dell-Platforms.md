@@ -1,7 +1,7 @@
 ##Requirements
 * Dell ONIE-enabled hardware device with ONIE pre-installed (release 1.0 only supports the S6000-ON series)
 * SONiC ONIE installer binary
-* SONiC NAS Host-Adpater package
+* SONiC NAS Host-Adapter package
 
 ##Prerequisites
 
@@ -38,6 +38,10 @@ You can automatically (zero-touch) install a SONiC image using the ONIE discover
 If the DHCP server not available, you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
 1. Store the SONiC image on an HTTP/TFTP/FTP server.
+1. (Optional) Install Python if not already installed.
+
+    `$ sudo apt-get install python`
+
 1. Power up the switch and boot ONIE.
 1. Select `ONIE: Install` for automatic-discovery or `ONIE: Rescue` for manual installation.
 1. (Optional) Stop the ONIE discovery process if using manual installation.  
