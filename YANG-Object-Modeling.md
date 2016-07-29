@@ -17,6 +17,21 @@ In a C/C++ application, include the generated C header to use the object key and
 
 Python values present in the top-level dictionary:
 
-* data
-* key
-* operation
+* data — Python dictionary containing the actual values of an object. Each element in the dictionary is a key-value pair, where the key is an attribute name and the value is a byte array or another dictionary. Depending on the object, the data dictionary may contain other dictionaries and a CPS key_data attribute that contains the instance keys for the object.
+* key — String that indicates the CPS key as a string or an alias.
+* operation — Indicates whether an object is related to a `set`, `delete`, `create`, or `action` transaction (used when events are received).
+
+##Object Dictionary Support
+The object dictionary APIs access metadata for each YANG model. The dictionary contains the following items for each YANG class or attribute:
+
+* Static key of the element (including the elements hierarchy)
+* Type of element
+* Documentation associated with the element
+* Model type (attribute, attribute-list, or object)
+* Unique attribute identifier
+
+You can access the SONiC Object Library object dictionary in both C/C++ and Python.
+
+###Examples
+* C Header Generated from YANG Model
+* Configure sFlow using YANG and Python 
