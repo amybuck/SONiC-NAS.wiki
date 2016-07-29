@@ -14,3 +14,5 @@ Templates for the structure of a CPS server (object owner) implemented in C, inc
 * Rollback of failed transactions (`xyz_rollback`)
 
 See [c-template-server-application.c](http://confluence.force10networks.com/download/attachments/46104747/c-template-server-application.c?version=1&modificationDate=1466477312000&api=v2) for more information.
+
+##Python Template
