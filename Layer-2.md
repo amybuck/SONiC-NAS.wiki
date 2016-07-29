@@ -79,3 +79,7 @@ You can add a Linux bond interface to a VLAN domain. In the following command, b
     
     $ ip link add link bond1 name bond1.200 type vlan id 200
     $ brctl addif br200 bond1.200
+
+![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/add_linux_bond_interface.png)
+
+###Remove Port Member from VLAN
