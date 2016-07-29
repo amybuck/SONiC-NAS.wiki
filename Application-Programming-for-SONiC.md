@@ -156,7 +156,7 @@ The SONiC Object Library API provides functions for:
 * Operations
 
 ##Object Model Representation
-SONiC NAS host-adapter uses YANG to represent its object model. YANG object-model files are converted to C object-model header files for the SONiC Object Library, which you use to develop applications. Other modeling languages can also be used, provided that a suitable parser and header file generation tool are developed. See YANG Object Modeling for complete information.
+SONiC NAS host-adapter uses YANG to represent its object model. YANG object-model files are converted to C object-model header files for the SONiC Object Library, which you use to develop applications. Other modeling languages can also be used, provided that a suitable parser and header file generation tool are developed. See [YANG Object Modeling](https://github.com/amybuck/SONiC-NAS/wiki/YANG-Object-Modeling) for complete information.
 
 ##API Language Support
 SONiC Object Library provides C/C++ and Python application programming interfaces. 
