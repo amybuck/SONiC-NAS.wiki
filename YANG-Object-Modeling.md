@@ -33,5 +33,5 @@ The object dictionary APIs access metadata for each YANG model. The dictionary c
 You can access the SONiC Object Library object dictionary in both C/C++ and Python.
 
 ###Examples
-* C Header Generated from YANG Model
-* Configure sFlow using YANG and Python 
+* [C Header Generated from YANG Model](https://github.com/amybuck/SONiC-NAS/wiki/C-Header-Generated-from-YANG-Model)
+* [sFlow using YANG and Python](https://github.com/amybuck/SONiC-NAS/wiki/sFlow-using-YANG-and-Python) 
