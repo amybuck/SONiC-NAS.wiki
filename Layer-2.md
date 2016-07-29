@@ -146,7 +146,32 @@ Create a VLAN in the Linux bridge (see [VLAN Bridging](##VLAN Bridging), and the
 
 When you enable STP in a Linux bridge which has tagged VLAN interfaces, the system creates a new Spanning Tree group and associates the VLAN ID of the bridge with the newly created Spanning Tree group. When you delete a bridge from the Linux kernel, the corresponding Spanning Tree group is deleted.
 
-
 ***
 **Note**: The SONiC NAS Host-Adapter does not support RSTP, MSTP, and RPVST in a Linux bridge due to a Linux kernel limitation. STP is not supported on a bridge which has multiple member interfaces with different VLAN IDs.
 ***
+
+##Link Layer Discovery Protocol
+SONiC NAS Host-Adaptor supports the Linux link layer discovery protocol (LLDP) daemon on Linux interfaces. The example shows sample output from the Linux LLDP daemon.
+
+    $ lldpcli show neighbors
+    -------------------------------------------------------------------------------
+    LLDP neighbors:
+    -------------------------------------------------------------------------------
+    Interface:    e101-003-0, via: LLDP, RID: 3, Time: 0 day, 01:17:18
+      Chassis:
+        ChassisID:    mac 90:b1:1c:f4:9d:3b
+        SysName:      OS10
+        Capability:   Repeater, on
+        Capability:   Bridge, on
+        Capability:   Router, on
+        Port:
+        PortID:       ifalias ethernet1/1/3
+    -------------------------------------------------------------------------------
+
+##MAC Address Forwarding Database
+The SONiC NAS Host-Adaptor provides a SONiC Object Library API/data model for configuring and managing the MAC forwarding database using the SONiC Object Library API. See SONiC Object Library Application Examples for an example of how to access and configure the MAC address forwarding database (FDB).
+
+The SONiC NAS Host-Adaptor implementation does not support Linux commands to configure the MAC Address FDB.
+
+
+
