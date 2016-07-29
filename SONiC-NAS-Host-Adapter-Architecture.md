@@ -75,3 +75,11 @@ Other approaches not mentioned above are also possible, as long as the implement
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/pas.png)
 
 The illustration shows a simple implementation of the standard SDI function [sdi_temperature_get](http://confluence.force10networks.com/download/attachments/45514856/sdi_thermal.c?version=1&modificationDate=1468462283000&api=v2) using sysfs. 
+
+###Platform Description Infrastructure
+The platform description infrastructure describes platform-specific configuration parameters — number of ports per system, supported transceiver modules, mapping of Linux interfaces to physical ports, and number of fans and power supply units. This component also contains the platform-specific system startup configuration and scripts.
+
+###Applications and Tools
+The SONiC NAS Host-Adapter software provides a set of tools and commands that allow system administrators to access Dell-specific hardware functionality such as physical port, transceiver information, and system inventory (see [SONiC Operation and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands) for more information).
+
+A Dell-implemented thermal control application is also provided to prevent damage of hardware components in case of overheating and/or fan failure.
