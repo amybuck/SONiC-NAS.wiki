@@ -11,4 +11,6 @@ This information describes how SONiC provides an abstraction of hardware devices
 
 * Applications and tools
 
+![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/sonic_components.png)
+
 
