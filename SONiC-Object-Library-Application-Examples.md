@@ -278,7 +278,7 @@ See [configure_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages
     inet 10.0.0.1/16 scope global e101-001-0 valid_lft forever preferred_lft forever
 
 ##Delete IP Address using Python
-**1.** Import the CPS and CPS object Python library.
+**1.** Import the CPS object Python library.
 
     import cps_utils
 
@@ -325,6 +325,9 @@ The return indicates that e101-001-0 has no IP address.
         link/ether 90:b1:1c:f4:aa:b3 brd ff:ff:ff:ff:ff:ff
 
 ##Create Route using Python
+
+**NOTE**: Refer to the `dell-base-route.yang` model which defines the route object and attributes before you configure route settings.
+
 **1.** Import the CPS and CPS object Python library.
 
     import cps_utils
@@ -427,6 +430,8 @@ Verify Route Deletion using Linux
     1.1.1.0/24 dev e101-001-0 proto kernel scope link src 1.1.1.1
 
 ## Configure ACL using Python
+
+**NOTE**: Refer to the `dell-base-acl.yang` model which defines an ACL object and attributes before you configure ACL settings.
 
 **1.** Import the CPS object Python library.
 
