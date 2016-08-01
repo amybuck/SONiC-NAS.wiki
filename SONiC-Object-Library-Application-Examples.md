@@ -12,11 +12,11 @@ This information includes application examples and explains how to write Python 
 
     base-vlan.cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Fill the 'id' attribute of this object with the VLAN ID.
+**3.** Define the `id` attribute of this object with the VLAN ID.
 
     cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",100)
 
-**4.** Fill the 'type' attribute of this object with L2 or L2 VLAN ID.
+**4.** Define the `type` attribute of this object with L2 or L2 VLAN ID.
 
     cps_obj.add_attr('if/interfaces/interface/type','ianaift:l2vlan')
 
@@ -65,19 +65,19 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     import cps
     import cps_object
 
-**2.** Create a CPS object from the YANG module 'dell-if'.
+**2.** Create a CPS object from the YANG module `dell-if`.
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Populate the VLAN attributes by adding VLAN ID.
+**3.** Populate the VLAN attributes and add the VLAN ID.
 
     cps_obj.add_attr('if/interfaces/interface/name','br100')
 
-**4.** Add e101-001-0 as a Linux port to the VLAN by setting the untagged-ports attribute as an untagged member of the VLAN.
+**4.** Add `e101-001-0` as the port and set the untagged-ports attribute.
 
     cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports','e101-001-0')
 
-**5.** Associate an operation with the CPS object. Use a set operation to modify the property of an existing VLAN.
+**5.** Associate a set operation with the CPS object to modify the property of an existing VLAN.
 
     cps_update = {'change':cps_obj.get(),'operation': 'set'}
 
@@ -125,29 +125,29 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
     import cps
     import cps_object
 
-**2.** Create CPS object.
+**2.** Create a CPS object from the YANG model `dell-if`.
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Populate the Vlan attributes VLAN_ID='br100'.
+**3.** Populate the VLAN attributes by adding the VLAN ID.
 
     VLAN_ID='br100'
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
 
-**4.** Delete the untagged-ports from VLAN, include the ports which is needed in the if_port_list.
+**4.** Delete the untagged-ports from the VLAN, and include the ports which are needed in the `if_port_list`.
 
     if_port_list=['e101-002-0']
     cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports',if_port_list)
 
-**5.** Associate a CPS Set Operation with the CPS Object.
+**5.** Associate a set operation with the CPS object to modify the property of an existing VLAN.
 
     cps_update = {'change':cps_obj.get(),'operation': 'set'}
 
-**6.** Add the CPS operation,obj pair to a new CPS Transaction.
+**6.** Add the CPS operation,object pair to a new CPS transaction.
 
     transaction = cps.transaction([cps_update])
 
-**7.** Check for failure.
+**7.** Verify the return value.
 
     if not transaction:
         raise RuntimeError ("Error in deleting ports to Vlan")
