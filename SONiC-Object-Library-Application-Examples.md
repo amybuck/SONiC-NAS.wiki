@@ -39,7 +39,7 @@ Verify the return value.
 
 See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_vlan.py) to download the Python application example.
 
-###Verify VLAN Creation using CPS get
+####Verify VLAN Creation using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan 
 
     Key: 1.19.44.2883617.2883612.2883613.
@@ -97,6 +97,35 @@ Verify the return value.
          raise RuntimeError ("Error adding ports to Vlan")
 
 See [add_vlan_port.py](http://confluence.force10networks.com/download/attachments/46104751/add_vlan_port.py?version=1&modificationDate=1468256707000&api=v2) to download the Python application example.
+
+####Verify VLAN Port Addition using CPS get
+    # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
+
+    Key: 1.19.44.2883617.2883612.2883613.
+    dell-base-if-cmn/if/interfaces/interface/if-index = 43
+    dell-if/if/interfaces/interface/phys-address =
+    dell-if/if/interfaces/interface/untagged-ports = e101-003-0,e101-002-0,e101-001-0
+    base-if-vlan/if/interfaces/interface/id = 100
+    if/interfaces/interface/name = br100
+    dell-if/if/interfaces/interface/learning-mode = 1
+    if/interfaces/interface/enabled = 0
+
+    Key: 1.19.44.2883617.2883612.2883613.
+    dell-base-if-cmn/if/interfaces/interface/if-index = 3
+    dell-if/if/interfaces/interface/phys-address = 90:b1:1c:f4:ab:ed
+    base-if-vlan/if/interfaces/interface/id = 0
+    if/interfaces/interface/name = docker0
+    dell-if/if/interfaces/interface/learning-mode = 1
+    if/interfaces/interface/enabled = 0
+
+####Verify VLAN Port Addition using Linux
+    $ brctl show
+    bridge name   bridge id            STP     enabled interfaces
+    br100         8000.90b11cf4abee    no      e101-001-0
+                                               e101-002-0
+                                               e101-003-0
+
+
 
 ###Delete VLAN Port
 
