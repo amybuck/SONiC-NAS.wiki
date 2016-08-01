@@ -1,8 +1,6 @@
 This information includes application examples and explains how to write Python and C applications using the API.
 
-##Python Application Examples
-
-###Create VLAN
+##Create VLAN using Python
 ***
 **Note**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
 ***
@@ -65,7 +63,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     bridge   name             bridge   id                        STP   enabled             interfaces
     br100                     8000.000000000000                  no
 
-###Add VLAN Port
+##Add VLAN Port using Python
 Import the CPS and CPS object Python library.
 
     import cps
