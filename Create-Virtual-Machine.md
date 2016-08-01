@@ -9,7 +9,7 @@ On Microsoft Windows, ensure the installed directories are added to the PATH.
 * Install [pscp](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html), and ensure the installed directory is added to the PATH.
 
 ##Downloads
-You can download the the SONiC Virtual Machine tool for your specific host platform.
+You can download the the SONiC Virtual Machine tool for your specific host platform:
 * Windows Host — [vm.exe](http://build-eqx-01.force10networks.com//tftpboot/users/jghalam/VM/vm.exe)
 * Linux (Ubuntu) Host — [lvm](http://build-eqx-01.force10networks.com//tftpboot/users/jghalam/VM/lvm)
 * Mac OS X Host — [mvm](http://build-eqx-01.force10networks.com//tftpboot/users/jghalam/VM/mvm)
