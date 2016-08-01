@@ -66,6 +66,37 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     br100                     8000.000000000000                  no
 
 ###Add VLAN Port
+Import the CPS and CPS object Python library.
+
+    import cps
+    import cps_object
+
+Create a CPS object from the YANG module 'dell-if'.
+
+    cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
+
+Populate the VLAN attributes by adding VLAN ID.
+
+    cps_obj.add_attr('if/interfaces/interface/name','br100')
+
+Add e101-001-0 as a Linux port to the VLAN by setting the untagged-ports attribute as an untagged member of the VLAN.
+
+    cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports','e101-001-0')
+
+Associate an operation with the CPS object. Use a set operation to modify the property of an existing VLAN.
+
+    cps_update = {'change':cps_obj.get(),'operation': 'set'}
+
+Add the CPS operation and object pair to a new CPS transaction.
+
+    transaction = cps.transaction([cps_update])
+
+Verify the return value.
+
+    if not transaction:
+         raise RuntimeError ("Error adding ports to Vlan")
+
+See [add_vlan_port.py](http://confluence.force10networks.com/download/attachments/46104751/add_vlan_port.py?version=1&modificationDate=1468256707000&api=v2) to download the Python application example.
 
 ###Delete VLAN Port
 
