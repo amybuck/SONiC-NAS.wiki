@@ -16,8 +16,7 @@ The SONiC NAS Host-Adapter software supports hardware virtualization (or simulat
 The repository structure is organized around the main architecture components:
 
 * NAS and SAI
-* PAS
-* SDI
+* PAS and SDI
 * Infrastructure
 
 ##Limitations
@@ -27,7 +26,7 @@ Only the Dell S6000-ON series is currently supported in this release. Other plat
 * [Install SONiC Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
 * [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
-* [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-nas-manifest/browse) for complete information on generating a SONiC image and packages.
+* [Build SONiC](https://stash.force10networks.com/projects/SONIC/repos/sonic-nas-manifest/browse) 
 
 ##More Info
 
