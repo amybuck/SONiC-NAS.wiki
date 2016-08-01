@@ -119,34 +119,25 @@ See [add_vlan_port.py](http://confluence.force10networks.com/download/attachment
                                                e101-002-0
                                                e101-003-0
 
+##Delete VLAN Port using Python
+    #Python code block to delete port to VLAN
+    import cps
+    import cps_object
+    # Create CPS Object
+    cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
+    # Populate the Vlan attributes VLAN_ID='br100'
+    VLAN_ID='br100'
+    cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
+    # Delete the untagged-ports from VLAN, include the ports which is needed in the if_port_list
+    if_port_list=['e101-002-0']
+    cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports',if_port_list)
+    # Associate a CPS Set Operation with the CPS Object
+    cps_update = {'change':cps_obj.get(),'operation': 'set'}
+    # Add the CPS operation,obj pair to a new CPS Transaction
+    transaction = cps.transaction([cps_update])
+    # Check for failure
+    if not transaction:
+        raise RuntimeError ("Error in deleting ports to Vlan")
+    print "successful"
 
-
-###Delete VLAN Port
-
-###Configure IP Address
-
-###Delete IP Address
-
-###Configure Route
-
-###Delete Route
-
-###Configure ACL
-
-###Create ACL Table
-
-###Create ACL Entry
-
-###Delete ACL Entry
-
-##C Application Examples
-
-###Configure MAC Address Table Entry
-
-###Delete MAC Table Entry
-
-###Remove MAC Table Entries from Multiple VLANs
-
-###Register Events
-
-###Publish Events
+See [delete_port_vlan.py](http://confluence.force10networks.com/download/attachments/46104751/add_vlan_port.py?version=1&modificationDate=1468256707000&api=v2) to download the Python application example.
