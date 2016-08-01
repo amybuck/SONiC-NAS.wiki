@@ -36,7 +36,7 @@ This information explains how to write Python and C applications using the SONiC
 
 See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_vlan.py) to download the Python application example.
 
-####Verify VLAN Creation using CPS get
+### Verify VLAN Creation using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan 
 
     Key: 1.19.44.2883617.2883612.2883613.
@@ -55,7 +55,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
 
 **NOTE**: SONiC allocates an `ifindex` for each VLAN created and further CPS set and get operations can use `ifindex` as the key.
 
-####Verify VLAN Creation using Linux
+### Verify VLAN Creation using Linux
     $ brctl show
     bridge   name             bridge   id                        STP   enabled             interfaces
     br100                     8000.000000000000                  no
@@ -95,7 +95,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
 
 See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vlan_port.py) to download the Python application example.
 
-####Verify VLAN Port Addition using CPS get
+### Verify VLAN Port Addition using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
 
     Key: 1.19.44.2883617.2883612.2883613.
@@ -115,7 +115,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
     dell-if/if/interfaces/interface/learning-mode = 1
     if/interfaces/interface/enabled = 0
 
-####Verify VLAN Port Addition using Linux
+### Verify VLAN Port Addition using Linux
     $ brctl show
     bridge name   bridge id            STP     enabled interfaces
     br100         8000.90b11cf4abee    no      e101-001-0
@@ -158,7 +158,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
 
 See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_ports_vlan.py) to download the Python application example.
 
-####Verify VLAN Port Deletion using CPS get
+### Verify VLAN Port Deletion using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
 
     Key: 1.19.44.2883617.2883612.2883613.
@@ -178,7 +178,7 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
     dell-if/if/interfaces/interface/learning-mode = 1
     if/interfaces/interface/enabled = 0
 
-####Verify VLAN Port Deletion using Linux
+### Verify VLAN Port Deletion using Linux
     $ brctl show
     bridge name bridge id STP enabled interfaces
     br100 8000.000000000000 no         e101-002-0
@@ -207,10 +207,9 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
         raise RuntimeError ("Error in deleting Vlan")
     print "successful"
 
-
 See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_vlan.py) to download the Python application example.
 
-####Verify VLAN Deletion using CPS get
+### Verify VLAN Deletion using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
 
     Key: 1.19.44.2883617.2883612.2883613.
@@ -221,7 +220,7 @@ See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_v
     dell-if/if/interfaces/interface/learning-mode = 1
     if/interfaces/interface/enabled = 0
 
-####Verify VLAN Deletion using Linux
+### Verify VLAN Deletion using Linux
     $ brctl show br100
 
 ##Configure IP Address using Python
@@ -259,7 +258,7 @@ See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_v
 
 See [configure_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/configure-ip-address.py) to download the Python application example.
 
-####Verify IP Address Configuration using CPS get
+### Verify IP Address Configuration using CPS get
 
     # cps_get_oid.py 'base-ip/ipv4/address'
 
@@ -270,7 +269,7 @@ See [configure_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages
     base-ip/ipv4/ifindex = 16
     base-ip/ipv4/address/ip = 0a000001
 
-####Verify IP Address Configuring using Linux
+### Verify IP Address Configuring using Linux
 
     $ ip addr show e101-001-0
     16: e101-001-0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 500
@@ -312,13 +311,13 @@ See [configure_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages
 
 See [delete_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-ip-address.py) to download the Python application example.
 
-####Verify IP Address Deletion using CPS get
+### Verify IP Address Deletion using CPS get
 
     # cps_get_oid.py 'base-ip/ipv4/address'
 
 The return indicates that e101-001-0 has no IP address.
 
-####Verify IP Address Deletion using Linux
+### Verify IP Address Deletion using Linux
 
     $ ip addr show e101-001-0
     16: e101-001-0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 500
@@ -371,7 +370,7 @@ The return indicates that e101-001-0 has no IP address.
 
 See [route_create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-create.py) to download the Python application example.
 
-####Verify Route Creation using Linux
+### Verify Route Creation using Linux
 
     $ ip route
     1.1.1.0/24 dev e101-001-0 proto kernel scope link src 1.1.1.1
@@ -417,7 +416,7 @@ See [route_create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-c
 
 See [route_delete.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-delete.py) to download the Python application example.
 
-Verify Route Deletion using Linux
+### Verify Route Deletion using Linux
 
     $ ip route
     1.1.1.0/24 dev e101-001-0 proto kernel scope link src 1.1.1.1
