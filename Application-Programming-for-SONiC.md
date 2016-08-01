@@ -10,9 +10,7 @@ Features include:
 * Object addressability based on object keys
 * Introspection
 
-***
-**Note**: The SONiC NAS Host-Adapter code and examples use control plane service (CPS) instead of SONiC Object Library — the two terms are equivalent.
-***
+**NOTE**: The SONiC NAS Host-Adapter code and examples use control plane service (CPS) instead of SONiC Object Library — the two terms are equivalent.
 
 ##Client and Server Applications
 Client applications operate on objects and subscribe to events published by server applications, while server applications register for the ownership of objects and implement operations, such as object create, set, get, and delete.
