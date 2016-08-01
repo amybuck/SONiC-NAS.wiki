@@ -3,32 +3,32 @@ This information includes application examples and explains how to write Python 
 ##Create VLAN using Python
 **NOTE**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
 
-Import the CPS and CPS object Python library.
+**1.** Import the CPS and CPS object Python library.
 
     import cps_object
     import cps
 
-Create a CPS object based on the YANG container entry in the YANG module.
+**2.** Create a CPS object based on the YANG container entry in the YANG module.
 
     base-vlan.cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-Fill the 'id' attribute of this object with the VLAN ID.
+**3.** Fill the 'id' attribute of this object with the VLAN ID.
 
     cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",100)
 
-Fill the 'type' attribute of this object with L2 or L2 VLAN ID.
+**4.** Fill the 'type' attribute of this object with L2 or L2 VLAN ID.
 
     cps_obj.add_attr('if/interfaces/interface/type','ianaift:l2vlan')
 
-Associate a CPS operation with the CPS object, and use a create operation to create a new VLAN.
+**5.** Associate a CPS operation with the CPS object, and use a create operation to create a new VLAN.
 
     cps_update = {'change':cps_obj.get(),'operation': 'create'}
 
-Add the CPS operation and object pair to a new CPS transaction.
+**6.** Add the CPS operation and object pair to a new CPS transaction.
 
     transaction = cps.transaction([cps_update])
 
-Verify the return value.
+**7.** Verify the return value.
 
     if not transaction:
          raise RuntimeError ("Error creating Vlan")
@@ -60,32 +60,32 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     br100                     8000.000000000000                  no
 
 ##Add VLAN Port using Python
-Import the CPS and CPS object Python library.
+**1.** Import the CPS and CPS object Python library.
 
     import cps
     import cps_object
 
-Create a CPS object from the YANG module 'dell-if'.
+**2.** Create a CPS object from the YANG module 'dell-if'.
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-Populate the VLAN attributes by adding VLAN ID.
+**3.** Populate the VLAN attributes by adding VLAN ID.
 
     cps_obj.add_attr('if/interfaces/interface/name','br100')
 
-Add e101-001-0 as a Linux port to the VLAN by setting the untagged-ports attribute as an untagged member of the VLAN.
+**4.** Add e101-001-0 as a Linux port to the VLAN by setting the untagged-ports attribute as an untagged member of the VLAN.
 
     cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports','e101-001-0')
 
-Associate an operation with the CPS object. Use a set operation to modify the property of an existing VLAN.
+**5.** Associate an operation with the CPS object. Use a set operation to modify the property of an existing VLAN.
 
     cps_update = {'change':cps_obj.get(),'operation': 'set'}
 
-Add the CPS operation and object pair to a new CPS transaction.
+**6.** Add the CPS operation and object pair to a new CPS transaction.
 
     transaction = cps.transaction([cps_update])
 
-Verify the return value.
+**7.** Verify the return value.
 
     if not transaction:
          raise RuntimeError ("Error adding ports to Vlan")
