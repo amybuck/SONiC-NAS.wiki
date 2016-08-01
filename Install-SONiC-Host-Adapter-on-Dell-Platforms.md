@@ -10,9 +10,7 @@ Verify you have connected the ONIE-enabled device (S6000) before starting softwa
 1. Connect a serial cable/terminal emulator to the system Console port - 115200, 8 data bits, and no parity.
 1. Connect the Management port to the network to install and/or download a SONiC image.
 
-***
 **NOTE**: The front panel ports that connect to the switching ASIC are not available in an ONIE installation.
-***
 
 See your _Dell Getting Started Guide_ shipped with your switch to locate the Console and Management ports.
 
@@ -41,20 +39,17 @@ You can automatically (zero-touch) install a SONiC image using the ONIE discover
 
 If the DHCP server not available, you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
-1. Store the SONiC image on an HTTP/TFTP/FTP server.
-1. Power up the switch and boot ONIE.
-1. Select `ONIE: Install` for automatic-discovery or `ONIE: Rescue` for manual installation.
-1. (Optional) Stop the ONIE discovery process if using manual installation.  
-
-    `$ onie-discovery-stop`
+**1.** Store the SONiC image on an HTTP/TFTP/FTP server.
+**2.** Power up the switch and boot ONIE.
+**3.** Select `ONIE: Install` for automatic-discovery or `ONIE: Rescue` for manual installation.
+**4.** (Optional) Stop the ONIE discovery process if using manual installation.  
+    $ onie-discovery-stop
           
-1. (Optional) Configure the Management port IP address.  
+**5.** (Optional) Configure the Management port IP address.  
+    $ ifconfig eth0 <ipaddress> netmask <mask>
 
-    `$ ifconfig eth0 <ipaddress> netmask <mask>`
-
-1. Install the SONiC image on the switch.  
-
-    `$ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64`
+**6.** Install the SONiC image on the switch.  
+    $ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64
 
 
 The ONIE software automatically reboots the switch. You are now ready to install SONiC NAS Host-Adapter packages.
@@ -70,11 +65,11 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 1. Install from an external/remote SONiC NAS Host-Adapter package repository.
 
 ### SONiC NAS Host-Adapter Repository
-Configure `/etc/apt/source.list` to point to the external SONiC Host-Adapter package repository:
+**1.** Configure `/etc/apt/source.list` to point to the external SONiC Host-Adapter package repository:
 
     deb http://artifactory.force10networks.com/sonic official release
 
-Update and install the package.
+**2.** Update and install the package.
 
     $ sudo apt-get update
 
