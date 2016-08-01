@@ -1,11 +1,7 @@
 This information includes application examples and explains how to write Python and C applications using the API.
 
-* [Add Port to VLAN](##Add VLAN Port using Python)
-
 ##Create VLAN using Python
-***
 **Note**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
-***
 
 Import the CPS and CPS object Python library.
 
