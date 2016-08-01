@@ -1,4 +1,3 @@
-
-
+The overall SONiC NAS Host-Adapter architecture does not change for the SONiC Hardware Simulation platform (see SONiC NAS Host-Adapter Architecture). The main difference is that the low-level device drivers for the SAI and SDI libraries are replaced with the packages that support hardware simulation, and interact with the hardware simulation infrastructure.
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/hardware_virtualization.png)
