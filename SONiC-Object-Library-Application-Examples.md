@@ -90,7 +90,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     if not transaction:
          raise RuntimeError ("Error adding ports to Vlan")
 
-See [add_vlan_port.py](http://confluence.force10networks.com/download/attachments/46104751/add_vlan_port.py?version=1&modificationDate=1468256707000&api=v2) to download the Python application example.
+See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vlan_port.py) to download the Python application example.
 
 ####Verify VLAN Port Addition using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
@@ -140,4 +140,4 @@ See [add_vlan_port.py](http://confluence.force10networks.com/download/attachment
         raise RuntimeError ("Error in deleting ports to Vlan")
     print "successful"
 
-See [delete_port_vlan.py](http://confluence.force10networks.com/download/attachments/46104751/add_vlan_port.py?version=1&modificationDate=1468256707000&api=v2) to download the Python application example.
+See [delete_port_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_ports_vlan.py) to download the Python application example.
