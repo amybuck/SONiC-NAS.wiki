@@ -14,7 +14,7 @@ This information explains how to write Python and C applications using the SONiC
 
 **3.** Define the VLAN ID.
 
-    VLAN_ID='100'
+    VLAN_ID=100
     cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",VLAN_ID)
 
 **4.** Define the VLAN type with a L2 or L2 VLAN ID.
@@ -53,7 +53,8 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     dell-if/if/interfaces/interface/learning-mode = 1
     if/interfaces/interface/enabled = 0
 
-**NOTE**: SONiC allocates an `ifindex` for each VLAN created and further CPS set and get operations can use `ifindex` as the key.
+
+**NOTE: SONiC allocates an `ifindex` for each VLAN created and further CPS set and get operations can use `ifindex` as the key.**
 
 ### Verify VLAN Creation using Linux
     $ brctl show
@@ -72,7 +73,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
 
 **3.** Define the VLAN ID.
 
-    VLAN_ID='br100'
+    VLAN_ID=100
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
 
 **4.** Define the untagged port to add to the VLAN.
