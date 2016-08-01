@@ -8,6 +8,7 @@ QoS support:
 * Hierarchical scheduling
 * Egress Port-level shaping
 * CoPP support for configuring CPU rate-limits
+
 ***
 **Note**: The SONiC NAS Host Adapter does not support QoS configuration using Linux commands or an open-source application. 
 ***
