@@ -332,6 +332,7 @@ The return indicates that e101-001-0 has no IP address.
     import netaddr as net
 
 **2.** Define the protocol version, route prefix, and prefix length of the routing attributes.
+
     version = 'ipv4' 
     route_ip = '70.5.5.0' 
     obj = cps_utils.CPSObject('base-route/obj/entry') 
