@@ -120,22 +120,35 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
                                                e101-003-0
 
 ##Delete VLAN Port using Python
-    #Python code block to delete port to VLAN
+**1.** Import the CPS and CPS object Python library.
+
     import cps
     import cps_object
-    # Create CPS Object
+
+**2.** Create CPS object.
+
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
-    # Populate the Vlan attributes VLAN_ID='br100'
+
+**3.** Populate the Vlan attributes VLAN_ID='br100'.
+
     VLAN_ID='br100'
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
-    # Delete the untagged-ports from VLAN, include the ports which is needed in the if_port_list
+
+**4.** Delete the untagged-ports from VLAN, include the ports which is needed in the if_port_list.
+
     if_port_list=['e101-002-0']
     cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports',if_port_list)
-    # Associate a CPS Set Operation with the CPS Object
+
+**5.** Associate a CPS Set Operation with the CPS Object.
+
     cps_update = {'change':cps_obj.get(),'operation': 'set'}
-    # Add the CPS operation,obj pair to a new CPS Transaction
+
+**6.** Add the CPS operation,obj pair to a new CPS Transaction.
+
     transaction = cps.transaction([cps_update])
-    # Check for failure
+
+**7.** Check for failure.
+
     if not transaction:
         raise RuntimeError ("Error in deleting ports to Vlan")
     print "successful"
