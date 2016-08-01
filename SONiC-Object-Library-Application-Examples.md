@@ -209,3 +209,20 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
 
 
 See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_vlan.py) to download the Python application example.
+
+####Verify VLAN Deletion using CPS get
+    # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
+
+    Key: 1.19.44.2883617.2883612.2883613.
+    dell-base-if-cmn/if/interfaces/interface/if-index = 3
+    dell-if/if/interfaces/interface/phys-address = 90:b1:1c:f4:ab:ed
+    base-if-vlan/if/interfaces/interface/id = 0
+    if/interfaces/interface/name = docker0
+    dell-if/if/interfaces/interface/learning-mode = 1
+    if/interfaces/interface/enabled = 0
+
+####Verify VLAN Deletion using Linux
+    $ brctl show br100
+
+##Configure IP Address using Python
+
