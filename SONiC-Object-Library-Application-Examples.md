@@ -407,7 +407,7 @@ See [route_create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-c
 
     ret = transaction.commit()
 
-**5. Verify the return value.
+**5.** Verify the return value.
 
     if not ret:
         raise RuntimeError ("Error creating Route")
