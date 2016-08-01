@@ -12,15 +12,16 @@ This information includes application examples and explains how to write Python 
 
     base-vlan.cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Define the `id` attribute with the VLAN ID.
+**3.** Define the VLAN ID.
 
-    cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",100)
+    VLAN_ID='100'
+    cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",VLAN_ID)
 
-**4.** Define the `type` attribute with a L2 or L2 VLAN ID.
+**4.** Define the VLAN type with a L2 or L2 VLAN ID.
 
     cps_obj.add_attr('if/interfaces/interface/type','ianaift:l2vlan')
 
-**5.** Associate a CPS operation with the CPS object, and use a create operation to create a new VLAN.
+**5.** Associate a create operation with the CPS object to create a new VLAN.
 
     cps_update = {'change':cps_obj.get(),'operation': 'create'}
 
@@ -69,7 +70,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Define the VLAN attributes and add the VLAN ID.
+**3.** Define the VLAN ID.
 
     VLAN_ID='br100'
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
@@ -127,16 +128,16 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
     import cps
     import cps_object
 
-**2.** Create a CPS object from the `dell-if` YANG model.
+**2.** Create a CPS object.
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Define the VLAN ID and add the VLAN attributes.
+**3.** Define the VLAN ID.
 
     VLAN_ID='br100'
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
 
-**4.** Delete the untagged-ports from the VLAN, and include the ports which are needed in the `if_port_list`.
+**4.** Define the untagged-port to remove from the VLAN.
 
     if_port_list=['e101-002-0']
     cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports',if_port_list)
@@ -145,7 +146,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
 
     cps_update = {'change':cps_obj.get(),'operation': 'set'}
 
-**6.** Add the CPS operation,object pair to a new CPS transaction.
+**6.** Add the CPS operation and object pair to a new CPS transaction.
 
     transaction = cps.transaction([cps_update])
 
