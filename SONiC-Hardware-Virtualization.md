@@ -20,7 +20,7 @@ You can install the SONiC NAS Host-Adapter on a virtual machine similar to [Inst
 
 Main differences:
 * Access to a machine (Linux, Windows or Mac OS X) with at least 8GB of RAM and 100GB available disk space, and Virtual Box installed.
-* Create a Virtual Machine (see Create Virtual Machine) with at least four interfaces and one interface used as the Management interface (Network Adapter 1, eth0). This is automatically created when using the VM tool.
+* Create a Virtual Machine (see [Create Virtual Machine](https://github.com/amybuck/SONiC-NAS/wiki/Create-Virtual-Machine)) with at least four interfaces and one interface used as the Management interface (Network Adapter 1, eth0). This is automatically created when using the VM tool.
 * Install the corresponding SDI and SAI packages that access simulated hardware instead of the SONiC SDI and SAI packages. 
 
 ##Get SONiC Virtual Machine Package
