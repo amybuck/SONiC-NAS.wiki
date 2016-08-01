@@ -323,3 +323,54 @@ The return indicates that e101-001-0 has no IP address.
     $ ip addr show e101-001-0
     16: e101-001-0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 500
         link/ether 90:b1:1c:f4:aa:b3 brd ff:ff:ff:ff:ff:ff
+
+##Create Route using Python
+**1.** Import the CPS and CPS object Python library.
+
+    import cps_utils
+    import socket
+    import netaddr as net
+
+**2.** Define the protocol version, route prefix, and prefix length of the routing attributes.
+    version = 'ipv4' 
+    route_ip = '70.5.5.0' 
+    obj = cps_utils.CPSObject('base-route/obj/entry') 
+    obj.add_attr("vrf-id", 0) 
+    if version == 'ipv4':
+        obj.add_attr("af", socket.AF_INET) 
+    elif version == 'ipv6':
+        obj.add_attr("af", socket.AF_INET6) ip = net.IPNetwork(route_ip)
+    obj.add_attr_type("route-prefix", version) 
+    obj.add_attr("route-prefix", str(ip.network)) 
+    obj.add_attr("prefix-len", int(ip.prefixlen))
+  
+**3.** Define the next-hop attributes and create the CPS object. Add multiple next-hop attributes to create ECMP routes.
+
+    nh_addr = '1.1.1.2'
+    lst = ["nh-list", "0", "nh-addr"] 
+    obj.add_embed_attr(lst, nh_addr) 
+    obj.add_attr("nh-count", 1)
+
+**4.** Create the CPS object.
+
+    cps_update = ('create', obj.get()) 
+    transaction = cps_utils.CPSTransaction([cps_update])
+
+**5.** Commit the transaction.
+
+    ret = transaction.commit()
+
+**6.** Verify the return value.
+
+    if not ret:
+        raise RuntimeError ("Error creating Route")
+
+See [route_create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-create.py) to download the Python application example.
+
+####Verify Route Creation using Linux
+
+    $ ip route
+    1.1.1.0/24 dev e101-001-0 proto kernel scope link src 1.1.1.1
+    70.5.5.0 via 1.1.1.2 dev e101-001-0 proto none
+
+##Delete Route using Python
