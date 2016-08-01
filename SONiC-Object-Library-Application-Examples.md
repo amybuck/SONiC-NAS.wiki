@@ -37,7 +37,7 @@ Verify the return value.
     if not transaction:
          raise RuntimeError ("Error creating Vlan")
 
-See [create_vlan.py] for the Python application example.
+See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_vlan.py) to download the Python application example.
 
 
 ###Add VLAN Port
