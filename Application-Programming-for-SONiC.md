@@ -53,6 +53,14 @@ A key has two components:
 ###Fixed Component of Key
 The fixed part of a key consists of a qualifier (target, observed, real-time), and attribute identifiers that describe the object name and hierarchy.
 
+| Qualifier | C enum SymbolC enum | String FormSTr | Applicability | Description |
+| --------- | ------------------- | -------------- | ------------- | ----------- |
+| Target | `cps_api_qualifier_TARGET` | `target` | Configurable attributes | Current running-configuration |
+| Observed | `cps_api_qualifier_OBSERVED` | `observed` | Configurable attributes and hardware status attributes | Configuration applied to hardware components or current status (provided by monitoring service and can be cached) |
+| Real-Time | `cps_api_qualifier_REALTIME` | `realtime` | Hardware status attributes and hardware counters | Request values immediately queried from hardware (no caching). |
+| Registrations | `cps_api_qualifier_REGISTRATION` | `objreg` | Internal to CPS infrastructure | Qualifier used when publishing events associated to object registrations |
+| Proposed | `cps_api_qualifier_PROPOSED` | `proposed` | Not applicable | Reserved |
+
 Keys can be represented in binary form (array of bytes) or string form. Use a string form (name alias) to represent a key in scripting and other high-level languages. For example, a numerical representation (entered as a string) of a key is 1.34.2228241.2228246.2228236. The corresponding name alias is `target/base-ip/ipv4/vrf-id/ifindex`.
 
 ###Optional Key Component
