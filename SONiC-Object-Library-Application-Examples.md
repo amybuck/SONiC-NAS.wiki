@@ -3,24 +3,39 @@ This information includes application examples and explains how to write Python 
 ##Python Application Examples
 
 ###Create VLAN
-*****Note**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
 ***
-1. Import the CPS and CPS object Python library.
-> import cps_object 
-> import cps
-1. Create a CPS object based on the YANG container entry in the YANG module.
-> base-vlan.cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
-1. Fill the 'id' attribute of this object with the VLAN ID.
-> cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",100)
-1. Fill the 'type' attribute of this object with L2 or L2 VLAN ID.
-> cps_obj.add_attr('if/interfaces/interface/type','ianaift:l2vlan')
-1. Associate a CPS operation with the CPS object, and use a create operation to create a new VLAN.
-> cps_update = {'change':cps_obj.get(),'operation': 'create'}
-1. Add the CPS operation and object pair to a new CPS transaction.
-> transaction = cps.transaction([cps_update])
-1. Verify the return value.
-> if not transaction:
-     raise RuntimeError ("Error creating Vlan")
+**Note**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
+***
+
+Import the CPS and CPS object Python library.
+
+    import cps_object
+    import cps
+
+Create a CPS object based on the YANG container entry in the YANG module.
+
+    base-vlan.cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
+
+Fill the 'id' attribute of this object with the VLAN ID.
+
+    cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",100)
+
+Fill the 'type' attribute of this object with L2 or L2 VLAN ID.
+
+    cps_obj.add_attr('if/interfaces/interface/type','ianaift:l2vlan')
+
+Associate a CPS operation with the CPS object, and use a create operation to create a new VLAN.
+
+    cps_update = {'change':cps_obj.get(),'operation': 'create'}
+
+Add the CPS operation and object pair to a new CPS transaction.
+
+    transaction = cps.transaction([cps_update])
+
+Verify the return value.
+
+    if not transaction:
+         raise RuntimeError ("Error creating Vlan")
 
 See [create_vlan.py] for the Python application example.
 
