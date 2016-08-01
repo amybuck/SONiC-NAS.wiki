@@ -52,9 +52,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     dell-if/if/interfaces/interface/learning-mode = 1
     if/interfaces/interface/enabled = 0
 
-***
-**Note**: SONiC allocates an `ifindex` for each VLAN created and further CPS set and get operations can use `ifindex` as the key.
-***
+**NOTE**: SONiC allocates an `ifindex` for each VLAN created and further CPS set and get operations can use `ifindex` as the key.
 
 ####Verify VLAN Creation using Linux
     $ brctl show
