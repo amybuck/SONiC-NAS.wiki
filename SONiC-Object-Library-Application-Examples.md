@@ -182,3 +182,30 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
     $ brctl show
     bridge name bridge id STP enabled interfaces
     br100 8000.000000000000 no         e101-002-0
+
+## Delete VLAN using Python
+**1.** Import the CPS and CPS object Python library.
+
+    import cps
+    import cps_object
+
+**2.** Create a CPS object.
+
+    cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
+
+**3.** Associate a set operation with the CPS object to delete an existing VLAN.
+
+    cps_update = {'change':cps_obj.get(),'operation': 'delete'}
+
+**4.** Add the CPS operation and object pair to a new CPS transaction.
+
+    transaction = cps.transaction([cps_update])
+
+**5.** Verify return value.
+
+    if not transaction:
+        raise RuntimeError ("Error in deleting Vlan")
+    print "successful"
+
+
+See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_vlan.py) to download the Python application example.
