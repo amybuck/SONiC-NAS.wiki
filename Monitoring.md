@@ -13,3 +13,9 @@ User application can provision mirroring capabilities using the SONiC Object Lib
 * Create a mirroring session
 * Update a mirroring session
 * Delete a mirroring session
+
+See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for information about how to program port mirroring using the SONiC Object Library  API.
+
+***
+**Note**: The SONiC NAS Host-Adapter does not support Linux modeling of port mirroring.
+***
