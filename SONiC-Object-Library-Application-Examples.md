@@ -522,3 +522,8 @@ See [create_acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-ac
     base-acl/table/npu-id-list = 0 base-acl/table/stage = 1
     base-acl/table/priority = 99
     base-acl/table/allowed-match-fields = 3,6,9,21 base-acl/table/id = 2
+
+## Create ACL Entry using Python
+
+
+See [create_acl_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl-table.py) to download the Python application example.
