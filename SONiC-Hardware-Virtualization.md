@@ -16,7 +16,7 @@ Hardware simulation support:
 * Limited number of switch ports (Virtual Machine platform dependent)
 
 ##Install Software on Virtual Machine
-You can install the SONiC NAS Host-Adapter on a virtual machine similar to Install SONiC NAS Host-Adapter on Dell Platforms. 
+You can install the SONiC NAS Host-Adapter on a virtual machine similar to [Install SONiC NAS Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms). 
 
 Main differences:
 * Access to a machine (Linux, Windows or Mac OS X) with at least 8GB of RAM and 100GB available disk space, and Virtual Box installed.
