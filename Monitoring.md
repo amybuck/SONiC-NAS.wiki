@@ -32,3 +32,22 @@ See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC
 **Note**: The SONiC NAS Host-Adapter does not support Linux modeling of sFlow.
 ***
 ##Statistics
+Use the `sonic-show-stats` and `sonic-ethtool` commands to display statistical information about ports/VLANs, and installed transceivers.
+
+* `sonic-show-stats if_stat [iface_name] {filter_list}` — Displays port statistics for all (or a specified) Linux interfaces which map to physical ports. Enter a filter_list value
+* `sonic-show-stats vlan_stat [vlan_ifname] {filter_list}` — Displays statistics from all (or a specified) VLANs. Enter a filter_list value to display specified statistics.
+* `sonic-show-stats clear [iface_name]` — Deletes port statistics for all (or a specified) Linux interfaces. The sonic-show-stats command does not support deleting VLAN statistics.
+
+###View Statistics for Linux Interface e101-001-0
+    $ sonic-show-stats if_stat e101-001-0
+
+    Key:
+    base-stats/interface/ip/in-discards = 0
+    base-stats/interface/ether-octets = 13442942147
+    base-stats/interface/ether-out/pkts-64-octets = 0
+    base-stats/interface/ether-collisions = 0
+    ...
+    base-stats/interface/if-in-multicast-pkts = 0
+    base-stats/interface/ether-in/pkts-64-octets = 0
+    base-stats/interface/ether-in/pkts-512-to-1023-octets = 0 
+
