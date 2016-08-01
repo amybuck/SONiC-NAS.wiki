@@ -14,7 +14,7 @@ User application can provision mirroring capabilities using the SONiC Object Lib
 * Update a mirroring session
 * Delete a mirroring session
 
-See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for an example of how to program port mirroring using the SONiC Object Library API.
+See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for information on how to program port mirroring using the SONiC Object Library API.
 
 ***
 **Note**: The SONiC NAS Host-Adapter does not support Linux modeling of port mirroring.
@@ -27,7 +27,7 @@ sFlow monitors network traffic by sampling incoming and outgoing packets on phys
 * Forward the sampled packet to an IP address/port
 
 
-See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for an example of how to program sFlow using the SONiC Object Library API.
+See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for information on how to program sFlow using the SONiC Object Library API.
 ***
 **Note**: The SONiC NAS Host-Adapter does not support Linux modeling of sFlow.
 ***
