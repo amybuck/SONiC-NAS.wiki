@@ -559,11 +559,63 @@ An ACL entry is a rule that consists of a set of filters that define packets to 
 
     cps_obj.add_attr ('table-id', tbl_id) cps_obj.add_attr ('priority', 512)
 
-**7.** Define the filters that the packets are to be matched to. The filter attribute is a YANG nested list. The `add_embed_attr()` function is used to create multiple instances for nested lists. Each filter instance is made up of two attributes - match-type and match-value.
+**7.** Define the filters that the packets are to be matched to — filter attribute is a YANG nested list. The `add_embed_attr()` function is used to create multiple instances for nested lists. Each filter instance is made up of two attributes — match-type and match-value.
 
-**NOTE**: Use the correct match-value attribute name depending on the value assigned to the match-type (Use attribute name `SRC_MAC_VALUE` when match-type is `SRC_MAC`).
+**NOTE**: Use the correct match-value attribute name depending on the value assigned to the match-type — use attribute name `SRC_MAC_VALUE` when match-type is `SRC_MAC`.
 
-Filter 1
-    
+####Filter 1 — Match packets with a specific source MAC address
+
+    cps_obj.add_embed_attr (['match','0','type'], e_ftype['SRC_MAC'])
+    cps_obj.add_embed_attr (['match','0','SRC_MAC_VALUE','addr'], '50:10:6e:00:00:00', 2)
+
+####Filter 2 — Match packets received on a specific port
+
+    cps_obj.add_embed_attr (['match','1','type'], e_ftype['IN_PORT'])
+    cps_obj.add_embed_attr (['match','1','IN_PORT_VALUE'], nas_os_utils.if_nametoindex('e101-001-0'))
+
+**8.** Define actions to apply on matched packets — action attribute is a YANG nested list. The add_embed_attr() function is used to create multiple instances for nested lists. Each action instance is made up of 2 attributes - action-type and action-value.
+
+**NOTE**: Use the correct action-value attribute name depending on the value assigned to the action-type — use attribute name `PACKET_ACTION_VALUE` when action-type is `PACKET_ACTION`.
+
+####Action — Drop
+
+    cps_obj.add_embed_attr (['action','0','type'], e_atype['PACKET_ACTION'])
+    cps_obj.add_embed_attr (['action','0','PACKET_ACTION_VALUE'], e_ptype['DROP'])
+
+**9**. Associate the CPS object an operation.
+
+    cps_update = ('create', cps_obj.get())
+
+**10.** Add the CPS operation and object pair to a new transaction. Each CPS transaction holds multiple pairs of CPS operation and object updates.
+
+    cps_trans = cps_utils.CPSTransaction([cps_update])
+
+**11.** Commit the transaction and verify the return.
+
+    r = cps_trans.commit()
+    if not r:
+        raise RuntimeError ("Error creating MAC ACL Entry")
+
+**12.** Retrieve the NAS Host-Adapter ID from the ACL table. This ID is used for all operations on the ACL table.
+
+    ps_get_val = cps_utils.CPSObject (module='base-acl/entry', obj=r[0]['change'])
+    mac_eid = cps_get_val.get_attr_data ('id')
+    print "Successfully created MAC ACL Entry " + str(mac_eid)
 
 See [create_acl_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl-table.py) to download the Python application example.
+
+### Verify ACL Entry Creation using CPS get
+
+    # cps_get_oid.py 'base-acl/entry'
+
+    Key: 1.25.1638505.1638428.1638429. base-acl/entry/table-id = 2
+    base-acl/entry/id = 1
+    base-acl/entry/match/IN_PORT_VALUE = 23
+    base-acl/entry/match/type = 9
+    base-acl/entry/match/SRC_MAC_VALUE/mask = ffffff000000
+    base-acl/entry/match/SRC_MAC_VALUE/addr = 50106e000000
+    base-acl/entry/match/type = 3
+    base-acl/entry/action/PACKET_ACTION_VALUE = 1
+    base-acl/entry/action/type = 3
+    base-acl/entry/npu-id-list = 0
+    base-acl/entry/priority = 512
