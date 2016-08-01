@@ -65,7 +65,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     import cps
     import cps_object
 
-**2.** Create a CPS object from the YANG module `dell-if`.
+**2.** Create a CPS object from the `dell-if` YANG model.
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
