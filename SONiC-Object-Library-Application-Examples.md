@@ -8,15 +8,15 @@ This information includes application examples and explains how to write Python 
     import cps_object
     import cps
 
-**2.** Create a CPS object based on the YANG container entry in the YANG module.
+**2.** Create a CPS object.
 
     base-vlan.cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Define the `id` attribute of this object with the VLAN ID.
+**3.** Define the `id` attribute with the VLAN ID.
 
     cps_obj.add_attr("base-if-vlan/if/interfaces/interface/id",100)
 
-**4.** Define the `type` attribute of this object with L2 or L2 VLAN ID.
+**4.** Define the `type` attribute with a L2 or L2 VLAN ID.
 
     cps_obj.add_attr('if/interfaces/interface/type','ianaift:l2vlan')
 
@@ -65,17 +65,19 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     import cps
     import cps_object
 
-**2.** Create a CPS object from the `dell-if` YANG model.
+**2.** Create a CPS object.
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Populate the VLAN attributes and add the VLAN ID.
+**3.** Define the VLAN attributes and add the VLAN ID.
 
-    cps_obj.add_attr('if/interfaces/interface/name','br100')
+    VLAN_ID='br100'
+    cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
 
-**4.** Add `e101-001-0` as the port and set the untagged-ports attribute.
+**4.** Define the untagged port to add to the VLAN.
 
-    cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports','e101-001-0')
+    if_port_list=['e101-001-0']    
+    cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports',if_port_list)
 
 **5.** Associate a set operation with the CPS object to modify the property of an existing VLAN.
 
