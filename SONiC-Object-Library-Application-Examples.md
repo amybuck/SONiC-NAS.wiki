@@ -525,5 +525,45 @@ See [create_acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-ac
 
 ## Create ACL Entry using Python
 
+An ACL entry is a rule that consists of a set of filters that define packets to be matched, and a set of actions to be perform4ed on the matched packets.
+
+**1.** Import the CPS object Python library.
+
+    import cps_utils
+
+**2.** Define the enum map. **NOTE**: A CPS Python application does not automatically map the YANG model enum name to a number.
+
+    e_stg = {'INGRESS': 1, 'EGRESS': 2}
+    e_ftype = {'SRC_MAC': 3, 'DST_MAC': 4, 'SRC_IP': 5, 'DST_IP': 6, 'IN_PORT': 9, 'DSCP': 21}
+    e_atype = {'PACKET_ACTION': 3, 'SET_TC': 10}
+    e_ptype = {'DROP': 1}
+
+**3.** Register the attribute type with the CPS utility for attributes with non-integer values.
+
+    type_map = {
+    'base-acl/entry/SRC_MAC_VALUE/addr': 'mac',
+    'base-acl/entry/SRC_MAC_VALUE/mask': 'mac',
+    }
+    for key,val in type_map.items():
+        cps_utils.cps_attr_types_map.add_type(key, val)
+
+**4.** Import the CPS object library to convert interface name to index.
+
+    import nas_os_utils
+
+**5.** Create the CPS object based on the `dell-base-acl.yang` model, and define the leaf attributes.
+
+    cps_obj = cps_utils.CPSObject(module='base-acl/entry')
+
+**6.** Define the ACL table ID to indicate the group to which this ACL entry belongs to. The priority value determines the sequence of ACL rule lookup in the ACL table group.
+
+    cps_obj.add_attr ('table-id', tbl_id) cps_obj.add_attr ('priority', 512)
+
+**7.** Define the filters that the packets are to be matched to. The filter attribute is a YANG nested list. The `add_embed_attr()` function is used to create multiple instances for nested lists. Each filter instance is made up of two attributes - match-type and match-value.
+
+**NOTE**: Use the correct match-value attribute name depending on the value assigned to the match-type (Use attribute name `SRC_MAC_VALUE` when match-type is `SRC_MAC`).
+
+Filter 1
+    
 
 See [create_acl_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl-table.py) to download the Python application example.
