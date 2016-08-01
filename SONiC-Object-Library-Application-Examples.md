@@ -258,3 +258,23 @@ See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_v
         raise RuntimeError ("Error configuring IP Address")
 
 See [configure_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/configure-ip-address.py) to download the Python application example.
+
+####Verify IP Address Configuration using CPS get
+
+    # cps_get_oid.py 'base-ip/ipv4/address'
+
+    Key: 1.34.2228241.2228246.2228236.2228240.2228228.
+    base-ip/ipv4/address/prefix-length = 16
+    base-ip/ipv4/vrf-id = 0
+    base-ip/ipv4/name = e101-001-0
+    base-ip/ipv4/ifindex = 16
+    base-ip/ipv4/address/ip = 0a000001
+
+####Verify IP Address Configuring using Linux
+
+    $ ip addr show e101-001-0
+    16: e101-001-0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 500
+         link/ether 90:b1:1c:f4:aa:b3 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.0.1/16 scope global e101-001-0 valid_lft forever preferred_lft forever
+
+##Delete IP Address using Python
