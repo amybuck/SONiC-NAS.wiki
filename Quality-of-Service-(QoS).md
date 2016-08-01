@@ -8,8 +8,6 @@ QoS support:
 * Hierarchical scheduling
 * Egress Port-level shaping
 * CoPP support for configuring CPU rate-limits
-
-Configure QoS using the `dell-base-qos.yang` model and the SONiC Object Library API. 
 ***
 **Note**: The SONiC NAS Host Adapter does not support QoS configuration using Linux commands or an open-source application. 
 ***
