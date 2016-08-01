@@ -129,7 +129,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Populate the VLAN attributes by adding the VLAN ID.
+**3.** Define the VLAN ID and add the VLAN attributes.
 
     VLAN_ID='br100'
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
@@ -174,3 +174,8 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
     if/interfaces/interface/name = docker0
     dell-if/if/interfaces/interface/learning-mode = 1
     if/interfaces/interface/enabled = 0
+
+####Verify VLAN Port Deletion using Linux
+    $ brctl show
+    bridge name bridge id STP enabled interfaces
+    br100 8000.000000000000 no         e101-002-0
