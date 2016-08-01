@@ -10,6 +10,6 @@ QoS support:
 * CoPP support for configuring CPU rate-limits
 
 ***
-**Note**: The SONiC NAS Host-Adapter does not support QoS configuration using Linux commands or an open-source application. 
+**Note**: The SONiC NAS Host-Adapter does not support QoS configuration using Linux commands — use the `dell-base-qos.yang` model. 
 ***
 See [Application Programming for SONiC](https://github.com/amybuck/SONiC-NAS/wiki/Application-Programming-for-SONiC) for information about how to use `dell-base-qos.yang` and the SONiC Object Library API for QoS applications.
