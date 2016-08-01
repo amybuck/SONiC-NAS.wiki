@@ -1,5 +1,7 @@
 This information includes application examples and explains how to write Python and C applications using the API.
 
+* [[#Delete VLAN using Python]]
+
 ##Create VLAN using Python
 **NOTE**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
 
