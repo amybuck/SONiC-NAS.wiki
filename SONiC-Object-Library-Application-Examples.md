@@ -806,3 +806,68 @@ See [delete_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pag
 **To delete the MAC address from all VLANs, specify the `vlan` attribute and its value in the object. To delete all MAC entries from an interface, specify the `ifindex` attribute and its value in the object. To delete MAC entries from both a VLAN and member interface, specify the `vlan` and `ifindex` attributes  and their values in the object.**
 
 **Deletion of static entries based only on VLAN, interface or a VLAN/interface combination  is not supported.  To delete a static entry, you must add the mac-address, vlan, and ifindex attributes and their values to the object.**
+
+## Delete MAC Address Table Entries from Multiple VLANs
+
+**1.** Import the CPS object Python library.
+
+    import cps_utils
+
+**2.** Define the VLANS to remove MAC address entries from.
+
+    vlan_list=[1,2,3,4,5]
+
+**3.** Create the CPS object.
+
+    obj = cps_utils.CPSObject('base-mac/flush')
+
+**4.** Add the VLAN list to the CPS object.
+
+    count  = 0
+    el = ["input/filter","0","vlan"]
+    for vlan in vlan_list:
+        obj.add_embed_attr(el,   vlan)
+        count = count + 1
+    el[1] = str(count)
+
+**5.** Associate the operation to the object.
+
+    tr_obj = ('rpc', obj.get())
+
+**6.** Create a transaction object.
+
+    transaction = cps_utils.CPSTransaction([tr_obj])
+
+**7.** Commit the transaction object.
+
+    ret = transaction.commit()
+
+**8.** Verify the return value.
+
+    if not ret:
+        raise RuntimeError("Error Flushing entries from MAC Table") 
+
+See [remove_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry.py) to download the Python application example, or see [remove_mac_table_entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry.c) to download the C application example.
+
+## Publish Events
+
+**Note**: The CPS Python API does not support a function to register a callback for published events.
+
+**1.** Import the CPS and CPS object Python library.
+
+    import cps
+    import cps_utils
+
+**2.** Create a handle to connect to the event service.
+
+    handle = cps.event_connect()
+
+**3.** Create a CPS object.
+
+    obj = cps_utils.CPSObject('dell-base-if-cmn/if/interfaces/interface',qual='observed', data= {"ifindex":23})
+
+**4.** Publish the object.
+
+    cps.event_send(handle, obj.get())
+
+See [publish_events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/publish-events.py) to download the Python application example, or see [publish_events.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/publish-events.c) to download the C application example.
