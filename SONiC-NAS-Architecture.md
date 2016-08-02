@@ -72,7 +72,7 @@ The implementation of the SDI API can use any approach suitable for a given plat
 
 Other approaches not mentioned above are also possible, as long as the implementation supports the SDI API.
 
-![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/pas.png)
+![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/oe_prodarch2.png)
 
 The illustration shows a simple implementation of the standard SDI function [sdi_temperature_get](http://confluence.force10networks.com/download/attachments/45514856/sdi_thermal.c?version=1&modificationDate=1468462283000&api=v2) using sysfs. 
 
