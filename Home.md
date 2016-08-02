@@ -8,7 +8,7 @@ Welcome to the Software for Open Networking in the Cloud (SONiC) wiki!
 
 * [[SONiC NAS Repository]]
 
-* [[SONiC Hardware Virtualization]]
+* [[SONiC NAS Hardware Virtualization]]
 
 * [[Install SONiC Host-Adapter on Dell S6000 Platform]]
 
