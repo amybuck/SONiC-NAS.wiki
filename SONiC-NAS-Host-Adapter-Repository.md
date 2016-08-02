@@ -30,6 +30,8 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 * `sonic-nas-qos` — Quality of service (QoS) functionality
 * `sonic-nas-sai-api` — SAI API header files used by the SONiC NAS Host-Adapter
 
+  * **Note**. The SAI implementation is provided as a set of binary shared object libraries, since it contains proprietary third party code that cannot be open sourced.
+
 ##Platform Adaptation Service (PAS)
 * `sonic-pas` — PAS daemon implementation
 
