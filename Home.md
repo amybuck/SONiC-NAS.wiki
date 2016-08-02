@@ -14,7 +14,7 @@ Welcome to the Software for Open Networking in the Cloud (SONiC) Network Adaptat
 
 * [[SONIC Operation and Commands]]
 
-* [[Network Configuration]]
+* [[Networking Feature Configuration]]
 
 * [Build SONiC](https://github.com/Azure/sonic-buildimage)
 
