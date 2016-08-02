@@ -705,9 +705,9 @@ See [delete_acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-ac
 
 **NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
 
-See [create_mac_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.py) to download the Python application example, or see [create_mac_table_entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table-entry.c) to download the C application example.
+See [create_mac_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.py) to download the Python application example, or see [create_mac_table.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.c) to download the C application example.
 
-### Verify MAC Address Table Entry Created using CPS get
+### Verify MAC Address Table Entry Creation using CPS get
 
     # cps_get_oid.pybase-mac/query
 
@@ -718,4 +718,50 @@ See [create_mac_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/cre
     base-mac/query/mac-address   =  000a0bcc0d0e
     base-mac/query/vlan   =  100
 
-## Get MAC Table Entry
+## Request MAC Table Entry
+
+**1.** Import the CPS and CPS object Python library.
+
+    import cps_utils
+    import cps
+
+**2.** Register the attribute type to convert between string and byte-array format.
+
+    cps_utils.add_attr_type("base-mac/query/mac-address", "mac") 
+
+**3.** Define the MAC address request type.
+
+    d = {"mac-address": "00:0a:0b:cc:0d:0e","request-type":"2"}
+
+**4.** Associate a get operation with the CPS object.
+
+    obj = cps_utils.CPSObject('base-mac/query',data= d)
+
+**5.** Create an object filter list.
+
+    filter_list = []
+
+**6.** Add the filter object.
+
+    filter_list.append(obj.get())
+
+**7.** Create a list for the response.
+
+    lst = []
+
+**8.** Verify objects returned.
+
+    if cps.get(filter_list,lst):
+
+    # Check if get returned objects in the response list
+    if lst:
+        for ret_obj in lst:
+            #  Print the returned Objects
+            cps_utils.print_obj(ret_obj)
+        else:
+            # Empty list 
+        else:
+            print "No objects found" 
+            raise RuntimeError ("Error Getting MAC Table Entries") 
+
+See [get_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/get-mac-table-entry.py) to download the Python application example, or see [get_mac_table_entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/get-mac-table-entry.c) to download the C application example.
