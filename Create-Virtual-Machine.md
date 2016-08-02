@@ -10,9 +10,9 @@ On Microsoft Windows, ensure the installed directories are added to the PATH.
 
 ##Downloads
 You can download the the SONiC Virtual Machine tool for your specific host platform:
-* Windows Host — [vm.exe](http://build-eqx-01.force10networks.com//tftpboot/users/jghalam/VM/vm.exe)
-* Linux (Ubuntu) Host — [lvm](http://build-eqx-01.force10networks.com//tftpboot/users/jghalam/VM/lvm)
-* Mac OS X Host — [mvm](http://build-eqx-01.force10networks.com//tftpboot/users/jghalam/VM/mvm)
+* Windows Host — [vm.exe](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/vm.exe)
+* Linux (Ubuntu) Host — [lvm](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/lvm)
+* Mac OS X Host — [mvm](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/mvm)
 
 ##Usage
 * Copy the host specific executable to a local directory.
