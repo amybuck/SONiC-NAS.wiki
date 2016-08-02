@@ -24,8 +24,9 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 | sonic-nas-sai-api | SAI API header files used by the SONiC NAS Host-Adapter |
 | sonic-object-library | Object library framework and services — daemon |
 | sonic-pas | PAS daemon implementation |
-| sonic-platform-config-s6000 | Platform adaptation description files for S6000 devices |
+| sonic-platform-s6000-config | Platform adaptation description files for S6000 devices |
 | sonic-platform-vm-config | Virtual machine configuration files |
+| sonic-platform-vm-s6000-config | Platform configuration files for S6000 devices |
 | sonic-sdi-api | SDI API function definitions — implemented by the SDI system module |
 | sonic-sdi-device-drivers | Low-level system device drivers |
 | sonic-sdi-framework | Middleware module — mediation between SDI higher level implementation and device drivers |
