@@ -109,7 +109,7 @@ See the `dell-base-stp.yang` model for the supported STP parameters. See [Applic
 Linux STP does not support Spanning Tree groups. You can enable Spanning Tree independently in each bridge instance using Linux. The software treats STP enabled in a bridge instance as a separate Spanning Tree group for each VLAN. If a Linux bridge contains only untagged ports, the software does not support the Spanning Tree protocol on the bridge.
 
 ###Enable Spanning Tree Protocol in Linux Bridge
-Create a VLAN in the Linux bridge (see [VLAN Bridging](https://github.com/amybuck/SONiC-NAS/wiki/Layer-2##VLAN-Bridging), and then enable STP on the bridge.
+Create a VLAN in the Linux bridge, and then enable STP on the bridge.
 
     $ brctl stp br100 on
 
