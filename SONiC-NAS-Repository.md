@@ -5,21 +5,26 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 | Repository | Description |
 |------------|-------------|
 | sonic-base-model | YANG definitions |
+| sonic-bcm-lkm | _what's in this repo?_ |
 | sonic-build-tools | Tools to build SONiC images |
 | sonic-common-utils | Common utilities and OS wrapper |
+| sonic-db-sql | SQL database implementation |
 | sonic-dell-buildimage | Tools to build standard ONIE NOS images |
 | sonic-dell-linux-kernel | Configuration file used to build the SONiC image — no changes made to the source files |
 | sonic-logging | Log functions — syslog |
 | sonic-nas-acl | ACL implementation |
 | sonic-nas-common | Common utilities used by NAS modules |
 | sonic-nas-daemon | Main NAS daemon source file and packet I/O implementation |
+| sonic-nas-host-adapter | _what's in this repo?_ |
 | sonic-nas-interface | Device interface support — ports, VLAN, LAG, and so on |
 | sonic-nas-l2 | Layer 2 functionality support — STP, and so on |
 | sonic-nas-l3 | Layer 3 functionality — routing, and so on |
 | sonic-nas-linux | Linux native API mediation layer |
+| sonic-nas-manifest | Manifest files |
 | sonic-nas-ndi | NDI implementation — middleware to access the SAI API |
 | sonic-nas-ndi-api | NDI API definitions |
 | sonic-nas-platform-s6000 | Network adaptation description files for S6000 devices |
+| sonic-nas-platform-vm | Network adaptation description files for VMs |
 | sonic-nas-qos | QoS functionality |
 | sonic-nas-sai-api | SAI API header files used by the SONiC NAS Host-Adapter |
 | sonic-object-library | Object library framework and services — daemon |
@@ -27,7 +32,12 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 | sonic-platform-s6000-config | Platform adaptation description files for S6000 devices |
 | sonic-platform-vm-config | Virtual machine configuration files |
 | sonic-platform-vm-s6000-config | Platform configuration files for S6000 devices |
+| sonic-sai-bcm | _what's in this repo?_ |
+| sonic-sai-common | _what's in this repo?_ |
+| sonic-sai-common-utilities | _what's in this repo?_ |
+| sonic-sai-vm | _what's in this repo?_ |
 | sonic-sdi-api | SDI API function definitions — implemented by the SDI system module |
 | sonic-sdi-device-drivers | Low-level system device drivers |
 | sonic-sdi-framework | Middleware module — mediation between SDI higher level implementation and device drivers |
 | sonic-sdi-sys | High-level SDI device aggregation functionality |
+| sonic-sdi-sys-vm | _what's in this repo?_ |
