@@ -1,5 +1,9 @@
 This information explains how to write Python and C/C++ applications using the SONiC Object Library, and contains links to directly download application examples.
 
+##Python Examples
+
+* [[Create VLAN using Python]]
+
 ##Create VLAN using Python
 **NOTE**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
 
