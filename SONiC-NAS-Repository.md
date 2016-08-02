@@ -5,7 +5,7 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 | Repository | Description |
 |------------|-------------|
 | sonic-base-model | YANG definitions |
-| sonic-bcm-lkm | _what's in this repo?_ |
+| sonic-bcm-lkm | Broadcom Loadable Kernel Module |
 | sonic-build-tools | Tools to build SONiC images |
 | sonic-common-utils | Common utilities and OS wrapper |
 | sonic-db-sql | SQL database implementation |
@@ -32,12 +32,12 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 | sonic-platform-s6000-config | Platform adaptation description files for S6000 devices |
 | sonic-platform-vm-config | Virtual machine configuration files |
 | sonic-platform-vm-s6000-config | Platform configuration files for S6000 devices |
-| sonic-sai-bcm | _what's in this repo?_ |
-| sonic-sai-common | _what's in this repo?_ |
-| sonic-sai-common-utilities | _what's in this repo?_ |
-| sonic-sai-vm | _what's in this repo?_ |
+| sonic-sai-bcm | Broadcom specific module of SAI (binary only) |
+| sonic-sai-common | Common code used for the SAI implementation |
+| sonic-sai-common-utilities | Common utilities used for the SAI implementation |
+| sonic-sai-vm | SAI Implementation for the SONiC simulator/virtual machine |
 | sonic-sdi-api | SDI API function definitions — implemented by the SDI system module |
 | sonic-sdi-device-drivers | Low-level system device drivers |
 | sonic-sdi-framework | Middleware module — mediation between SDI higher level implementation and device drivers |
 | sonic-sdi-sys | High-level SDI device aggregation functionality |
-| sonic-sdi-sys-vm | _what's in this repo?_ |
+| sonic-sdi-sys-vm | SDI Implementation for the SONiC simulator/virtual machine |
