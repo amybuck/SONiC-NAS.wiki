@@ -674,12 +674,6 @@ See [delete_acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-ac
 
     import cps_utils
 
-**2.** Register the attribute type to convert between string and byte-array format.
-
-**1.** Import the CPS object Python library.
-
-    import cps_utils
-
 **2.** Register the attribute type to convert between the string and byte-array format.
 
     cps_utils.add_attr_type("base-mac/table/mac-address", "mac")
