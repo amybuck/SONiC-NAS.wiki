@@ -135,7 +135,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
 
 **3.** Define the VLAN ID.
 
-    VLAN_ID='br100'
+    VLAN_ID=100
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
 
 **4.** Define the untagged-port to remove from the VLAN.
