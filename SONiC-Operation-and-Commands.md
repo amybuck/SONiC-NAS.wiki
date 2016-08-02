@@ -82,4 +82,4 @@ Use the `service _servicename_ status` command to check the status of the servic
     $ sonic-config-switch
 
 ##Where To Go Next
-Now that you've finished the basics, let's go over the [CPS API Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/CPS-API-Network-Configuration) to understand the available network features for your application needs.
+Now that you've finished the basics, see [CPS API Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/CPS-API-Network-Configuration) to understand the available network features for your application needs.
