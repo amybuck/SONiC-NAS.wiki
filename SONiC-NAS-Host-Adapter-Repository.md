@@ -4,13 +4,12 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 
 | Repository | Description |
 |------------|-------------|
-| sonic-build-tools | Tools to build SONiC images |
-| sonic-dell-buildimage | Tools to build standard ONIE NOS images |
-| sonic-common-utils | Common utilities and OS wrapper |
-| sonic-logging | Log functions (syslog) |
-| sonic-dell-linux-kernel | Configuration file used to build the SONiC image (no changes made to the source files) |
 | sonic-base-model | YANG definitions |
-| sonic-object-library | Object library framework and services (daemon) |
+| sonic-build-tools | Tools to build SONiC images |
+| sonic-common-utils | Common utilities and OS wrapper |
+| sonic-dell-buildimage | Tools to build standard ONIE NOS images |
+| sonic-dell-linux-kernel | Configuration file used to build the SONiC image (no changes made to the source files) |
+| sonic-logging | Log functions (syslog) |
 | sonic-nas-acl | ACL implementation |
 | sonic-nas-common | Common utilities used by NAS modules |
 | sonic-nas-daemon | Main NAS daemon source file and packet I/O implementation |
@@ -20,12 +19,13 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 | sonic-nas-linux | Linux native API mediation layer |
 | sonic-nas-ndi | NDI implementation (middleware to access the SAI API) |
 | sonic-nas-ndi-api | NDI API definitions |
-| sonic-nas-qos | Quality of service (QoS) functionality
+| sonic-nas-platform-s6000 | Network adaptation description files for S6000 devices |
+| sonic-nas-qos | Quality of service (QoS) functionality |
 | sonic-nas-sai-api | SAI API header files used by the SONiC NAS Host-Adapter |
+| sonic-object-library | Object library framework and services (daemon) |
 | sonic-pas | PAS daemon implementation |
+| sonic-pas-config-s6000 | Platform adaptation description files for S6000 devices |
 | sonic-sdi-api | SDI API function definitions (implemented by the SDI system module) |
 | sonic-sdi-device-drivers | Low-level system device drivers |
 | sonic-sdi-framework | Middleware module (mediation between SDI higher level implementation and device drivers) |
 | sonic-sdi-sys | High-level SDI device aggregation functionality |
-| sonic-nas-platform-s6000 | Network adaptation description files for S6000 devices |
-| sonic-pas-config-s6000 | Platform adaptation description files for S6000 devices |
