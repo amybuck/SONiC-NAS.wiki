@@ -1,4 +1,4 @@
-Welcome to the Software for Open Networking in the Cloud (SONiC) project! 
+Welcome to the Software for Open Networking in the Cloud (SONiC) Network Adaptation Service (NAS) Host-Adapter software for Dell Platforms project! 
 
 * [[SONiC NAS Host-Adapter Overview]]
 
