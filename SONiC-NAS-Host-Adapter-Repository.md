@@ -1,6 +1,6 @@
 This information provides a list of all SONiC NAS Host-Adapter repositories, mapped to architecture components. Each repository contains a README file that provides a detailed description of the repository.
 
-**The SAI implementation is provided as a set of binary shared object libraries which contain proprietary third-party code and cannot be open sourced.**
+**Important: The SAI implementation is provided as a set of binary shared object libraries which contain proprietary third-party code and cannot be open sourced.**
 
 | Repository | Description |
 |------------|-------------|
