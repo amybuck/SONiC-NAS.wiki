@@ -643,7 +643,7 @@ See [create_acl_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/cre
     for key,val in type_map.items():
         cps_utils.cps_attr_types_map.add_type(key, val)
 
-**4.** Define the table and entry IDs key values and create the CPS object.
+**4.** Define the table and entry ID key values and create the CPS object.
 
     cps_obj = cps_utils.CPSObject(module='base-acl/entry', data={'table-id': 'id': mac_eid})
 
@@ -663,3 +663,65 @@ See [create_acl_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/cre
 
     if not ret:
         raise RuntimeError ("Error deleting ACL Entry")
+
+See [delete_acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-acl.py) to download the Python application example.
+
+## Create MAC Address Table Entry
+
+**NOTE**: Refer to the `dell-base-l2-mac.yang` model which defines the MAC address object and attributes.
+
+**1.** Import the CPS object Python library.
+
+    import cps_utils
+
+**2.** Register the attribute type to convert between string and byte-array format.
+
+**1.** Import the CPS object Python library.
+
+    import cps_utils
+
+**2.** Register the attribute type to convert between the string and byte-array format.
+
+    cps_utils.add_attr_type("base-mac/table/mac-address", "mac")
+
+**3.** Define the MAC address, interface index, and VLAN attributes.
+
+    d = {"mac-address": "00:0a:0b:cc:0d:0e","ifindex": 18,"vlan": "100"}
+
+**4.** Create a CPS object.
+
+    obj = cps_utils.CPSObject('base-mac/table',data= d) 
+
+**5.** Associate the operation to the CPS object.
+
+    tr_obj = ('create', obj.get())
+
+**6.** Create a transaction object.
+
+    transaction = cps_utils.CPSTransaction([tr_obj])
+
+**7.** Commit the transaction.
+
+    ret = transaction.commit()
+
+**8.** Verify the return value.
+
+    if not ret:
+        raise RuntimeError ("Error creating MAC Table Entry")
+
+**NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
+
+See [create_mac_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.py) to download the Python application example, or see [create_mac_table_entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table-entry.c) to download the C application example.
+
+### Verify MAC Address Table Entry Created using CPS get
+
+    # cps_get_oid.pybase-mac/query
+
+    Key:   1.16.1048594.
+    base-mac/query/ifindex   =  18
+    base-mac/query/actions   =  2
+    base-mac/query/static   =  1
+    base-mac/query/mac-address   =  000a0bcc0d0e
+    base-mac/query/vlan   =  100
+
+## Get MAC Table Entry
