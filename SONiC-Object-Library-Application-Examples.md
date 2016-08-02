@@ -1,4 +1,4 @@
-This information explains how to write Python and C/C++ applications using the SONiC Object Library, and contains links to directly download application examples.
+This information contains links which describe how to write Python and C/C++ applications using the SONiC Object Library. These links contain complete instructions, as well as links to direct downloads of example source files.
 
 ##Python Examples
 
