@@ -16,7 +16,7 @@ This information includes templates for developing applications in C/C++ and Pyt
 * **Event Subscriber Application** — Template for the structure of an event subscriber. The application registers for events, and then waits for events in a loop (see [python-event-subscriber-application.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/python-event-subscriber-application.py)).
 
 ## C/C++ Templates
-* **Server Application** — Templates for the structure of a CPS server (object owner), including read and write functions for get operations (read function, `xyz_read`); set, create, delete, action operations (`xyz_write`); and rollback of failed transactions (`xyz_rollback`) (see [c-template-server-application.c]).
+* **Server Application** — Templates for the structure of a CPS server (object owner), including read and write functions for get operations (read function, `xyz_read`); set, create, delete, action operations (`xyz_write`); and rollback of failed transactions (`xyz_rollback`) (see [c-template-server-application.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/c-template-server-application.c)).
 
 * **Client Application** — Templates for the structure of a client application, including read and write functions for get requests (building keys and object lists), and set requests (using a transaction) (see [c-client-template.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/c-client-template.c)).
 
