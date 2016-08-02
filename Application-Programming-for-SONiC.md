@@ -61,7 +61,7 @@ The fixed part of a key consists of a qualifier (target, observed, real-time), a
 | Registrations | `cps_api_qualifier_REGISTRATION` | `objreg` | Internal to CPS infrastructure | Qualifier used when publishing events associated to object registrations |
 | Proposed | `cps_api_qualifier_PROPOSED` | `proposed` | Not applicable | Reserved |
 
-Keys can be represented in binary form (array of bytes) or string form. Use a string form (name alias) to represent a key in scripting and other high-level languages. For example, a numerical representation (entered as a string) of a key is 1.34.2228241.2228246.2228236. The corresponding name alias is `target/base-ip/ipv4/vrf-id/ifindex`.
+Keys can be represented in binary form (array of bytes) or string form. Use a string form (name alias) to represent a key in scripting. For example, a numerical representation (entered as a string) of a key is 1.34.2228241.2228246.2228236. The corresponding name alias is `target/base-ip/ipv4/vrf-id/ifindex`.
 
 ###Optional Key Component
 The optional (dynamic) component of a key consists of a series of attribute values stored in the object itself. This key component is created by adding the relevant attributes to the object.
