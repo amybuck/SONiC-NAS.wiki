@@ -1,4 +1,4 @@
-Welcome to the Software for Open Networking in the Cloud (SONiC) wiki!
+Welcome to the Software for Open Networking in the Cloud (SONiC) project! 
 
 * [[SONiC NAS Host-Adapter Overview]]
 
