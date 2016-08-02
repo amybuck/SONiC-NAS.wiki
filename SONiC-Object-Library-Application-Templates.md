@@ -1,10 +1,10 @@
 This information includes templates for developing applications in C/C++ and Python. Client applications subscribe to events — server applications publish events. Applications can act as both clients and servers, and can publish and subscribe to events.
 
 #### Interactions between Client and Server Applications
-![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/client_server_interaction.png)
+![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/oe_evtflow_cs.png)
 
 #### Interactions between Publisher and Subscriber Applications
-![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/publisher_subscriber_interactions.png)
+![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/oe_evtflow_ps.png)
 
 ## Python Templates
 * **Server Application** — Template for the structure of a server (object owner), including the transaction callback handler for set, create, delete, action operations, and a separate handler for get operations (see [python-server-template.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/python-server-template.py)).
