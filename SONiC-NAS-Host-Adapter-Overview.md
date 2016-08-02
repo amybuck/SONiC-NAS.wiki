@@ -32,5 +32,5 @@ Only the Dell S6000-ON series is currently supported in this release. Other plat
 ##More Info
 
 * [SONiC NAS Run-Time](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Run-Time) for system startup and processes.
-* [SONiC NAS Host-Adapter Architecture](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Host-Adapter-Architecture) for software platform architecture information that uses the SONiC NAS Host-Adapter.
-* [SONiC NAS Host-Adapter Repository](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Host-Adapter-Repository) for complete details on all repositories.
+* [SONiC NAS Architecture](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Architecture) for software platform architecture information that uses the SONiC NAS Host-Adapter.
+* [SONiC NAS Repository](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-NAS-Repository) for complete details on all repositories.
