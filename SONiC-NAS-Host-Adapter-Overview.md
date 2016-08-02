@@ -1,4 +1,4 @@
-This information describes how to obtain the source code, build, install and use the SONiC NAS Host-Adapter software for Dell Platforms (supports S6000 only for SONiC R1.0). Also provided are brief descriptions of the architecture, run-time environment, and code structure of the SONiC NAS project.
+This information describes how to obtain the source code, build, install and use the SONiC network adaptation service (NAS) Host-Adapter software for Dell Platforms (supports S6000 only for SONiC R1.0). Also provided are brief descriptions of the architecture, run-time environment, and code structure of the SONiC NAS project.
 ##Features
 * Provides an abstraction of hardware devices of network switching platforms in a Linux OS environment.
 * Uses standard open source software including an ONIE installer, and an unmodified Linux kernel based on Debian Jessie distribution.
@@ -7,7 +7,7 @@ This information describes how to obtain the source code, build, install and use
 * Provides a rich set of [networking](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration) features including full access to the NPU ACL and QoS functionality using the SONiC Object Library.
 
 ##Application Programming
-The SONiC NAS provides an object-centric API for application development. This API allows you to implement your own applications using a well-defined object model and set of programmatic APIs. The object model is defined using the YANG modeling language, or you can use other modeling languages. The APIs support C/C++ and Python programming languages. See [Application Programming for SONiC](https://github.com/amybuck/SONiC-NAS/wiki/Application-Programming-for-SONiC) for more information.
+The SONiC NAS provides an object-centric API for application development to implement your own applications using a well-defined object model and set of programmatic APIs. The object model is defined using the YANG modeling language, and the APIs support Python and C/C++ programming languages. See [Application Programming for SONiC](https://github.com/amybuck/SONiC-NAS/wiki/Application-Programming-for-SONiC) for more information.
 
 ##Hardware Virtualization
 The SONiC NAS Host-Adapter software supports hardware virtualization (or simulation). Software simulation of basic hardware functionality is provided ("white board"), and the higher layer software functionality can be developed and tested on generic PC/server hardware. See [SONiC Hardware Virtualization](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Hardware-Virtualization) for more information.
