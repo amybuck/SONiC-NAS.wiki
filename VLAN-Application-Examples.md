@@ -192,7 +192,8 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Define the name of the VLAN interface to delete 
+**3.** Define the name of the VLAN interface to delete
+ 
     VLAN_IF_NAME='br100'
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_IF_NAME)
 
