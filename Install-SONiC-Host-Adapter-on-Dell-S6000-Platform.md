@@ -69,7 +69,7 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 ### SONiC NAS Host-Adapter Repository
 **1.** Configure `/etc/apt/source.list` to point to the external SONiC Host-Adapter package repository.
 
-    deb http://artifactory.force10networks.com/sonic official release
+    deb https://dell-networking.bintray.com/sonic-apt jessie main
 
 **2.** Update and install the package.
 
