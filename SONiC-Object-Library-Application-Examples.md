@@ -12,4 +12,4 @@ This information contains links which describe how to write Python and C/C++ app
 ## C/C++ Examples
 
 * [[MAC Address Table Application Examples]]
-* [[Events Application Examples]]
+* [[Event Application Examples]]
