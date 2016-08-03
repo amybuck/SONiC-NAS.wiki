@@ -31,7 +31,7 @@
     if not ret:
         raise RuntimeError ("Error configuring IP Address")
 
-See [configure-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/configure-ip-address.py) to download the Python application example.
+See [configure-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/configure-ip-address.py) to view the Python application example.
 
 ### Verify IP Address Configuration using CPS get
 
@@ -84,7 +84,7 @@ See [configure-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages
     if not ret:
         raise RuntimeError ("Error creating Vlan")
 
-See [delete-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-ip-address.py) to download the Python application example.
+See [delete-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-ip-address.py) to view the Python application example.
 
 ### Verify IP Address Deletion using CPS get
 
