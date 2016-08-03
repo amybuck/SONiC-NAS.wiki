@@ -75,7 +75,7 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 
     $ sudo apt-get update
 
-    $ sudo apt-get install sonic-dell-s6000
+    $ sudo apt-get install _sonic-pkg-name_
 
 ##Where to Go Next
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
