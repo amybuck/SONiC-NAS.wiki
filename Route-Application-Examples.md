@@ -43,7 +43,7 @@
     if not ret:
         raise RuntimeError ("Error creating Route")
 
-See [route_create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-create.py) to download the Python application example.
+See [route-create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-create.py) to download the Python application example.
 
 ### Verify Route Creation using Linux
 
@@ -89,7 +89,7 @@ See [route_create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-c
     if not ret:
         raise RuntimeError ("Error creating Route")
 
-See [route_delete.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-delete.py) to download the Python application example.
+See [route-delete.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-delete.py) to download the Python application example.
 
 ### Verify Route Deletion using Linux
 
