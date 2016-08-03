@@ -75,7 +75,7 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 
     $ sudo apt-get update
 
-    $ sudo apt-get install _sonic-pkg-name_
+    $ sudo apt-get install <sonic-pkg-name>
 
 ##Where to Go Next
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
