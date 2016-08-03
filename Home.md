@@ -18,8 +18,6 @@ Welcome to the Software for Open Networking in the Cloud (SONiC) Network Adaptat
 
 * [Build SONiC](https://github.com/Azure/sonic-buildimage)
 
-* [[Build ONIE NOS Installer Image]]
-
 
 ###Programming Links
 
