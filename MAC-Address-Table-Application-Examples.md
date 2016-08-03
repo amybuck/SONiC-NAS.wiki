@@ -37,7 +37,7 @@
 
 **NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
 
-See [create-mac-table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.py) to download the Python application example, or see [create-mac-table.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.c) to download the C application example.
+See [create-mac-table-entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table-entry.py) to download the Python application example, or see [create-mac-table-entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table-entry.c) to download the C application example.
 
 ### Verify MAC Address Table Entry Creation using CPS get
 
