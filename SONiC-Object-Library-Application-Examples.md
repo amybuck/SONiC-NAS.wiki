@@ -7,9 +7,9 @@ This information contains links which describe how to write Python and C/C++ app
 * [[Routing Application Examples]]
 * [[ACL Application Examples]]
 * [[MAC Address Table Application Examples]]
-* [[Publish Events Application Example]]
+* [[Events Application Example]]
 
 ## C/C++ Examples
 
 * [[MAC Address Table Application Examples]]
-* [[Publish Events Application Example]]
+* [[Events Application Example]]
