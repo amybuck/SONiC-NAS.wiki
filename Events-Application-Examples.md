@@ -16,7 +16,7 @@
         obj = cps.event_wait(handle)
         print obj
 
-See [register_for_events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/register-for-events.py) to download the Python application example, or see [register_for_events.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/register-for-events.c) to download the C application example.
+See [register-for-events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/register-for-events.py) to download the Python application example, or see [register-for-events.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/register-for-events.c) to download the C application example.
 
 ## Publish Events
 
@@ -39,4 +39,4 @@ See [register_for_events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/
 
     cps.event_send(handle, obj.get())
 
-See [publish_events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/publish-events.py) to download the Python application example, or see [publish_events.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/publish-events.c) to download the C application example.
+See [publish-events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/publish-events.py) to download the Python application example, or see [publish-events.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/publish-events.c) to download the C application example.
