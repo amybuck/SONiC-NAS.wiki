@@ -26,7 +26,7 @@ Only the Dell S6000-ON series is currently supported in this release. Other plat
 * [Install SONiC Host-Adapter on Dell S6000 Platform](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-S6000-Platform)
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
 * [CPS API Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/CPS-API-Network-Configuration)
-* [Build ONIE NOS Installer Image](https://github.com/amybuck/SONiC-NAS/wiki/Build-ONIE-NOS-Installer-Image)
+* [Build SONiC](https://github.com/Azure/sonic-buildimage)
 
 ##More Info
 
