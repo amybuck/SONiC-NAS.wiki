@@ -22,8 +22,6 @@
     for key,val in type_map.items():
         cps_utils.cps_attr_types_map.add_type(key, val)
 
-See [create-acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl.py) to download the Python application example.
-
 ## Create ACL Table using Python
 An ACL table groups entries and allows a packet to match one of the entries in the group. A packet can simultaneously match ACL entries in different tables. The table priority determines the order in which match criteria are applied.
 
