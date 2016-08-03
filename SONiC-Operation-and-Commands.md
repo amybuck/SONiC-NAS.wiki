@@ -67,7 +67,7 @@ Use the `service _servicename_ status` command to check the status of the servic
 
 ####View detailed statistics of a physical port
 
-    $ sonic-show stats
+    $ sonic-show-stats
 
 ####Fan-out native 40G ports to 4x10G interfaces
 
