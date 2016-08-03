@@ -32,7 +32,7 @@
     if not transaction:
          raise RuntimeError ("Error creating Vlan")
 
-See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_vlan.py) to download the Python application example.
+See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_vlan.py) to view the Python application example.
 
 ### Verify VLAN Creation using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan 
@@ -92,7 +92,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     if not transaction:
          raise RuntimeError ("Error adding ports to Vlan")
 
-See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vlan_port.py) to download the Python application example.
+See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vlan_port.py) to view the Python application example.
 
 ### Verify VLAN Port Addition using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
@@ -155,7 +155,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
         raise RuntimeError ("Error in deleting ports to Vlan")
     print "successful"
 
-See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_ports_vlan.py) to download the Python application example.
+See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_ports_vlan.py) to view the Python application example.
 
 ### Verify VLAN Port Deletion using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
@@ -206,7 +206,7 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
         raise RuntimeError ("Error in deleting Vlan")
     print "successful"
 
-See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_vlan.py) to download the Python application example.
+See [delete_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete_vlan.py) to view the Python application example.
 
 ### Verify VLAN Deletion using CPS get
     # cps_get_oid.py dell-base-if-cmn/if/interfaces/interface if/interfaces/interface/type=ianaift:l2vlan
