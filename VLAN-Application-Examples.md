@@ -69,10 +69,10 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Define the VLAN ID.
+**3.** Define the VLAN Interface name.
 
-    VLAN_ID=100
-    cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
+    VLAN_IF_NAME='br100'
+    cps_obj.add_attr('if/interfaces/interface/name',VLAN_IF_NAME)
 
 **4.** Define the untagged port to add to the VLAN.
 
@@ -131,10 +131,10 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Define the VLAN ID.
+**3.** Define the VLAN Interface Name.
 
-    VLAN_ID=100
-    cps_obj.add_attr('if/interfaces/interface/name',VLAN_ID)
+    VLAN_IF_NAME='br100'
+    cps_obj.add_attr('if/interfaces/interface/name',VLAN_IF_NAME)
 
 **4.** Define the untagged-port to remove from the VLAN.
 
@@ -192,15 +192,19 @@ See [delete_ports_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/de
 
     cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
-**3.** Associate a set operation with the CPS object to delete an existing VLAN.
+**3.** Define the name of the VLAN interface to delete 
+    VLAN_IF_NAME='br100'
+    cps_obj.add_attr('if/interfaces/interface/name',VLAN_IF_NAME)
+
+**4.** Associate a delete operation with the CPS object to delete an existing VLAN.
 
     cps_update = {'change':cps_obj.get(),'operation': 'delete'}
 
-**4.** Add the CPS operation and object pair to a new CPS transaction.
+**5.** Add the CPS operation and object pair to a new CPS transaction.
 
     transaction = cps.transaction([cps_update])
 
-**5.** Verify return value.
+**6.** Verify return value.
 
     if not transaction:
         raise RuntimeError ("Error in deleting Vlan")
