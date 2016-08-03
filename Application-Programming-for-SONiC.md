@@ -82,7 +82,7 @@ An application can use any supported qualifier in a get operation:
 * **real-time qualifier** — Server application (object owner) reads the current status of the hardware entity to return the value of a requested attribute.
 
 ###Observed vs. Real-Time Qualifiers
-The TC example shows when an application uses the observed qualifier to perform a get operation on the temperature sensor object — the PAS returns the last value read from the sensor (cached value). When the real-time qualifier is used, the PAS reads the current value of the sensor and returns the current, instead of the cached value. Using real-time instead of observed qualifiers only produces different results when the server application maintains cached values. If the application always reads the current hardware status when it performs a `get` operation, the results are identical.
+The TC example shows when an application uses the observed qualifier to perform a get operation on the temperature sensor object — the PAS returns the last value read from the sensor (cached value). When the real-time qualifier is used, the PAS reads the current value of the sensor and returns the current, instead of the cached value. Using real-time instead of observed qualifiers only produces different results when the server application maintains cached values. If the application always reads the current hardware status when it performs a get operation, the results are identical.
 
 ###Target vs. Observed Qualifiers
 When an application retreives an attribute value after a set operation, target and observed qualifiers may produce different results. The TC example shows that a set operation to change the fan speed uses the target qualifier. Because it takes a few seconds for the fan speed to reach the specified value, an immediate get operation using an observed qualifier may return a fan speed value different from a get operation that uses a target qualifier for the fan object key.
@@ -119,12 +119,12 @@ When an application publishes an event, subscriber applications receive the even
 
 > base-ip/ipv4/address
 
-The object key for the object is {`target`, `base-ip`, `ipv4`, `address`}, and the qualifier (in this case, `target`) is always a mandatory part of the key.
+The object key for the object is {target, base-ip, ipv4, address}, and the qualifier (in this case, target) is always a mandatory part of the key.
 
 Any application that subscribes for objects that match any of the following keys receives the event:
-* Key 1: {`Target`, `base-ip`} — Receives all events for objects under `base-ip`.
-* Key 2: {`Target`, `base-ip,ipv4`} — Receives all events for objects under `ipv4`.
-* Key 3: {`Target`, `base-ip,ipv4,address`} — Receives all IPv4 address objects.
+* Key 1: {target, base-ip} — Receives all events for objects under base-ip.
+* Key 2: {target, base-ip,ipv4} — Receives all events for objects under ipv4.
+* Key 3: {target, base-ip,ipv4,address} — Receives all IPv4 address objects.
 
 Multiple applications can subscribe for events that match a specified key.
 
@@ -134,14 +134,14 @@ The SONiC Object Library infrastructure generates events for SONiC Object Librar
 The SONiC Object Library infrastructure supports database-like requests for creating, updating, deleting, and retrieving one or more objects in a single operation. The API defines `get` and `transaction` functionality. The SONiC Object Library API also defines an action operation to allow applications to perform certain functions without affecting object states.
 
 ###get Requests
-`get` requests operate on lists of keys or an object filter that specifies the keys of objects to retrieve. An object filter can specify an instance or a range of objects, and block requests that are not within the instance or range of objects. When a `get` operation completes, the client application receives the list of retrieved objects or an error code if there is a failure.
+get requests operate on lists of keys or an object filter that specifies the keys of objects to retrieve. An object filter can specify an instance or a range of objects, and block requests that are not within the instance or range of objects. When a get operation completes, the client application receives the list of retrieved objects or an error code if there is a failure.
 
 ##Transactions
-Transactions are required for `create`, `delete`, and `set` operations. The API provides functions to `start`, `commit`, and `abort` transactions. To perform a transaction, an application must start a transaction, then `add` operations (`create`, `delete`, `set`, or `action`) and their associated objects to the transaction. A transaction must be committed in order to complete. 
+Transactions are required for create, delete, and set operations. The API provides functions to start, commit, and abort transactions. To perform a transaction, an application must start a transaction, then add operations (create, delete, set, or action) and their associated objects to the transaction. A transaction must be committed in order to complete. 
 
 Operations on the objects added to a transaction are not necessarily executed in the order in which they are specified in the transaction code. The transactions requested by an application thread are always executed in order.
 
-When a transaction is committed, the SONiC Object Library infrastructure sends all transaction operations to their appropriate handlers, and the result of the request is returned. For a result to be returned, the transaction must be valid and all operations must be received by the registered applications. The semantics of a transaction allows any `create`, `set`, or `delete` operation associated with the transaction to be completed in a way that allows future CPS calls to use the object data updated as a result of committing the transaction.
+When a transaction is committed, the SONiC Object Library infrastructure sends all transaction operations to their appropriate handlers, and the result of the request is returned. For a result to be returned, the transaction must be valid and all operations must be received by the registered applications. The semantics of a transaction allows any create, set, or delete operation associated with the transaction to be completed in a way that allows future CPS calls to use the object data updated as a result of committing the transaction.
 
 Although it is not necessary for all functions in the transaction to complete, it is necessary that all operations in the transaction are accepted by the registered applications and scheduled for processing. For example, if you add 100,000 routes in a transaction, the result of the commit request is:
 
