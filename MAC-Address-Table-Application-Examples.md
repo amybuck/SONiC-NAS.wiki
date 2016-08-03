@@ -179,4 +179,4 @@ See [delete-mac-table-entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pag
     if not ret:
         raise RuntimeError("Error Flushing entries from MAC Table") 
 
-See [remove-mac-table-entry-from-multiple-vlans.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry-from-multiple-vlans.py) to download the Python application example, or see [remove-mac-table-entry-from-multiple-vlans.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry-from-multiple-vlans.c) to download the C application example.
+See [remove-mac-table-entries-from-multiple-vlans.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entries-from-multiple-vlans.py) to download the Python application example, or see [remove-mac-table-entry-from-multiple-vlans.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry-from-multiple-vlans.c) to download the C application example.
