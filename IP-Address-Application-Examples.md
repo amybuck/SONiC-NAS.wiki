@@ -84,7 +84,7 @@ See [configure-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages
     if not ret:
         raise RuntimeError ("Error creating Vlan")
 
-See [delete_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-ip-address.py) to download the Python application example.
+See [delete-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-ip-address.py) to download the Python application example.
 
 ### Verify IP Address Deletion using CPS get
 
