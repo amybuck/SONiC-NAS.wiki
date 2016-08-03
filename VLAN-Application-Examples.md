@@ -8,7 +8,7 @@
 
 **2.** Create a CPS object.
 
-    base-vlan.cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
+    cps_obj = cps_object.CPSObject('dell-base-if-cmn/if/interfaces/interface')
 
 **3.** Define the VLAN ID.
 
@@ -136,7 +136,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
     VLAN_IF_NAME='br100'
     cps_obj.add_attr('if/interfaces/interface/name',VLAN_IF_NAME)
 
-**4.** Define the untagged-port to remove from the VLAN.
+**4.** Define the untagged port to be included in the VLAN (all other ports will be deleted from the VLAN).
 
     if_port_list=['e101-002-0']
     cps_obj.add_attr('dell-if/if/interfaces/interface/untagged-ports',if_port_list)
