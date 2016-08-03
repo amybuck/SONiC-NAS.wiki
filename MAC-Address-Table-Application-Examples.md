@@ -37,7 +37,7 @@
 
 **NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
 
-See [create_mac_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.py) to download the Python application example, or see [create_mac_table.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.c) to download the C application example.
+See [create-mac-table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.py) to download the Python application example, or see [create-mac-table.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table.c) to download the C application example.
 
 ### Verify MAC Address Table Entry Creation using CPS get
 
@@ -96,7 +96,7 @@ See [create_mac_table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/cre
             print "No objects found" 
             raise RuntimeError ("Error Getting MAC Table Entries") 
 
-See [get_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/get-mac-table-entry.py) to download the Python application example, or see [get_mac_table_entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/get-mac-table-entry.c) to download the C application example.
+See [get-mac-table-entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/get-mac-table-entry.py) to download the Python application example, or see [get-mac-table-entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/get-mac-table-entry.c) to download the C application example.
 
 ## Delete MAC Address Table Entry
 
@@ -133,7 +133,7 @@ See [get_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/
     if not ret:
         raise RuntimeError("Error deleting entry from MAC Table")
 
-See [delete_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-mac-table-entry.py) to download the Python application example, or see [delete_mac_table_entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-mac-table-entry.c) to download the C application example.
+See [delete-mac-table-entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-mac-table-entry.py) to download the Python application example, or see [delete-mac-table-entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-mac-table-entry.c) to download the C application example.
 
 **To delete the MAC address from all VLANs, specify the `vlan` attribute and its value in the object. To delete all MAC entries from an interface, specify the `ifindex` attribute and its value in the object. To delete MAC entries from both a VLAN and member interface, specify the `vlan` and `ifindex` attributes  and their values in the object.**
 
@@ -179,4 +179,4 @@ See [delete_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pag
     if not ret:
         raise RuntimeError("Error Flushing entries from MAC Table") 
 
-See [remove_mac_table_entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry.py) to download the Python application example, or see [remove_mac_table_entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry.c) to download the C application example.
+See [remove-mac-table-entry-from-multiple-vlans.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry-from-multiple-vlans.py) to download the Python application example, or see [remove-mac-table-entry-from-multiple-vlans.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/remove-mac-table-entry-from-multiple-vlans.c) to download the C application example.
