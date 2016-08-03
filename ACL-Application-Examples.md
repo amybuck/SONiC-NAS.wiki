@@ -80,7 +80,7 @@ The allowed-match-list attribute is a YANG leaf list, which takes multiple value
     tbl_id = cps_get_val.get_attr_data ('id')
     print "Successfully created ACL Table " + str(tbl_id)
 
-See [create-acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl.py) to download the Python application example.
+See [create-acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl.py) to view the Python application example.
 
 ### Verify ACL Table Creation using CPS get
 
@@ -170,7 +170,7 @@ An ACL entry is a rule that consists of a set of filters that define packets to 
     mac_eid = cps_get_val.get_attr_data ('id')
     print "Successfully created MAC ACL Entry " + str(mac_eid)
 
-See [create-acl-table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl-table.py) to download the Python application example.
+See [create-acl-table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-acl-table.py) to view the Python application example.
 
 ### Verify ACL Entry Creation using CPS get
 
@@ -231,4 +231,4 @@ See [create-acl-table.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/cre
     if not ret:
         raise RuntimeError ("Error deleting ACL Entry")
 
-See [delete-acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-acl.py) to download the Python application example.
+See [delete-acl.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/delete-acl.py) to view the Python application example.
