@@ -16,7 +16,7 @@ Welcome to the Software for Open Networking in the Cloud (SONiC) Network Adaptat
 
 * [[CPS API Network Configuration]]
 
-* [Build SONiC](https://github.com/Azure/sonic-buildimage)
+* [Build SONiC](https://github.com/Azure/sonic-nas-manifest)
 
 
 ###Programming Links
