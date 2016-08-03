@@ -31,7 +31,7 @@
     if not ret:
         raise RuntimeError ("Error configuring IP Address")
 
-See [configure_ip_address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/configure-ip-address.py) to download the Python application example.
+See [configure-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/configure-ip-address.py) to download the Python application example.
 
 ### Verify IP Address Configuration using CPS get
 
