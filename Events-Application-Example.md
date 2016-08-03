@@ -1,3 +1,23 @@
+## Register Events
+
+**1.** Import the CPS Python library.
+
+    import cps
+
+**2.** Create a handle to connect to the event service.
+
+    handle = cps.event_connect()
+
+**3.** Register a key with the event service to receive notification when an event is published.
+
+    cps.event_register(handle, cps.key_from_name('observed','dell-base-if-cmn/if/interfaces/interface'))
+    while True:
+        # wait for the event
+        obj = cps.event_wait(handle)
+        print obj
+
+See [register_for_events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/register-for-events.py) to download the Python application example, or see [register_for_events.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/register-for-events.c) to download the C application example.
+
 ## Publish Events
 
 **Note**: The CPS Python API does not support a function to register a callback for published events.
