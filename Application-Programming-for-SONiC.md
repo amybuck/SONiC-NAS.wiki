@@ -27,16 +27,16 @@ SONiC Object Library concepts:
 * Objects have attributes such as temperature value (sensor object) and fan speed (fan object).
 * Applications can publish events — when and how events are generated is controlled by the application implementation. An application can publish an event when the value of an attribute changes or when the value of an attribute crosses a threshold.
 * Applications can subscribe to (listen for) events.
-* Applications can request operations to be performed on objects — a `set` operation (a service which registers for the ownership of the specific object category and performs the operation).
+* Applications can request operations to be performed on objects — a set operation (a service which registers for the ownership of the specific object category and performs the operation).
 * The SONiC Object Library API provides database-like semantics — services that implement operations (object owners) do not necessarily persistently store attribute values.
 
 The PAS registers for ownership of both the temperature sensor and fan object types. The PAS application periodically reads the value of a temperature sensor. When the temperature is greater than a pre-defined threshold, the PAS creates an over-temperature event.
 
 The event contains the identity of the temperature sensor object and possibly the new temperature value. The PAS then publishes the event using one of the SONiC Object Library API functions. The SONiC Object Library infrastructure determines the applications that have subscribed for the event and object type, and provides the applications (TC application) with the contents of the event.
 
-The publisher of the event (PAS) does not have any knowledge of the applications that have subscribed for an event. The subscriber application (TC application) has no knowledge of the application that has published the event. When the TC application receives the temperature event, it increases the fan speed — it creates a simple transaction in which a `set` operation requests a change in the speed attribute value of the fan object.
+The publisher of the event (PAS) does not have any knowledge of the applications that have subscribed for an event. The subscriber application (TC application) has no knowledge of the application that has published the event. When the TC application receives the temperature event, it increases the fan speed — it creates a simple transaction in which a set operation requests a change in the speed attribute value of the fan object.
 
-The SONiC Object Library API functions perform the transaction. When the transaction is committed, the SONiC Object Library infrastructure finds the owner of the fan object category — the application that has registered to execute operations requested for fan objects (PAS). The SONiC Object Library infrastructure then invokes the function registered by PAS to execute the `set` operation for fans. PAS simply invokes the SET operation for low-level fan speed provided by the System Device Interface (SDI), which acts on the fan hardware and changes its speed.
+The SONiC Object Library API functions perform the transaction. When the transaction is committed, the SONiC Object Library infrastructure finds the owner of the fan object category — the application that has registered to execute operations requested for fan objects (PAS). The SONiC Object Library infrastructure then invokes the function registered by PAS to execute the set operation for fans. PAS simply invokes the set operation for low-level fan speed provided by the System Device Interface (SDI), which acts on the fan hardware and changes its speed.
 
 ##Object Keys
 The concept of a key is central to the SONiC Object Library infrastructure because all objects require a key.
@@ -76,7 +76,7 @@ The `cps_api_key_from_attr_with_qual` function looks up the dynamic portion of t
 ##Qualifiers
 A qualifier provides the type of object data to retrieve or act on, and qualifiers are provided as part of the key. The TC example shows a client application specifies the target qualifier in the key of the fan object used to set the fan speed. This qualifier tells the PAS application to apply the specified speed to the fan (hardware) device. Applications can only use the target qualifier for create or set operations.
 
-An application can use any supported qualifier in a `get` operation:
+An application can use any supported qualifier in a get operation:
 * **target qualifier** — Server application (object owner) returns the values of attributes previously specified in a set operation.
 * **observed qualifier** — Server application (object owner) returns the values of the attributes already successfully applied to hardware entities (for user configurable attributes), or the last retrieved hardware status information values.
 * **real-time qualifier** — Server application (object owner) reads the current status of the hardware entity to return the value of a requested attribute.
@@ -85,7 +85,7 @@ An application can use any supported qualifier in a `get` operation:
 The TC example shows when an application uses the observed qualifier to perform a get operation on the temperature sensor object — the PAS returns the last value read from the sensor (cached value). When the real-time qualifier is used, the PAS reads the current value of the sensor and returns the current, instead of the cached value. Using real-time instead of observed qualifiers only produces different results when the server application maintains cached values. If the application always reads the current hardware status when it performs a `get` operation, the results are identical.
 
 ###Target vs. Observed Qualifiers
-When an application retreives an attribute value after a `set` operation, target and observed qualifiers may produce different results. The TC example shows that a `set` operation to change the fan speed uses the target qualifier. Because it takes a few seconds for the fan speed to reach the specified value, an immediate `get` operation using an observed qualifier may return a fan speed value different from a `get` operation that uses a target qualifier for the fan object key.
+When an application retreives an attribute value after a set operation, target and observed qualifiers may produce different results. The TC example shows that a set operation to change the fan speed uses the target qualifier. Because it takes a few seconds for the fan speed to reach the specified value, an immediate get operation using an observed qualifier may return a fan speed value different from a get operation that uses a target qualifier for the fan object key.
 
 ##Objects
 Objects and object lists are the primitives used in the SONiC Object Library infrastructure. An object consists of a key (which uniquely identifies the object) and zero or more object attributes.
