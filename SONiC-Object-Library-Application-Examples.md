@@ -3,11 +3,11 @@ This information contains links which describe how to write Python and C/C++ app
 ##Python Examples
 
 * [[VLAN Application Examples]]
-* [[IP Addressing Application Examples]]
-* [[Routing Application Examples]]
+* [[IP Address Application Examples]]
+* [[Route Application Examples]]
 * [[ACL Application Examples]]
 * [[MAC Address Table Application Examples]]
-* [[Events Application Examples]]
+* [[Event Application Examples]]
 
 ## C/C++ Examples
 
