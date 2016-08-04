@@ -10,7 +10,7 @@ Verify you have connected the ONIE-enabled device correctly:
 1. Connect a serial cable/terminal emulator to the system Console port — 115200, 8 data bits, and no parity.
 1. Connect the Management port to the network to install and/or download a SONiC image.
 
-**NOTE**: The front panel ports that connect to the switching ASIC are not available in an ONIE installation.
+> *NOTE**: The front panel ports that connect to the switching ASIC are not available in an ONIE installation.
 
 See the _Dell Getting Started Guide_ shipped with your specific device to locate the Console and Management ports.
 
@@ -26,7 +26,7 @@ When you power up the ONIE-enabled device, the boot menu displays with the softw
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
 
-**NOTE**: If you have a current OS installed on your ONIE-enabled device, use the **Uninstall OS** option before starting installation of the SONiC image.
+> **NOTE**: If you have a current OS installed on your ONIE-enabled device, use the **Uninstall OS** option before starting installation of the SONiC image.
 
 ### Automatic Installation
 You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
