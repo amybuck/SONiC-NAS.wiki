@@ -9,6 +9,7 @@ See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC
 Creating a VLAN using the Linux bridge command is a two-step process: 
 
 **1**. Create the bridge instance.
+
 **2**. Add a tagged member to the new bridge instance. 
 
 The SONiC NAS Host-Adapter determines the VLAN ID associated with each bridge instance using the VLAN ID of the first tagged member port assigned to the bridge instance. The VLAN is created only after you add the first tagged member to the bridge.
