@@ -35,7 +35,7 @@
     if not ret:
         raise RuntimeError ("Error creating MAC Table Entry")
 
-**NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
+> **NOTE**: When you do not enter a key qualifier, the target is used by default when creating an object.
 
 See [create-mac-table-entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table-entry.py) to view the Python application example, or see [create-mac-table-entry.c](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create-mac-table-entry.c) to view the C application example.
 
