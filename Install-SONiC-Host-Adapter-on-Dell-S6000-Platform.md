@@ -1,11 +1,11 @@
 ##Requirements
-* Dell ONIE-enabled switch with ONIE pre-installed (release 1.0 only supports the S6000-ON series)
+* Dell ONIE-enabled device with ONIE pre-installed (supports S6000-ON Series for release 1.0)
 * SONiC ONIE installer binary
 * SONiC NAS Host-Adapter packages
 
 ##Prerequisites
 
-Verify you have connected the ONIE-enabled switch (S6000) correctly:
+Verify you have connected the ONIE-enabled device correctly:
 
 1. Connect a serial cable/terminal emulator to the system Console port - 115200, 8 data bits, and no parity.
 1. Connect the Management port to the network to install and/or download a SONiC image.
@@ -17,7 +17,7 @@ See your _Dell Getting Started Guide_ shipped with your switch to locate the Con
 
 ##Install Generic SONiC Image
 
-When you power up the Dell switch, the boot menu displays with the ONIE software pre-loaded on your system:
+When you power up the ONIE-enabled device, the boot menu displays with the software pre-loaded on your system:
 
 * **Install OS** — Installs a SONiC image offering both zero touch through DHCP or manual installation.
 * **Rescue** — Provides access to troubleshoot or re-install an ONIE image.
