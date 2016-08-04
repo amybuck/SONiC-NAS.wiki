@@ -16,9 +16,8 @@ User application can provision mirroring capabilities using the SONiC Object Lib
 
 See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for information on how to program port mirroring using the SONiC Object Library API.
 
-***
-**Note**: The SONiC NAS Host-Adapter does not support Linux modeling of port mirroring.
-***
+> **Note**: The SONiC NAS Host-Adapter does not support Linux modeling of port mirroring.
+
 ##sFlow
 sFlow monitors network traffic by sampling incoming and outgoing packets on physical ports. User applications can provision sFlow functionality using the SONiC Object Library API:
 * Enable packet sampling on a physical port
@@ -28,9 +27,9 @@ sFlow monitors network traffic by sampling incoming and outgoing packets on phys
 
 
 See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for information on how to program sFlow using the SONiC Object Library API.
-***
-**Note**: The SONiC NAS Host-Adapter does not support Linux modeling of sFlow.
-***
+
+> **Note**: The SONiC NAS Host-Adapter does not support Linux modeling of sFlow.
+
 ##Statistics
 Use the `sonic-show-stats` and `sonic-ethtool` commands to display statistical information about ports/VLANs, and installed transceivers.
 
