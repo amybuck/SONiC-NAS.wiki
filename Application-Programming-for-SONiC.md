@@ -128,20 +128,20 @@ Any application that subscribes for objects that match any of the following keys
 
 Multiple applications can subscribe for events that match a specified key.
 
-The SONiC Object Library infrastructure generates events for SONiC Object Library-specific conditions. The SONiC Object Library infrastructure generates events when new object owners (server applications) register with the SONiC Object Library or objects de-register from the SONiC Object Library. The object key contains the `cps_api_qualifier_REGISTRATION` qualifier and the key of the object to which the registration or de-registration event refers. The key also indicates whether the event represents a new object registration or de-registration.
+The SONiC Object Library infrastructure generates events for library-specific conditions, generates events when new object owners (server applications) register with the library, or when objects de-register from the library. The object key contains the `cps_api_qualifier_REGISTRATION` qualifier, and the object key for the registration or de-registration event. The key also indicates if the event represents a new object registration or a de-registration.
 
 ##Operations
-The SONiC Object Library infrastructure supports database-like requests for creating, updating, deleting, and retrieving one or more objects in a single operation. The API defines `get` and `transaction` functionality. The SONiC Object Library API also defines an action operation to allow applications to perform certain functions without affecting object states.
+The SONiC Object Library infrastructure supports database-like requests for creating, updating, deleting, and retrieving one or more objects in a single operation. The API defines get and transaction functionality, and also defines an action operation to allow applications to perform certain functions without affecting object states.
 
 ###get Requests
 get requests operate on lists of keys or an object filter that specifies the keys of objects to retrieve. An object filter can specify an instance or a range of objects, and block requests that are not within the instance or range of objects. When a get operation completes, the client application receives the list of retrieved objects or an error code if there is a failure.
 
 ##Transactions
-Transactions are required for create, delete, and set operations. The API provides functions to start, commit, and abort transactions. To perform a transaction, an application must start a transaction, then add operations (create, delete, set, or action) and their associated objects to the transaction. A transaction must be committed in order to complete. 
+Transactions are required for create, delete, and set operations, while the API provides functions to start, commit, and abort transactions. An application must start a transaction, and add operations (create, delete, set, or action) and their associated objects to the transaction. A transaction must be committed in order to complete. 
 
 Operations on the objects added to a transaction are not necessarily executed in the order in which they are specified in the transaction code. The transactions requested by an application thread are always executed in order.
 
-When a transaction is committed, the SONiC Object Library infrastructure sends all transaction operations to their appropriate handlers, and the result of the request is returned. For a result to be returned, the transaction must be valid and all operations must be received by the registered applications. The semantics of a transaction allows any create, set, or delete operation associated with the transaction to be completed in a way that allows future CPS calls to use the object data updated as a result of committing the transaction.
+When a transaction is committed, the SONiC Object Library infrastructure sends all transaction operations to their appropriate handlers, and the result of the request is returned. For a result to be returned, the transaction must be valid and all operations must be received by the registered applications. Transactions allow any create, set, or delete operation associated with the transaction to be completed, allowing future CPS calls to use the object data updated due to transaction commit.
 
 Although it is not necessary for all functions in the transaction to complete, it is necessary that all operations in the transaction are accepted by the registered applications and scheduled for processing. For example, if you add 100,000 routes in a transaction, the result of the commit request is:
 
@@ -149,7 +149,7 @@ Although it is not necessary for all functions in the transaction to complete, i
 * The application that creates the route objects completes the request
 
 ##Blocking
-The SONiC Object Library infrastructure is middleware that facilitates communication between components. Therefore, the blocking nature of any transaction or its duration is not determined by the SONiC Object Library infrastructure, but by the implementation of applications registered to perform the requested operations (object owners).
+The SONiC Object Library infrastructure is middleware that facilitates communication between components. The blocking nature of any transaction or its duration is not determined by the SONiC Object Library infrastructure, but by the implementation of applications registered to use the requested operations (object owners).
 
 ##API Functions
 The SONiC Object Library API provides functions for:
@@ -162,7 +162,7 @@ The SONiC Object Library API provides functions for:
 * Operations
 
 ##Object Model Representation
-SONiC NAS host-adapter uses YANG to represent its object model. YANG object-model files are converted to C object-model header files for the SONiC Object Library, which you use to develop applications. Other modeling languages can also be used, provided that a suitable parser and header file generation tool are developed. See [YANG Object Modeling](https://github.com/amybuck/SONiC-NAS/wiki/YANG-Object-Modeling) for complete information.
+The SONiC NAS Host-Adapter uses the YANG object model, which is converted to C object-model header files for the SONiC Object Library. Other modeling languages can also be used, provided that a suitable parser and header file generation tool are developed. See [YANG Object Modeling](https://github.com/amybuck/SONiC-NAS/wiki/YANG-Object-Modeling) for complete information.
 
 ##API Language Support
 SONiC Object Library provides C/C++ and Python application programming interfaces. 
