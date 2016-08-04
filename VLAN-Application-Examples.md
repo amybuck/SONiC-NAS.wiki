@@ -1,5 +1,5 @@
 ##Create VLAN using Python
-**NOTE**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
+> **NOTE**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
 
 **1.** Import the CPS and CPS object Python library.
 
@@ -52,7 +52,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     if/interfaces/interface/enabled = 0
 
 
-**NOTE: SONiC allocates an `ifindex` for each VLAN created and further CPS set and get operations can use `ifindex` as the key.**
+> **NOTE: SONiC allocates an `ifindex` for each VLAN created and further CPS set and get operations can use `ifindex` as the key.**
 
 ### Verify VLAN Creation using Linux
     $ brctl show
