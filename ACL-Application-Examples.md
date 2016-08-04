@@ -1,6 +1,6 @@
 ## Configure ACL using Python
 
-**NOTE**: Refer to the `dell-base-acl.yang` model which defines an ACL object and attributes before you configure ACL settings.
+> **NOTE**: Refer to the `dell-base-acl.yang` model which defines an ACL object and attributes before you configure ACL settings.
 
 **1.** Import the CPS object Python library.
 
