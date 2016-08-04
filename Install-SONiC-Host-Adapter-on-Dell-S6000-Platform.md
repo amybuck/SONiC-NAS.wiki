@@ -35,6 +35,24 @@ You can automatically (zero-touch) install a SONiC image using the ONIE discover
 ### Manual Installation
 If the DHCP server not available, you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
+We recommend that you first perform an ONIE Uninstall on the previous OS before attempting to install the SONiC OS.
+
+####ONIE Install on Previous OS
+
+**1.** Power up the switch and boot ONIE.
+
+**2.** Select `ONIE: Install` 
+
+**3.** Stop the ONIE discovery process.  
+
+    $ onie-discovery-stop
+
+**4. ** Uninstall the old OS
+
+    $ onie-uninstaller 
+
+####Install the OS
+
 **1.** Store the SONiC image on an HTTP/TFTP/FTP server.
 
 **2.** Power up the switch and boot ONIE.
@@ -52,6 +70,10 @@ If the DHCP server not available, you must manually install the SONiC image over
 **6.** Install the SONiC image on the switch.  
 
     $ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64
+
+**NOTE** If you are using a hostname instead of an IP address, don't forget to add the dns server 
+  
+    $ echo "nameserver 8.8.8.8" > /etc/resolv.conf
 
 
 The ONIE software automatically reboots the switch. You are now ready to install SONiC NAS Host-Adapter packages.
