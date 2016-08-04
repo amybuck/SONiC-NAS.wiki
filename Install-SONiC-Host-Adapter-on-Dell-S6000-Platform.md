@@ -14,6 +14,7 @@ Verify you have connected the ONIE-enabled device (S6000) before starting softwa
 
 See your _Dell Getting Started Guide_ shipped with your switch to locate the Console and Management ports.
 
+
 ##Install Generic SONiC Image
 
 When you power up the Dell switch, the boot menu displays with the ONIE software pre-loaded on your system.
@@ -27,15 +28,15 @@ Select an option:
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
 
-Checkout the [ONIE quick start guide](https://github.com/opencomputeproject/onie/wiki/Quick-Start-Guide) for more details on these options.
+**NOTE** We recommend that you first perform an ONIE Uninstall before attempting to install the SONiC image.
 
 ### Automatic Installation
 You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
 
 ### Manual Installation
-If the DHCP server not available, you must manually install the SONiC image over a network. To complete this task,  you will need to configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
+If the DHCP server not available, there are a number of other ways to install the ONIE image.  We will describe the method of installing the SONiC image over a network. 
 
-We recommend that you first perform an ONIE Uninstall before attempting to install the SONiC image.
+To complete this task, you will need the Management interface IP address and the IP address and path of the ONIE image.  When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
 **1.** Store the SONiC image on an HTTP/TFTP/FTP server.
 
@@ -51,7 +52,7 @@ We recommend that you first perform an ONIE Uninstall before attempting to insta
 
     $ ifconfig eth0 <ipaddress> netmask <mask>
 
-**6.** Install the SONiC image on the switch.  
+**6.** (Optional) Install the SONiC image on the switch.  
 
     $ onie-nos-install http://<server_ipaddress>/onie-installer_x86_64
 
