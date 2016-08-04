@@ -1,6 +1,6 @@
 ##Create Route using Python
 
-**NOTE**: Refer to the `dell-base-route.yang` model which defines the route object and attributes before you configure route settings.
+> **NOTE**: Refer to the `dell-base-route.yang` model which defines the route object and attributes before you configure route settings.
 
 **1.** Import the CPS and CPS object Python library.
 
