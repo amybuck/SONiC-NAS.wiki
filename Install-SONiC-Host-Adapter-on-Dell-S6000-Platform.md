@@ -27,13 +27,13 @@ Select an option:
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
 
-**NOTE**: Before starting installation, verify you have Python installed. Use the `sudo apt-get install python` command if you need to install the programming language.
+Checkout the (ONIE quick start guide)[https://github.com/opencomputeproject/onie/wiki/Quick-Start-Guide] for a good description of ONIE.
 
 ### Automatic Installation
 You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
 
 ### Manual Installation
-If the DHCP server not available, you must manually install the SONiC image over a network. Configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
+If the DHCP server not available, you must manually install the SONiC image over a network. To complete this task,  you will need to configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
 We recommend that you first perform an ONIE Uninstall on the previous OS before attempting to install the SONiC OS.
 
