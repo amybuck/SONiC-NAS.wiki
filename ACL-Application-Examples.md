@@ -1,12 +1,12 @@
 ## Configure ACL using Python
 
-> **NOTE**: Refer to the `dell-base-acl.yang` model which defines an ACL object and attributes before you configure ACL settings.
+**1.** Refer to the `dell-base-acl.yang` model which defines an ACL object and attributes before you configure ACL settings.
 
-**1.** Import the CPS object Python library.
+**2.** Import the CPS object Python library.
 
     import cps_utils
 
-**2.** Define the enum map. 
+**3.** Define the enum map. 
 
 > **NOTE**: A CPS Python application does not automatically map the YANG model enum name to a number.
 
@@ -15,7 +15,7 @@
     e_atype = {'PACKET_ACTION': 3, 'SET_TC': 10}
     e_ptype = {'DROP': 1}
 
-**3.** Register the attribute type with the CPS utility for attributes with non-integer values.
+**4.** Register the attribute type with the CPS utility for attributes with non-integer values.
 
     type_map = {
     'base-acl/entry/SRC_MAC_VALUE/addr': 'mac',
