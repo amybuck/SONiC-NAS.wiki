@@ -22,7 +22,7 @@ See [register-for-events.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/
 
 ## Publish Events
 
-**Note**: The CPS Python API does not support a function to register a callback for published events.
+> **Note**: The CPS Python API does not support a function to register a callback for published events.
 
 **1.** Import the CPS and CPS object Python library.
 
