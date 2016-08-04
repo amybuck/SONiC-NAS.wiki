@@ -16,9 +16,11 @@ The SONiC Virtual Machine (VM) executable is an automated tool that allows for r
 **2**. Copy the host specific executable to a local directory.
 
 **3**. Create a new VM with the GUI terminal session.
+
     vm.exe --create <vm_name>:gui
 
 **4**. Delete all existing VMs.
+
     vm.exe --clean
 
 Use `vm.exe --help` to view all available options.
