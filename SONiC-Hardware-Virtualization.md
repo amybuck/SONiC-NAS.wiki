@@ -23,9 +23,3 @@ Main differences:
 * A host machine running Linux, Windows, or Mac OS X with at least 8GB of RAM and 100GB available disk space, and Virtual Box installed. The instructions to [Create Virtual Machine](https://github.com/amybuck/SONiC-NAS/wiki/Create-Virtual-Machine) have been tested on Ubuntu 16.04LTS, Windows 7, and Mac OS X El Capitan.
 * The Virtual Machine needs to have one network interface configured for the Management interface (Network Adapter 1, eth0). This is automatically created when using the VM tool (see [Create Virtual Machine](https://github.com/amybuck/SONiC-NAS/wiki/Create-Virtual-Machine)).
 * Install the corresponding SDI and SAI packages that access simulated hardware instead of the SONiC SDI and SAI packages. 
-
-##Get SONiC Virtual Machine Package
-
-Use the `apt-get install sonic-dell-s6000` command to fetch the SONiC Virtual Machine package.
-
-> **NOTE**: This feature is not implemented yet — future release.
