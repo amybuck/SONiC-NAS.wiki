@@ -20,14 +20,14 @@ When you power up the Dell switch, the boot menu displays with the ONIE software
 
 Select an option:
 
-* **Install OS** — Installs a SONiC image using automatic-discovery of the network DHCP server.
-* **Rescue** — Installs a SONiC image manually if the network DHCP server is not found using automatic-discovery.
+* **Install OS** — Installs a SONiC image offering both zero touch through DHCP or manual installation.
+* **Rescue** — Provides access to troubleshoot or re-install an ONIE image.
 * **Uninstall OS** — Deletes the contents of all disk partitions except ONIE.
 * **Update ONIE** — Installs a new ONIE image.
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
 
-Checkout the (ONIE quick start guide)[https://github.com/opencomputeproject/onie/wiki/Quick-Start-Guide] for a good description of ONIE.
+Checkout the [ONIE quick start guide](https://github.com/opencomputeproject/onie/wiki/Quick-Start-Guide) for more details on these options.
 
 ### Automatic Installation
 You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
@@ -35,24 +35,7 @@ You can automatically (zero-touch) install a SONiC image using the ONIE discover
 ### Manual Installation
 If the DHCP server not available, you must manually install the SONiC image over a network. To complete this task,  you will need to configure the Management interface (eth0) for your network, then install the SONiC image. When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
-We recommend that you first perform an ONIE Uninstall on the previous OS before attempting to install the SONiC OS.
-
-####ONIE Uninstall on Previous OS
-
-**1.** Power up the switch and boot ONIE.
-
-**2.** Select `ONIE: Install` 
-
-**3.** Stop the ONIE discovery process.  
-
-    $ onie-discovery-stop
-
-**4.** Uninstall the previous OS
-
-    $ onie-uninstaller 
-
-
-####Install the OS
+We recommend that you first perform an ONIE Uninstall before attempting to install the SONiC image.
 
 **1.** Store the SONiC image on an HTTP/TFTP/FTP server.
 
