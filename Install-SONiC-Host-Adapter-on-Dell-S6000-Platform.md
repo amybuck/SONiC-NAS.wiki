@@ -68,8 +68,8 @@ Before installing SONiC Host-Adapter packages, configure the IP address for the 
 
 You can use two methods to install SONiC NAS Host-Adapter packages:
 
-1. Transfer all packages to the local device file system, and install them using regular Linux tools (`dpkg`, `apt-get`).
-1. Install from an external/remote SONiC NAS Host-Adapter package repository.
+* Transfer all packages to the local device file system, and install them using regular Linux tools (`dpkg`, `apt-get`), OR
+* Install from an external/remote SONiC NAS Host-Adapter package repository.
 
 ### SONiC NAS Host-Adapter Repository
 **1.** Configure `/etc/apt/source.list` to point to the external SONiC Host-Adapter package repository.
