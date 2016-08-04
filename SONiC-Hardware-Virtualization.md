@@ -28,4 +28,4 @@ Main differences:
 
 Use the `apt-get install sonic-dell-s6000` command to fetch the SONiC Virtual Machine package.
 
-**NOTE**: This feature is not implemented yet — future release.
+> **NOTE**: This feature is not implemented yet — future release.
