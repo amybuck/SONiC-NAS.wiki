@@ -25,4 +25,5 @@ Main differences:
 * Install the corresponding SDI and SAI packages that access simulated hardware instead of the SONiC SDI and SAI packages. 
 
 ##Get SONiC Virtual Machine Package
-Use the `apt-get install <sonic-pkg-name>` command to fetch the SONiC Virtual Machine package.
+**NOTE**: This feature is not implemented yet - future release.
+Use the `apt-get install sonic-dell-s6000` command to fetch the SONiC Virtual Machine package.
