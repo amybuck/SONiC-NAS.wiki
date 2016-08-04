@@ -19,7 +19,7 @@ To understand how the SONiC Object Library infrastructure operates, consider a v
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/temperature_control.png)
 
-The TC application increases the speed of a system fan when the value reported by a temperature sensor exceeds a pre-defined high threshold — it decreases the fan speed when the temperature falls below another (lower) threshold. The TC application needs to subscribe to temperature threshold crossing events published by the Platform Adaptation Service (PAS), and invoke a `set` request to change the speed of the fan object. Neither the TC application nor the PAS are part of the SONiC Object Library infrastructure — they function as user applications of the SONiC Object Library infrastructure.
+The TC application increases the speed of a system fan when the value reported by a temperature sensor exceeds a pre-defined high threshold — it decreases the fan speed when the temperature falls below another (lower) threshold. The TC application needs to subscribe to temperature threshold crossing events published by the Platform Adaptation Service (PAS), and invoke a set request to change the speed of the fan object. Neither the TC application nor the PAS are part of the SONiC Object Library infrastructure — they function as user applications of the SONiC Object Library infrastructure.
 
 SONiC Object Library concepts:
 
