@@ -28,7 +28,7 @@ Select an option:
 * **Embed ONIE** — Formats an empty disk and installs ONIE.
 * **Diag ONIE** — Runs system diagnostics.
 
-**NOTE** We recommend that you first perform an ONIE Uninstall before attempting to install the SONiC image.
+**NOTE** If you have a current OS installed on your ONIE-enabled switch, use ONIE Uninstall before attempting to install the SONiC image.
 
 ### Automatic Installation
 You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
