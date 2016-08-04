@@ -37,7 +37,7 @@ If the DHCP server not available, you must manually install the SONiC image over
 
 We recommend that you first perform an ONIE Uninstall on the previous OS before attempting to install the SONiC OS.
 
-####ONIE Install on Previous OS
+####ONIE Uninstall on Previous OS
 
 **1.** Power up the switch and boot ONIE.
 
@@ -47,9 +47,10 @@ We recommend that you first perform an ONIE Uninstall on the previous OS before 
 
     $ onie-discovery-stop
 
-**4. ** Uninstall the old OS
+**4.** Uninstall the previous OS
 
     $ onie-uninstaller 
+
 
 ####Install the OS
 
