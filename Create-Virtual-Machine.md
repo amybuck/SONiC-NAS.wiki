@@ -7,14 +7,18 @@ The SONiC Virtual Machine (VM) executable is an automated tool that allows for r
 * Install [OpenSSH](https://winscp.net/eng/docs/guide_windows_openssh_server), and ensure the installed directory is added to the PATH
 * Install [pscp](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html), and ensure the installed directory is added to the PATH
 
-##Downloads
-You can download the the SONiC VM tool for your specific host platform:
-* Windows Host — [vm.exe](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/vm.exe)
-* Linux (Ubuntu) Host — [lvm](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/lvm)
-* Mac OS X Host — [mvm](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/mvm)
+##Create VM
+**1**. Download the the SONiC VM tool for your specific host platform:
+ * Windows Host — [vm.exe](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/vm.exe)
+ * Linux (Ubuntu) Host — [lvm](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/lvm)
+ * Mac OS X Host — [mvm](https://dell-networking.bintray.com/sonic-images/VM-tools/1.0/mvm)
 
-##Usage
-* Copy the host specific executable to a local directory.
-* Use `vm.exe --create <vm_name>:gui` to create a new VM with the GUI terminal session
-* Use `vm.exe --clean` to delete all existing VMs
-* Use `vm.exe --help` to view all available options
+**2**. Copy the host specific executable to a local directory.
+
+**3**. Create a new VM with the GUI terminal session.
+    vm.exe --create <vm_name>:gui
+
+**4**. Delete all existing VMs.
+    vm.exe --clean
+
+Use `vm.exe --help` to view all available options.
