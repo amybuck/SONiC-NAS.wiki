@@ -17,7 +17,7 @@ This information describes how to build an [Open Network Install Environment (ON
 
     ./build_debian USERNAME PASSWORD_ENCRYPTED && ./build_image.sh
     
-For example, the user name is 'admin' and the password is 'YourPaSsWoRd'.
+The user name is 'admin' and the password is 'YourPaSsWoRd'.
 
     ./build_debian.sh "admin" "$(perl -e 'print crypt("YourPaSsWoRd", "salt"),"\n"')" && ./build_image.sh
 
