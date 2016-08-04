@@ -1,4 +1,4 @@
-The SONiC Virtual Machine (VM) executable is an automated tool that allows for rapid setup and running of a SONiC Virtual Machine instance.
+The SONiC Virtual Machine (VM) executable is an automated tool that allows for rapid setup and running of a SONiC VM instance.
 
 ##Prerequisite — All Host Platforms
 Install [Virtual Box](https://www.virtualbox.org) and ensure the installed directory is added to the PATH.
