@@ -4,9 +4,7 @@ The YANG model has two top-level containers:
 * YANG list named entry
 * YANG container named socket-address
 
-The SONiC Object Library YANG parser generates the C header for this YANG model.
-
-The header includes the C definitions for the YANG entities:
+The SONiC Object Library YANG parser generates the C header for this YANG model. The header includes the C definitions for the YANG entities:
 * Category for the YANG model:
  * `cps_api_obj_CAT_BASE_SFLOW`
 
