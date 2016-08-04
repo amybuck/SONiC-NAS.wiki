@@ -3,21 +3,19 @@ This information describes how to create and manage physical and virtual interfa
 To manage interfaces, applications access physical and virtual ports using the Linux interfaces to which they are mapped. SONiC NAS Host-Adapter allocates an `ifindex` for each Linux interface. The ifindex — interface index — value is used in SONiC Object Library APIs to refer to a Linux interface.
 
 ##Map Physical Ports to Linux Interfaces
-Each physical port is mapped to an internal Linux interface:
+Each physical port is mapped to an internal Linux interface — `eNSS-PPP-F.vvv`
 
-> eNSS-PPP-F.vvv
+`e` — Specifies an Ethernet port
 
-e — Specifies an Ethernet port
+`N` — Specifies the node ID (always set to 1)
 
-_N_ — Specifies the node ID (always set to 1)
+`SS` — Specifies the slot number (always set to 1)
 
-_SS_ — Specifies the slot number (always set to 1)
+`PPP` — Specifies the port number (1 to 999)
 
-_PPP_ — Specifies the port number (1 to 999)
+`F` — Specifies the number of 4x10G fanout ports (0 to 9)
 
-_F_ — Specifies the number of 4x10G fanout ports (0 to 9)
-
-_vvv_ — Specifies the VLAN ID number (0 to 4095)
+`vvv` — Specifies the VLAN ID number (0 to 4095)
 
 ###Port Mapping from NPU to Linux Interfaces
 
@@ -59,7 +57,7 @@ Using a breakout cable, you can split a 40GbE physical port into four (quad) 10G
 
 Use the `sonic-config-fanout` command to fanout a 40GbE port (true), or disable the port configuration (false), and return the physical port to 40G operation. 
 
-> sonic-config-fanout [_linux-interface_] [true | false]
+    sonic-config-fanout [_linux-interface_] [true | false]
 
     $ sonic-config-fanout e101-005-0 true
     Key: 1.20.1310766.1310754.1310755.1310756.1310757.
@@ -88,9 +86,7 @@ Use the `sonic-config-fanout` command to fanout a 40GbE port (true), or disable 
 ##Port Channel (LAG) Bond Interfaces
 A port channel also known as a link aggregation group (LAG) corresponds to a Linux bond interface, which aggregates multiple physical interfaces into one virtual interface for load-balancing and link failovers. A LAG and a bond interface both refer to a link aggregation group. The term _LAG_ refers to an NPU configuration, while the term _bond interface_ refers to a Linux configuration.
 
-***
-**Note**: A Linux bond interface must be up before you can add member ports.
-***
+> **NOTE**: A Linux bond interface must be up before you can add member ports.
 
 ####Create Bond Interface (LAG)
 
