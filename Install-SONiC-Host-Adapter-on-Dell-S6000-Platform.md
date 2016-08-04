@@ -7,7 +7,7 @@
 
 Verify you have connected the ONIE-enabled device correctly:
 
-1. Connect a serial cable/terminal emulator to the system Console port - 115200, 8 data bits, and no parity.
+1. Connect a serial cable/terminal emulator to the system Console port — 115200, 8 data bits, and no parity.
 1. Connect the Management port to the network to install and/or download a SONiC image.
 
 **NOTE**: The front panel ports that connect to the switching ASIC are not available in an ONIE installation.
