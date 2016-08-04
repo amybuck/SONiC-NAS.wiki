@@ -6,7 +6,9 @@
 
     import cps_utils
 
-**2.** Define the enum map. **NOTE**: A CPS Python application does not automatically map the YANG model enum name to a number.
+**2.** Define the enum map. 
+
+> **NOTE**: A CPS Python application does not automatically map the YANG model enum name to a number.
 
     e_stg = {'INGRESS': 1, 'EGRESS': 2}
     e_ftype = {'SRC_MAC': 3, 'DST_MAC': 4, 'SRC_IP': 5, 'DST_IP': 6, 'IN_PORT': 9, 'DSCP': 21}
