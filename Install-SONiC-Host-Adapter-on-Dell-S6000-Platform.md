@@ -34,7 +34,7 @@ Select an option:
 You can automatically (zero-touch) install a SONiC image using the ONIE discovery process (see [Software Image Discovery](https://github.com/opencomputeproject/onie/wiki/Design-Spec-SW-Image-Discovery)). Before you start installation, ensure that the image file follows the naming convention required for ONIE auto-discovery. The image filename must start with the keyword "onie-installer".
 
 ### Manual Installation
-If the DHCP server not available, there are a number of other ways to install the ONIE image.  We will describe the method of installing the SONiC image over a network. 
+If the DHCP server not available, there are a number of other ways to install the SONiC image.  We will describe the method of installing a SONiC image over a network. 
 
 To complete this task, you will need the Management interface IP address and the IP address and path of the ONIE image.  When the switch boots and the ONIE process does not automatically obtain an IP address for the Management interface, it assigns 192.168.3.10 by default.
 
