@@ -59,7 +59,7 @@ Use the `sonic-config-fanout` command to fanout a 40GbE port (true), or disable 
 
 Syntax
 
-    sonic-config-fanout [_linux-interface_] [true | false]
+    sonic-config-fanout <linux-interface> [true | false]
 
 Example
 
