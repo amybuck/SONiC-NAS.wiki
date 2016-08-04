@@ -57,7 +57,11 @@ Using a breakout cable, you can split a 40GbE physical port into four (quad) 10G
 
 Use the `sonic-config-fanout` command to fanout a 40GbE port (true), or disable the port configuration (false), and return the physical port to 40G operation. 
 
+Syntax
+
     sonic-config-fanout [_linux-interface_] [true | false]
+
+Example
 
     $ sonic-config-fanout e101-005-0 true
     Key: 1.20.1310766.1310754.1310755.1310756.1310757.
