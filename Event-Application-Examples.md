@@ -2,7 +2,7 @@ This information describes how to register and publish events.
 
 ## Register Events
 
-**1.** Import the CPS Python library.
+**1.** Import the CPS object Python library.
 
     import cps
 
