@@ -3,8 +3,7 @@ The SONiC Virtual Machine (VM) executable is an automated tool that allows for r
 ##Prerequisite — All Host Platforms
 Install [Virtual Box](https://www.virtualbox.org) and ensure the installed directory is added to the PATH.
 
-##Prerequisite — Windows Host Only
-On Microsoft Windows, ensure the installed directories are added to the PATH.
+##Prerequisite — Microsoft Windows Host Only
 * Install [OpenSSH](https://winscp.net/eng/docs/guide_windows_openssh_server), and ensure the installed directory is added to the PATH.
 * Install [pscp](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html), and ensure the installed directory is added to the PATH.
 
