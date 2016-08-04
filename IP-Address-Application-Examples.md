@@ -1,5 +1,5 @@
 ##Configure IP Address using Python
-**1.** Import the CPS and CPS object Python library.
+**1.** Import the CPS object Python library.
 
     import cps_utils
 
