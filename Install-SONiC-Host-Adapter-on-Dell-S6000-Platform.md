@@ -12,7 +12,7 @@ Verify you have connected the ONIE-enabled device correctly:
 
 **NOTE**: The front panel ports that connect to the switching ASIC are not available in an ONIE installation.
 
-See your _Dell Getting Started Guide_ shipped with your switch to locate the Console and Management ports.
+See the _Dell Getting Started Guide_ shipped with your specific device to locate the Console and Management ports.
 
 
 ##Install Generic SONiC Image
