@@ -1,3 +1,5 @@
+This information describes how to install the SONiC Host-Adapter on the S6000 Series.
+
 ##Requirements
 * Dell ONIE-enabled device with ONIE pre-installed (supports S6000-ON Series for release 1.0)
 * SONiC ONIE installer binary
