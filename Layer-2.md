@@ -76,7 +76,7 @@ If the interface already has an IP address, remove the IP address before continu
     br200           8000.90b11cf49d3c       no              e101-001-0.200
 
 ###Add Linux Bond Interface
-**1**. Add a Linux bond interface to a VLAN domain — . In the following command, bond1 is a Linux interface that maps to a LAG port in the NPU. Use the ip link add link command to add the LAG port to the VLAN associated with the bridge instance in the NPU.
+Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that maps to a LAG port in the NPU. Add the LAG port to the VLAN associated with the bridge instance in the NPU.
     
     $ ip link add link bond1 name bond1.200 type vlan id 200
 
@@ -93,7 +93,7 @@ If the interface already has an IP address, remove the IP address before continu
     $ brctl delbr br200
 
 ##Spanning Tree
-SONiC NAS Host Adapter supports Spanning Tree provisioning using the SONiC Object Library API, including:
+SONiC NAS Host Adapter supports Spanning Tree provisioning using the SONiC Object Library API:
 
 * Create a new Spanning Tree group
 * Add VLANs to a Spanning Tree group
@@ -146,9 +146,7 @@ Create a VLAN in the Linux bridge, and then enable STP on the bridge.
 
 When you enable STP in a Linux bridge which has tagged VLAN interfaces, the system creates a new Spanning Tree group and associates the VLAN ID of the bridge with the newly created Spanning Tree group. When you delete a bridge from the Linux kernel, the corresponding Spanning Tree group is deleted.
 
-***
-**Note**: The SONiC NAS Host-Adapter does not support RSTP, MSTP, and RPVST in a Linux bridge due to a Linux kernel limitation. STP is not supported on a bridge which has multiple member interfaces with different VLAN IDs.
-***
+> **Note**: The SONiC NAS Host-Adapter does not support RSTP, MSTP, and RPVST in a Linux bridge due to a Linux kernel limitation. STP is not supported on a bridge which has multiple member interfaces with different VLAN IDs.
 
 ##Link Layer Discovery Protocol
 SONiC NAS Host-Adaptor supports the Linux link layer discovery protocol (LLDP) daemon on Linux interfaces. The example shows sample output from the Linux LLDP daemon.
