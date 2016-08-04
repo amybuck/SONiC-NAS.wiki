@@ -27,7 +27,7 @@
 ## Create ACL Table using Python
 An ACL table groups entries and allows a packet to match one of the entries in the group. A packet can simultaneously match ACL entries in different tables. The table priority determines the order in which match criteria are applied.
 
-**NOTE**: Refer to the `dell-base-acl.yang` model which defines an ACL object and attributes before you configure ACL settings.
+> **NOTE**: Refer to the `dell-base-acl.yang` model which defines an ACL object and attributes before you configure ACL settings.
 
 **1.** Import the CPS object Python library.
 
