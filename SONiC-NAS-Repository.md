@@ -15,7 +15,6 @@ This information provides a list of all SONiC NAS Host-Adapter repositories, map
 | sonic-nas-acl | ACL implementation |
 | sonic-nas-common | Common utilities used by NAS modules |
 | sonic-nas-daemon | Main NAS daemon source file and packet I/O implementation |
-| sonic-nas-host-adapter | _what's in this repo?_ |
 | sonic-nas-interface | Device interface support — ports, VLAN, LAG, and so on |
 | sonic-nas-l2 | Layer 2 functionality support — STP, and so on |
 | sonic-nas-l3 | Layer 3 functionality — routing, and so on |
