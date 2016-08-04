@@ -4,24 +4,18 @@ This information describes configuring Layer 2 using Linux commands and includes
 
 The SONiC NAS Host-Adapter software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for examples of how to create a VLAN and assign members using the SONiC Object Library API.
 
-Creating a VLAN using the Linux bridge command is a two-step process: 
+Creating a VLAN using the Linux bridge command is a two-step proces — create the bridge instance, and then add a tagged member to the new bridge instance. The SONiC NAS Host-Adapter determines the VLAN ID associated with each bridge instance using the VLAN ID of the first tagged member port assigned to the bridge instance. 
 
-**1**. Create the bridge instance.
-
-**2**. Add a tagged member to the new bridge instance. 
-
-The SONiC NAS Host-Adapter determines the VLAN ID associated with each bridge instance using the VLAN ID of the first tagged member port assigned to the bridge instance. 
-
-> **NOTE**: The VLAN is created only after you add the first tagged member to the new bridge instance.
+> **NOTE**: The VLAN is created only after you add the first tagged member to a new bridge instance.
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/vlan_bridging.png)
 
 ##Create Linux Bridge Instance and Add Tagged Member
-Create a bridge instance for the VLAN using the brctl addbr command. br100 is the name of the bridge instance used to model a VLAN. The software does not derive the VLAN ID from the name.
+**1**. Create a bridge instance for the VLAN — `br100` is the name of the bridge instance used to model a VLAN. The software does not derive the VLAN ID from the name.
 
     $ brctl addbr br100
 
-Add a tagged port to the VLAN using the `ifconfig` command. Ensure that the Linux interface mapped to the port being added to the VLAN does not have an IP address.
+**2**. Add a tagged port to the VLAN — ensure that the Linux interface mapped to the port being added to the VLAN does not have an IP address.
 
     $ ifconfig e101-001-0
     e101-001-0 Link encap:Ethernet  HWaddr 90:b1:1c:f4:9d:3c
@@ -32,30 +26,30 @@ Add a tagged port to the VLAN using the `ifconfig` command. Ensure that the Linu
     collisions:0 txqueuelen:500
     RX bytes:0 (0.0 B)  TX bytes:523446 (511.1 KiB)
 
-If the interface already has an IP address, remove the IP address using the `ip addr flush dev` command before continuing to the next step.
+If the interface already has an IP address, remove the IP address before continuing.
 
     $ ip addr flush dev e101-001-0
 
-Create a tagged virtual link. A Linux interface can only belong to a single bridge instance. To add the same interface to multiple VLAN domains, create a separate Linux virtual link for each VLAN in which the port is a member. Use the `ip link add` command to create a virtual tagged link for the e101-001-0 Linux interface in VLAN 100. The .100 suffix in the Linux interface name indicates that the interface is VLAN tagged.
+**3**. Create a tagged virtual link — a Linux interface can only belong to a single bridge instance. To add the same interface to multiple VLAN domains, create a separate Linux virtual link for each VLAN in which the port is a member. Create a virtual tagged link for the e101-001-0 Linux interface in VLAN 100 — the .100 suffix in the Linux interface name indicates that the interface is VLAN tagged.
 
     $ ip link add link e101-001-0 name e101-001-0.100 type vlan id 100
 
-Add the tagged virtual link to the VLAN. Use the `brctl addif` command to add the newly created virtual link to the Linux bridge instance. The software creates the VLAN and adds the physical port mapped to the e101-001-0 Linux interface as a tagged member of the VLAN.
+**4**. Add the tagged virtual link to the VLAN — add the newly created virtual link to the Linux bridge instance. The software creates the VLAN and adds the physical port mapped to the e101-001-0 Linux interface as a tagged member of the VLAN.
 
     $ brctl addif br100 e101-001-0.100
 
-Verify the VLAN configuration using the brctl show command.
+**5**. Verify the VLAN configuration.
 
     $ brctl show
     bridge name     bridge id               STP enabled     interfaces
     br100           8000.90b11cf49d3c       no              e101-001-0.100
 
 ###Add Linux Interface
-You can add a Linux interface directly to a Linux bridge as an untagged member without creating a separate VLAN-specific virtual link. The interface does not have the .100 suffix, which means the interface is an untagged VLAN member.
+**1**. Add a Linux interface directly to a Linux bridge as an untagged member without creating a separate VLAN-specific virtual link. The interface does not have the .100 suffix, which means the interface is an untagged VLAN member.
 
     $ brctl addif br100 e101-002-0
 
-A physical port can be an untagged member of only a single VLAN, and you can add a physical port as a tagged member of multiple VLANs.
+**2**. Verify the VLAN configuration — a physical port can be an untagged member of only a single VLAN, and you can add a physical port as a tagged member of multiple VLANs.
 
     $ brctl show
     bridge name     bridge id               STP enabled     interfaces
@@ -63,7 +57,7 @@ A physical port can be an untagged member of only a single VLAN, and you can add
                                                             e101-002-0    
 
 ###Add Port to Multiple VLAN Domains
-You can add a port to multiple VLAN domains. To add the same port to a second VLAN, create another VLAN tagged virtual link on the e101-001-0 interface and add the new virtual link to the Linux bridge instance.
+**1**. To add the same port to a second VLAN, create another VLAN tagged virtual link on the e101-001-0 interface and add the new virtual link to the Linux bridge instance.
 
     $ brctl addbr br200
 
@@ -71,10 +65,9 @@ You can add a port to multiple VLAN domains. To add the same port to a second VL
 
     $ brctl addif br200 e101-001-0.200
 
+> **NOTE**: All interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID. You cannot configure e101-001-0.100 and e101-002-0.200 in the same Linux bridge instance.
 
-***
-**Note**: All interfaces in a bridge instance must be either untagged or have the same tagged VLAN ID. You cannot configure e101-001-0.100 and e101-002-0.200 in the same Linux bridge instance.
-***
+**2**. Verify the VLAN configuration.
 
     $ brctl show
     bridge name     bridge id               STP enabled     interfaces
@@ -83,7 +76,7 @@ You can add a port to multiple VLAN domains. To add the same port to a second VL
     br200           8000.90b11cf49d3c       no              e101-001-0.200
 
 ###Add Linux Bond Interface
-You can add a Linux bond interface to a VLAN domain. In the following command, bond1 is a Linux interface that maps to a LAG port in the NPU. Use the ip link add link command to add the LAG port to the VLAN associated with the bridge instance in the NPU.
+**1**. Add a Linux bond interface to a VLAN domain — . In the following command, bond1 is a Linux interface that maps to a LAG port in the NPU. Use the ip link add link command to add the LAG port to the VLAN associated with the bridge instance in the NPU.
     
     $ ip link add link bond1 name bond1.200 type vlan id 200
 
