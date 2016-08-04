@@ -141,7 +141,7 @@ Transactions are required for create, delete, and set operations, while the API 
 
 Operations on the objects added to a transaction are not necessarily executed in the order they are specified in the transaction code. The transactions requested by an application thread are always executed in order.
 
-When a transaction is committed, the SONiC Object Library infrastructure sends all transaction operations to their appropriate handlers, and the result of the request is returned. For a result to be returned, the transaction must be valid and all operations must be received by the registered applications. Transactions allow any create, set, or delete operation associated with the transaction to be completed, allowing future CPS calls to use the object data from the  transaction commit.
+When a transaction is committed, the SONiC Object Library infrastructure sends all transaction operations to their appropriate handlers, and the result of the request is returned. For a result to be returned, the transaction must be valid and all operations must be received by the registered applications. Transactions allow any create, set, or delete operation associated with the transaction to be completed, allowing future CPS calls to use the object data from the  commit.
 
 Although it is not necessary for all functions in the transaction to complete, it is necessary that all operations in the transaction are accepted by the registered applications and scheduled for processing. For example, if you add 100,000 routes in a transaction, the result of the commit request is:
 
@@ -167,4 +167,4 @@ The SONiC NAS Host-Adapter uses the YANG object model, which is converted to C o
 ##API Language Support
 SONiC Object Library provides C/C++ and Python application programming interfaces. 
 
-The transaction commit function returns a success or a failure code. If a transaction commit fails, the entire transaction fails. The SONiC Object Library infrastructure automatically calls the rollback functions provided by the server applications. It is the responsibility of the server applications (object-owner applications) to roll back any incremental changes that have already been performed as part of the transaction.
+The transaction commit function returns a success or a failure code — if a transaction commit fails, the entire transaction fails. The SONiC Object Library infrastructure automatically calls the rollback functions provided by the server applications. It is the responsibility of the server applications (object-owner applications) to rollback any incremental changes that have already been performed as part of the transaction.
