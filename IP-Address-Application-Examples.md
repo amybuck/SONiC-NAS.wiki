@@ -9,7 +9,7 @@
     pfix_len=16 
     ip_attributes = {"base-ip/ipv4/ifindex": ifindex,"ip":ip_addr,"prefix-length":pfix_len}
 
-**3.** Define the IP attribute type to convert between the string and byte-array format.
+**3.** Define the attribute type to convert the IP address between string and byte-array format.
 
     cps_utils.add_attr_type('base-ip/ipv4/address/ip',"ipv4") 
     cps_obj=cps_utils.CPSObject('base-ip/ipv4/address',data=ip_attributes)
@@ -62,7 +62,7 @@ See [configure-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages
     pfix_len=16 
     ip_attributes = {"base-ip/ipv4/ifindex":idx,"ip":ip_addr,"prefix-length":pfix_len}
 
-**3.** Define the attribute type to convert IP address between string and byte-array format.
+**3.** Define the attribute type to convert the IP address between string and byte-array format.
 
     cps_utils.add_attr_type('base-ip/ipv4/address/ip',"ipv4") 
     cps_obj=cps_utils.CPSObject('base-ip/ipv4/address',data=ip_attributes)
