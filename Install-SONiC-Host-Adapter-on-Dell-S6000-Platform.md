@@ -14,7 +14,7 @@ Verify you have connected the ONIE-enabled device correctly:
 
 > **NOTE**: The front panel ports that connect to the switching ASIC are not available in an ONIE installation.
 
-See the _Dell Getting Started Guide_ shipped with your specific device to locate the Console and Management ports.
+See the _Getting Started Guide_ shipped with your specific device to locate the Console and Management ports.
 
 
 ##Install Generic SONiC Image
@@ -74,7 +74,7 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 * Install from an external/remote SONiC NAS Host-Adapter package repository.
 
 ### SONiC NAS Host-Adapter Repository
-**1.** Configure `/etc/apt/source.list` to point to the external SONiC Host-Adapter package repository.
+**1.** Configure `/etc/apt/sources.list` to point to the external SONiC Host-Adapter package repository.
 
     deb https://dell-networking.bintray.com/sonic-apt jessie main
 
