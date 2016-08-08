@@ -41,7 +41,7 @@ See [create-mac-table-entry.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pag
 
 ### Verify MAC Address Table Entry Creation using CPS get
 
-    # cps_get_oid.pybase-mac/query
+    # cps_get_oid.py base-mac/query
 
     Key:   1.16.1048594.
     base-mac/query/ifindex   =  18
