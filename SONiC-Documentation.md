@@ -2,6 +2,6 @@
 
 * [Architecture](https://github.com/Azure/SONiC/blob/gh-pages/architecture.docx)
 
-* [SONiC NAS Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms)
+* [SONiC NAS Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki)
 
-* [Building the SONiC NAS Host-Adapter](
+* [Building the SONiC NAS Host-Adapter]
