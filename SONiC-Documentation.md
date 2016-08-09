@@ -4,4 +4,4 @@
 
 * [SONiC NAS Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/SONIC-NAS-Host-Adapter-on-Dell-Platforms)
 
-* [Building the SONiC NAS Host-Adapter]
+* [Building the SONiC NAS Host-Adapter](https://github.com/Azure/sonic-nas-manifest)
