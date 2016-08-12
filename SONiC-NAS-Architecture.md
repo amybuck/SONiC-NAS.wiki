@@ -10,7 +10,7 @@ This information describes how SONiC provides an abstraction of hardware devices
 * Platform Description Infrastructure
 * Applications and tools
 
-![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/sonic_components.png)
+![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/sonic_prodarch.png)
 
 ###Linux Infrastructure
 The Linux infrastructure consists of a collection of services, libraries, and utilities pre-installed in a SONiC generic image. Together with the Linux kernel, these components provide the foundation for the implementation of SONiC NAS Host-Adapter software components.
