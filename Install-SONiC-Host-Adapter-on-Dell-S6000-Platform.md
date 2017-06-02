@@ -1,11 +1,11 @@
 This information describes how to install the SONiC Host-Adapter on the S6000-ON Series.
 
-##Requirements
+## Requirements
 * Dell ONIE-enabled device with ONIE pre-installed (supports S6000-ON Series for release 1.0)
 * SONiC ONIE installer binary
 * SONiC NAS Host-Adapter packages
 
-##Prerequisites
+## Prerequisites
 
 Verify you have connected the ONIE-enabled device correctly:
 
@@ -84,6 +84,6 @@ You can use two methods to install SONiC NAS Host-Adapter packages:
 
     $ sudo apt-get install sonic-dell-s6000
 
-##Where To Go Next
+## Where To Go Next
 * [SONiC Operations and Commands](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Operation-and-Commands)
 * [Network Configuration](https://github.com/amybuck/SONiC-NAS/wiki/Network-Configuration)
