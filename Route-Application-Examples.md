@@ -1,4 +1,4 @@
-##Create Route using Python
+## Create Route using Python
 
 > **NOTE**: Refer to the `dell-base-route.yang` model which defines the route object and attributes before you configure route settings.
 
@@ -51,7 +51,7 @@ See [route-create.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/route-c
     1.1.1.0/24 dev e101-001-0 proto kernel scope link src 1.1.1.1
     70.5.5.0 via 1.1.1.2 dev e101-001-0 proto none
 
-##Delete Route using Python
+## Delete Route using Python
 
 **1.** Import the CPS and CPS object Python library.
 
