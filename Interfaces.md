@@ -2,7 +2,7 @@ This information describes how to create and manage physical and virtual interfa
 
 To manage interfaces, applications access physical and virtual ports using the Linux interfaces to which they are mapped. SONiC NAS Host-Adapter allocates an ifindex (interface index) for each Linux interface. The ifindex value is used in SONiC Object Library APIs to refer to a Linux interface.
 
-##Map Physical Ports to Linux Interfaces
+## Map Physical Ports to Linux Interfaces
 Each physical port is mapped to an internal Linux interface — `eNSS-PPP-F.vvv`
 
 `e` — Specifies an Ethernet port
@@ -25,13 +25,13 @@ The e101-031-0 interface refers to physical port 31 without a fanout, e101-005-4
 
 Linux interfaces are created during bootup and represent the physical ports on the NPU in a one-to-one mapping. The internal Linux interfaces allow applications to configure physical port parameters including MTU, port state, and link state. Linux interfaces also provide packet I/O functionality and support applications in control plane transmission (sending and receiving).
 
-##Map CPU Port to Linux Interface
+## Map CPU Port to Linux Interface
 The SONiC NAS Host-Adapter software creates a dedicated Linux interface that maps to the CPU port. Configure control-plane policy (CoPP) queue rates by specifying `npu0` as the port in the QoS SONiC Object Library API.
 
-##Physical Ports
+## Physical Ports
 The status of a physical port is administratively down by default. Each interface has its own MAC address that is reserved and derived from the system MAC address. Use standard Linux commands to configure physical interface parameters. 
 
-####Set MTU
+#### Set MTU
     $ ip link set dev e101-002-0 mtu 1400
 
     $ ip link show e101-002-0
@@ -40,7 +40,7 @@ The status of a physical port is administratively down by default. Each interfac
         link/ether 90:b1:1c:f4:ab:f2 brd ff:ff:ff:ff:ff:ff
         alias NAS## 0 29
 
-####Show Interface Parameters
+#### Show Interface Parameters
     $ ip addr show e101-001-0
     16: e101-001-0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default 
     qlen 500
@@ -52,7 +52,7 @@ The status of a physical port is administratively down by default. Each interfac
 
 See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) to learn how to program physical port configuration using the SONiC Object Library API.
 
-##Fanout (4x10G) Interfaces
+## Fanout (4x10G) Interfaces
 Using a breakout cable, you can split a 40GbE physical port into four (quad) 10GbE SFP+ ports — only if supported by the NPU. Each 4x10G port is represented by a Linux interface with a fanout field in the interface name that identifies the 4x10G port.
 
 Use the `sonic-config-fanout` command to fanout a 40GbE port (true), or disable the port configuration (false), and return the physical port to 40G operation. 
@@ -87,16 +87,16 @@ Example
 
     Successfully created interfaces...
 
-##Port Channel (LAG) Bond Interfaces
+## Port Channel (LAG) Bond Interfaces
 A port channel also known as a link aggregation group (LAG) corresponds to a Linux bond interface, which aggregates multiple physical interfaces into one virtual interface for load-balancing and link failovers. A LAG and a bond interface both refer to a link aggregation group. The term _LAG_ refers to an NPU configuration, while the term _bond interface_ refers to a Linux configuration.
 
 > **NOTE**: A Linux bond interface must be up before you can add member ports.
 
-####Create Bond Interface (LAG)
+#### Create Bond Interface (LAG)
 
     $ ip link add bond1 type bond mode balance-rr miimon 50
 
-####Bring Up Bond Interface
+#### Bring Up Bond Interface
 
     $ ip link set dev bond1 up
 
@@ -104,11 +104,11 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
     50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state 
     UNKNOWN mode DEFAULT group default
 
-####Add Port to Bond Interface
+#### Add Port to Bond Interface
 
     $ ip link set e101-010-0 master bond1
 
-####Show Bond Interface
+#### Show Bond Interface
 
     $ ip link show | grep bond1
     12: e101-010-0: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master 
@@ -116,7 +116,7 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
     50: bond1: <BROADCAST,MULTICAST,MASTER,UP,LOWER_UP> mtu 1500 qdisc noqueue state 
     UP mode DEFAULT group default
 
-####Configure IP Address on Bond Interface
+#### Configure IP Address on Bond Interface
 
     $ ip addr add 20.1.1.1/24 dev bond1
 
@@ -130,7 +130,7 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
              collisions:0 txqueuelen:0
              RX bytes:4224 (4.1 KiB)  TX bytes:15648 (15.2 KiB)
 
-####Delete Port from Bond Interface
+#### Delete Port from Bond Interface
 
     $ ip link set e101-010-0 nomaster
 
@@ -138,7 +138,7 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
     49: bond1: <NO-CARRIER,BROADCAST,MULTICAST,MASTER,UP> mtu 1500 qdisc noqueue state 
     DOWN mode DEFAULT group default
 
-####Delete Bond Interface
+#### Delete Bond Interface
 
     $ ip link delete bond1
 
@@ -146,12 +146,12 @@ A port channel also known as a link aggregation group (LAG) corresponds to a Lin
 
 See [Bonding on kernel.org](https://www.kernel.org/doc/Documentation/networking/bonding.txt) for more information about how to use Linux bond interfaces, and see [SONiC Object Library Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) to learn how to program a bond interface using the SONiC Object Library API.
 
-##VLAN Bridge Interfaces
+## VLAN Bridge Interfaces
 Virtual LANs (VLANs) define broadcast domains in a Layer 2 network. Each VLAN is modeled as a separate Linux bridge instance, and is exposed as a Linux interface. A Linux bridge interface uses the MAC address from the first port added as its member port. 
 
 The bridge interface is operationally up when at least one of its member interfaces is up. You can assign IP addresses to multiple bridge interfaces to create an inter-VLAN routing domain.
 
-####Configure IP Address on Bridge Interface
+#### Configure IP Address on Bridge Interface
     $ brctl show
     bridge name     bridge id               STP enabled     interfaces
     br100           8000.90b11cf49d3c       no              e101-001-0.100
