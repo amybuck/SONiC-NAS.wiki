@@ -17,7 +17,7 @@ Each physical port is mapped to an internal Linux interface — `eNSS-PPP-F.vvv`
 
 `vvv` — Specifies the VLAN ID number (0 to 4095)
 
-###Port Mapping from NPU to Linux Interfaces
+### Port Mapping from NPU to Linux Interfaces
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/map_ports.png)
 
