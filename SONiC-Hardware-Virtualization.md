@@ -6,7 +6,7 @@ The hardware simulation is implemented using a database (sqlite3) that stores si
 
 A simple Host OS virtualization infrastructure allows user applications to create SONiC Virtual Machines. The current version of the SONiC supports virtualization using [Virtual Box](https://www.virtualbox.org/).
 
-##SONiC Hardware Simulation
+## SONiC Hardware Simulation
 Hardware simulation support:
 * All create/set/get/delete operations supported by the SONiC Object Library
 * Simulated hardware platform events:
@@ -16,7 +16,7 @@ Hardware simulation support:
 * Limited control plane functionality (L3 routing only)
 * Limited number of switch ports (Virtual Machine platform dependent)
 
-##Install Software on Virtual Machine
+## Install Software on Virtual Machine
 You can install the SONiC NAS Host-Adapter on a virtual machine similar to [Install SONiC NAS Host-Adapter on Dell Platforms](https://github.com/amybuck/SONiC-NAS/wiki/Install-SONiC-Host-Adapter-on-Dell-Platforms). 
 
 Main differences:
