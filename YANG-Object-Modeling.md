@@ -21,7 +21,7 @@ Python values present in the top-level dictionary:
 * **key** — String that indicates the CPS key as a string or an alias.
 * **operation** — Indicates whether an object is related to a `set`, `delete`, `create`, or `action` transaction (used when events are received).
 
-##Object Dictionary Support
+## Object Dictionary Support
 The object dictionary APIs access metadata for each YANG model. The dictionary contains the following items for each YANG class or attribute:
 
 * Static key of the element (including the elements hierarchy)
