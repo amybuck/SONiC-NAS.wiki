@@ -1,6 +1,6 @@
 This information describes the programmability features using the SONiC Object Library infrastructure. Also included is an introduction to basic concepts, YANG data modeling used for programming and the structure of applications, and using template applications and examples.
 
-##SONiC Object Library
+## SONiC Object Library
 The SONiC Object Library supports the definition of a well-defined, data-centric application programming interface (API) that allows custom applications to interact with SONiC services. Applications can also use the SONiC Object Library API to communicate with one another.
 
 Features include:
