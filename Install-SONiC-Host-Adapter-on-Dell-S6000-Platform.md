@@ -17,7 +17,7 @@ Verify you have connected the ONIE-enabled device correctly:
 See the _Getting Started Guide_ shipped with your specific device to locate the Console and Management ports.
 
 
-##Install Generic SONiC Image
+## Install Generic SONiC Image
 
 When you power up the ONIE-enabled device, the boot menu displays with the software pre-loaded on your system:
 
