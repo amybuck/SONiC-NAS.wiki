@@ -1,4 +1,4 @@
-##Configure IP Address using Python
+## Configure IP Address using Python
 **1.** Import the CPS object Python library.
 
     import cps_utils
@@ -51,7 +51,7 @@ See [configure-ip-address.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages
          link/ether 90:b1:1c:f4:aa:b3 brd ff:ff:ff:ff:ff:ff
     inet 10.0.0.1/16 scope global e101-001-0 valid_lft forever preferred_lft forever
 
-##Delete IP Address using Python
+## Delete IP Address using Python
 **1.** Import the CPS object Python library.
 
     import cps_utils
