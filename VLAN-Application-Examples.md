@@ -1,4 +1,4 @@
-##Create VLAN using Python
+## Create VLAN using Python
 > **NOTE**: VLAN refers to an NPU VLAN object which is modeled as a Linux bridge.
 
 **1.** Import the CPS and CPS object Python library.
@@ -59,7 +59,7 @@ See [create_vlan.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/create_v
     bridge   name             bridge   id                        STP   enabled             interfaces
     br100                     8000.000000000000                  no
 
-##Add VLAN Port using Python
+## Add VLAN Port using Python
 **1.** Import the CPS and CPS object Python library.
 
     import cps
@@ -121,7 +121,7 @@ See [add_vlan_port.py](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/add_vl
                                                e101-002-0
                                                e101-003-0
 
-##Delete VLAN Port using Python
+## Delete VLAN Port using Python
 **1.** Import the CPS and CPS object Python library.
 
     import cps
