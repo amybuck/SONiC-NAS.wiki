@@ -1,6 +1,6 @@
 The SONiC NAS Host-Adapter supports network monitoring features, such as sFlow and port mirroring, to monitor and capture network traffic in the system. It also provides tools to collect port and VLAN statistics and port media information.
 
-##Port Mirroring
+## Port Mirroring
 Mirroring copies packets from a mirroring source port to a mirroring destination port. In local port mirroring, packets are forwarded from a source port to a destination port on the same system.
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/local_port_mirroring.png)
@@ -18,7 +18,7 @@ See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC
 
 > **NOTE**: The SONiC NAS Host-Adapter does not support Linux modeling of port mirroring.
 
-##sFlow
+## sFlow
 sFlow monitors network traffic by sampling incoming and outgoing packets on physical ports. User applications can provision sFlow functionality using the SONiC Object Library API:
 * Enable packet sampling on a physical port
 * Disable packet sampling on a physical port
@@ -30,7 +30,7 @@ See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC
 
 > **NOTE**: The SONiC NAS Host-Adapter does not support Linux modeling of sFlow.
 
-##Statistics
+## Statistics
 Use the `sonic-show-stats` and `sonic-ethtool` commands to display statistical information about ports/VLANs, and installed transceivers.
 
 * `sonic-show-stats if_stat [iface_name] {filter_list}` — Displays port statistics for all (or a specified) Linux interfaces which map to physical ports. Enter a filter_list value
@@ -42,7 +42,7 @@ Use the `sonic-show-stats` and `sonic-ethtool` commands to display statistical i
  * -s — Port speed, duples, and auto-negotation settings
  * -S — Port statistics
 
-####View Statistics for Linux Interface e101-001-0
+#### View Statistics for Linux Interface e101-001-0
     $ sonic-show-stats if_stat e101-001-0
 
     Key:
@@ -55,7 +55,7 @@ Use the `sonic-show-stats` and `sonic-ethtool` commands to display statistical i
     base-stats/interface/ether-in/pkts-64-octets = 0
     base-stats/interface/ether-in/pkts-512-to-1023-octets = 0 
 
-####View Statistics for VLAN Linux Bridge Interface Br1
+#### View Statistics for VLAN Linux Bridge Interface Br1
     $ sonic-show-stats vlan_stat br1
 
     Key:
@@ -65,11 +65,11 @@ Use the `sonic-show-stats` and `sonic-ethtool` commands to display statistical i
     base-stats/vlan/out-octets:  55146334258
     base-stats/vlan/out-pkts:  67419926 
 
-####Delete Statistics for Port that Maps to e101-001-0
+#### Delete Statistics for Port that Maps to e101-001-0
     $ sonic-show-stats clear e101-001-0
     Success 
 
-####View Port Statistics
+#### View Port Statistics
     $ sonic-ethtool -S e101-001-0
     Statistics for interface e101-001-0
       Ether statistics:
@@ -84,7 +84,7 @@ Use the `sonic-show-stats` and `sonic-ethtool` commands to display statistical i
         rx_discards: 0
         rx_mcast_packets: 35445
 
-####View Media (Transceiver) Statistics for e101-001-0
+#### View Media (Transceiver) Statistics for e101-001-0
     $ sonic-ethtool -e e101-001-0
     Show media info for e101-001-0
     if_index is 17
