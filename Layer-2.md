@@ -1,6 +1,6 @@
 This information describes configuring Layer 2 using Linux commands and includes VLAN bridging, Spanning Tree, and LLDP. You can also write applications that access the SONiC Object Library API to configure Layer 2.
 
-##VLAN Bridging
+## VLAN Bridging
 
 The SONiC NAS Host-Adapter software supports Layer 2 VLAN bridging by modeling each VLAN as a separate Linux bridge instance. Each physical or LAG port that is a VLAN member is modeled by adding its corresponding Linux interface to the bridge instance. See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for examples of how to create a VLAN and assign members using the SONiC Object Library API.
 
@@ -10,7 +10,7 @@ Creating a VLAN using the Linux bridge command is a two-step proces — create t
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/vlan_bridging.png)
 
-##Create Linux Bridge Instance and Add Tagged Member
+## Create Linux Bridge Instance and Add Tagged Member
 **1**. Create a bridge instance for the VLAN — `br100` is the name of the bridge instance used to model a VLAN. The software does not derive the VLAN ID from the name.
 
     $ brctl addbr br100
@@ -44,7 +44,7 @@ If the interface already has an IP address, remove the IP address before continu
     bridge name     bridge id               STP enabled     interfaces
     br100           8000.90b11cf49d3c       no              e101-001-0.100
 
-###Add Linux Interface
+### Add Linux Interface
 **1**. Add a Linux interface directly to a Linux bridge as an untagged member without creating a separate VLAN-specific virtual link. The interface does not have the .100 suffix, which means the interface is an untagged VLAN member.
 
     $ brctl addif br100 e101-002-0
@@ -56,7 +56,7 @@ If the interface already has an IP address, remove the IP address before continu
     br100           8000.90b11cf49d3c       no              e101-001-0.100
                                                             e101-002-0    
 
-###Add Port to Multiple VLAN Domains
+### Add Port to Multiple VLAN Domains
 **1**. To add the same port to a second VLAN, create another VLAN tagged virtual link on the e101-001-0 interface and add the new virtual link to the Linux bridge instance.
 
     $ brctl addbr br200
@@ -75,7 +75,7 @@ If the interface already has an IP address, remove the IP address before continu
                                                             e101-002-0
     br200           8000.90b11cf49d3c       no              e101-001-0.200
 
-###Add Linux Bond Interface
+### Add Linux Bond Interface
 Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that maps to a LAG port in the NPU. Add the LAG port to the VLAN associated with the bridge instance in the NPU.
     
     $ ip link add link bond1 name bond1.200 type vlan id 200
@@ -84,15 +84,15 @@ Add a Linux bond interface to a VLAN domain — bond1 is a Linux interface that 
 
 ![](https://github.com/amybuck/SONiC-NAS/blob/gh-pages/images/add_linux_bond_interface.png)
 
-####Remove Port Member from VLAN — Remove Member from Bridge Instance
+#### Remove Port Member from VLAN — Remove Member from Bridge Instance
 
     $ brctl delif br200 e101-001-0.100
 
-####Delete VLAN — Delete Bridge Instance
+#### Delete VLAN — Delete Bridge Instance
 
     $ brctl delbr br200
 
-##Spanning Tree
+## Spanning Tree
 SONiC NAS Host Adapter supports Spanning Tree provisioning using the SONiC Object Library API:
 
 * Create a new Spanning Tree group
@@ -107,7 +107,7 @@ See the `dell-base-stp.yang` model for the supported STP parameters. See [Applic
 
 Linux STP does not support Spanning Tree groups. You can enable Spanning Tree independently in each bridge instance using Linux. The software treats STP enabled in a bridge instance as a separate Spanning Tree group for each VLAN. If a Linux bridge contains only untagged ports, the software does not support the Spanning Tree protocol on the bridge.
 
-###Enable Spanning Tree Protocol in Linux Bridge
+### Enable Spanning Tree Protocol in Linux Bridge
 Create a VLAN in the Linux bridge, and then enable STP on the bridge.
 
     $ brctl stp br100 on
@@ -136,7 +136,7 @@ Create a VLAN in the Linux bridge, and then enable STP on the bridge.
     designated cost           0                    hold timer                 0.00
     flags
 
-####Disable STP in Linux Bridge
+#### Disable STP in Linux Bridge
 
     $ brctl stp br100 off
 
@@ -148,7 +148,7 @@ When you enable STP in a Linux bridge which has tagged VLAN interfaces, the syst
 
 > **Note**: The SONiC NAS Host-Adapter does not support RSTP, MSTP, and RPVST in a Linux bridge due to a Linux kernel limitation. STP is not supported on a bridge which has multiple member interfaces with different VLAN IDs.
 
-##Link Layer Discovery Protocol
+## Link Layer Discovery Protocol
 SONiC NAS Host-Adaptor supports the Linux link layer discovery protocol (LLDP) daemon on Linux interfaces. The example shows sample output from the Linux LLDP daemon.
 
     $ lldpcli show neighbors
@@ -166,7 +166,7 @@ SONiC NAS Host-Adaptor supports the Linux link layer discovery protocol (LLDP) d
         PortID:       ifalias ethernet1/1/3
     -------------------------------------------------------------------------------
 
-##MAC Address Forwarding Database
+## MAC Address Forwarding Database
 The SONiC NAS Host-Adaptor provides a SONiC Object Library API/data model for configuring and managing the MAC forwarding database using the SONiC Object Library API. See [SONiC Object Library Application Examples](https://github.com/amybuck/SONiC-NAS/wiki/SONiC-Object-Library-Application-Examples) for an example of how to access and configure the MAC address forwarding database (FDB).
 
 The SONiC NAS Host-Adaptor implementation does not support Linux commands to configure the MAC Address FDB.
